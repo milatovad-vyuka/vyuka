@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francouzština A1: Dans ma trousse, mon sac à dos et ma classe</title>
+    <!-- Tailwind CSS pro moderní a responzivní vzhled -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Inter a Fredoka pro hravé nadpisy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#FAF8F5',
+                        cobalt: '#2563EB',
+                        coral: '#F43F5E',
+                        mint: '#10B981',
+                        sunny: '#F59E0B',
+                        plum: '#8B5CF6'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Jemný vzor školního sešitu na pozadí */
+        body {
+            background-color: #FAF8F5;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animace pulzování při přehrávání zvuku */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        .speaking-active {
+            animation: pulse-ring 1.2s infinite;
+            background-color: #1D4ED8 !important;
+            color: white !important;
+        }
+
+        /* Zvýraznění drag-and-drop zón */
+        .drop-zone-hover {
+            border-color: #2563EB !important;
+            background-color: #EFF6FF !important;
+            transform: scale(1.02);
+        }
+
+        /* Plynulé přechody */
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Styly pro Pexeso (Memory) */
+        .memory-card {
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .memory-card:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Horní hlavička -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-white to-red-500 p-0.5 shadow-md flex items-center justify-center">
+                    <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-2xl">
+                        🎒
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
+                        Le français en classe <span class="text-blue-600 text-base font-semibold bg-blue-50 px-2 py-0.5 rounded-lg ml-1">A1</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Školní potřeby, vybavení třídy & číslovky 0–20</p>
+                </div>
+            </div>
+
+            <!-- Nastavení rychlosti řeči a test zvuku -->
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-medium text-slate-600">Rychlost řeči:</span>
+        <!-- Hlavní navigace (6 sekcí) -->
+        <nav class="max-w-6xl mx-auto px-4 pb-3">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-blue-600 text-white shadow-md">
+                    <span>🔊</span> 1. Slovníček & Výslovnost
+                </button>
+                <button onclick="switchTab('sort')" id="tab-sort" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    <span>🗂️</span> 2. Kam to patří?
+                </button>
+                <button onclick="switchTab('articles')" id="tab-articles" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    <span>🏷️</span> 3. Un, Une, nebo Des?
+                </button>
+                <button onclick="switchTab('counting')" id="tab-counting" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    <span>🔢</span> 4. Počítáme ve škole
+                </button>
+                <button onclick="switchTab('memory')" id="tab-memory" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    <span>🃏</span> 5. Pexeso (Memory)
+                </button>
+                <button onclick="switchTab('spelling')" id="tab-spelling" class="tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                    <span>🔤</span> 6. Skládání slov
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Informační lišta při problému se zvukem -->
+    <div id="tts-warning" class="hidden max-w-6xl mx-auto px-4 mt-3">
+        <div class="bg-amber-50 border border-amber-300 text-amber-900 px-4 py-2.5 rounded-xl text-sm flex items-center justify-between">
+            <span>⚠️ Tvůj prohlížeč možná nemá nainstalovaný francouzský hlas. Zkus použít prohlížeč Chrome nebo Edge, nebo se řiď českým přepisem výslovnosti v hranatých závorkách.</span>
+            <button onclick="document.getElementById('tts-warning').classList.add('hidden')" class="ml-3 font-bold text-amber-700 hover:text-amber-950">✕</button>
+        </div>
+    </div>
+
+    <!-- Hlavní obsah aplikace -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- SEKCE 1: SLOVNÍČEK & VÝSLOVNOST                           -->
+        <!-- ========================================================= -->
+        <section id="section-vocab" class="space-y-6">
+            <!-- Úvodní box s legendou rodů a tipy k výslovnosti -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Poslouchej a opakuj nová slovíčka</h2>
+                    <p class="text-sm text-slate-600 mt-1">Klikni na libovolnou kartičku nebo tlačítko <strong class="text-blue-600">🔊 Poslechnout</strong>. Sleduj barevné rozlišení členů:</p>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                            <span class="w-2 h-2 rounded-full bg-blue-600"></span> UN [ã] = mužský rod (ten)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                            <span class="w-2 h-2 rounded-full bg-rose-600"></span> UNE [ün] = ženský rod (ta)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span> DES [de] = množné číslo (ti/ty/ta)
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        💡 <strong>Tip k výslovnosti:</strong> <strong>[ã]</strong> = nosové <em>a</em> (vyslovíš <em>a</em> lehce nosem, „n“ na konci nečteš), <strong>[ü]</strong> = zaokrouhlené <em>u</em> (pusu našpulíš jako na <em>u</em>, ale řekneš <em>i</em>).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filtrační tlačítka kategorií -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterVocab('all')" id="filter-all" class="vocab-filter px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-white shadow-sm transition">
+                    Všechna slovíčka (23)
+                </button>
+                <button onclick="filterVocab('trousse')" id="filter-trousse" class="vocab-filter px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 transition">
+                    ✏️ Dans ma trousse (V penále)
+                </button>
+                <button onclick="filterVocab('sac')" id="filter-sac" class="vocab-filter px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-amber-50 transition">
+                    🎒 Dans mon sac à dos (V batohu)
+                </button>
+                <button onclick="filterVocab('classe')" id="filter-classe" class="vocab-filter px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
+                    🏫 Dans ma classe (Ve třídě)
+                </button>
+            </div>
+
+            <!-- Mřížka slovíčkových karet -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Karty se vygenerují pomocí JavaScriptu -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SEKCE 2: TŘÍDĚNÍ (KAM TO PATŘÍ?)                          -->
+        <!-- ========================================================= -->
+        <section id="section-sort" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Kam to patří? Roztřiď věci na správné místo</h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Klikni na slovíčko (nebo ho přetáhni myší) a pak klikni na místo, kam patří: do penálu, do batohu, nebo do třídy.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 self-start sm:self-center">
+                    <div class="bg-blue-50 border border-blue-200 px-4 py-2 rounded-xl text-center">
+                        <div class="text-xs text-blue-700 font-semibold">Roztříděno</div>
+                        <div id="sort-score" class="font-display text-xl font-bold text-blue-900">0 / 14</div>
+                    </div>
+                    <button onclick="initSortGame()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                        🔄 Nová hra
+                    </button>
+                </div>
+            </div>
+
+            <!-- Zpětná vazba pro třídění -->
+            <div id="sort-feedback" class="hidden rounded-xl p-3.5 text-center font-bold text-sm transition-all"></div>
+
+            <!-- Zásobník neroztříděných slovíček -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Vyber předmět k zařazení:</h3>
+                <div id="sort-pool" class="flex flex-wrap gap-2.5 min-h-[60px]">
+                    <!-- Kartičky k třídění -->
+                </div>
+            </div>
+
+            <!-- Tři cílové kategorie (Drop zóny) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Zóna 1: Dans ma trousse -->
+                <div onclick="handleZoneClick('trousse')" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'trousse')"
+                     class="drop-zone cursor-pointer bg-rose-50/70 border-2 border-dashed border-rose-300 rounded-2xl p-5 min-h-[240px] transition-all flex flex-col">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-rose-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">✏️</span>
+                            <div>
+                                <h3 class="font-display font-bold text-rose-950 text-lg">Dans ma trousse</h3>
+                                <p class="text-xs text-rose-700">V mém penále</p>
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); speakText('Dans ma trousse', this)" class="p-2 bg-white rounded-lg text-rose-600 shadow-sm hover:bg-rose-100" title="Poslechnout">🔊</button>
+                    </div>
+                    <div id="zone-trousse" class="flex flex-wrap gap-2 flex-grow content-start"></div>
+                </div>
+
+                <!-- Zóna 2: Dans mon sac à dos -->
+                <div onclick="handleZoneClick('sac')" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'sac')"
+                     class="drop-zone cursor-pointer bg-amber-50/70 border-2 border-dashed border-amber-300 rounded-2xl p-5 min-h-[240px] transition-all flex flex-col">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">🎒</span>
+                            <div>
+                                <h3 class="font-display font-bold text-amber-950 text-lg">Dans mon sac à dos</h3>
+                                <p class="text-xs text-amber-700">V mém batohu</p>
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); speakText('Dans mon sac à dos', this)" class="p-2 bg-white rounded-lg text-amber-600 shadow-sm hover:bg-amber-100" title="Poslechnout">🔊</button>
+                    </div>
+                    <div id="zone-sac" class="flex flex-wrap gap-2 flex-grow content-start"></div>
+                </div>
+
+                <!-- Zóna 3: Dans ma classe -->
+                <div onclick="handleZoneClick('classe')" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="handleDrop(event, 'classe')"
+                     class="drop-zone cursor-pointer bg-emerald-50/70 border-2 border-dashed border-emerald-300 rounded-2xl p-5 min-h-[240px] transition-all flex flex-col">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">🏫</span>
+                            <div>
+                                <h3 class="font-display font-bold text-emerald-950 text-lg">Dans ma classe</h3>
+                                <p class="text-xs text-emerald-700">V mé třídě</p>
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); speakText('Dans ma classe', this)" class="p-2 bg-white rounded-lg text-emerald-600 shadow-sm hover:bg-emerald-100" title="Poslechnout">🔊</button>
+                    </div>
+                    <div id="zone-classe" class="flex flex-wrap gap-2 flex-grow content-start"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SEKCE 3: ČLENY UN / UNE / DES                             -->
+        <!-- ========================================================= -->
+        <section id="section-articles" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Doplň správný člen: Un, Une, nebo Des?</h2>
+                    <p class="text-sm text-slate-600 mt-1">Pozor! Francouzský rod se často liší od češtiny (např. <em>un livre</em> = ten kniha, <em>une table</em> = ta stůl).</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-purple-50 border border-purple-200 px-4 py-2 rounded-xl text-center">
+                        <div class="text-xs text-purple-700 font-semibold">Správně</div>
+                        <div id="articles-score" class="font-display text-xl font-bold text-purple-900">0 / 12</div>
+                    </div>
+                    <button onclick="initArticlesQuiz()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                        🔄 Zamíchat znovu
+                    </button>
+                </div>
+            </div>
+
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Otázky na členy vygenerované v JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SEKCE 4: POČÍTÁME VE ŠKOLE (ČÍSLOVKY 0-20 + POSLECH)      -->
+        <!-- ========================================================= -->
+        <section id="section-counting" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Poslechový kvíz: Kolik čeho máme? (0–20)</h2>
+                    <p class="text-sm text-slate-600 mt-1">Poslechni si francouzskou větu a vyber správný obrázkový součet předmětů.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl text-center">
+                        <div class="text-xs text-amber-700 font-semibold">Body</div>
+                        <div id="counting-score" class="font-display text-xl font-bold text-amber-900">0 / 8</div>
+                    </div>
+                    <button onclick="initCountingQuiz()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                        🔄 Začít znovu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Karta aktuální otázky -->
+            <div id="counting-container" class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <!-- Dynamický obsah otázky -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SEKCE 5: PEXESO (MEMORY)                                  -->
+        <!-- ========================================================= -->
+        <section id="section-memory" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Pexeso: Najdi správné dvojice</h2>
+                    <p class="text-sm text-slate-600 mt-1">Spoj obrázek s českým významem a francouzským slovíčkem (včetně členu). Při otočení francouzské karty uslyšíš výslovnost.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-50 border border-blue-200 px-3.5 py-2 rounded-xl text-center">
+                        <div class="text-xs text-blue-700 font-semibold">Dvojice</div>
+                        <div id="memory-pairs" class="font-display text-lg font-bold text-blue-900">0 / 6</div>
+                    </div>
+                    <div class="bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-center">
+                        <div class="text-xs text-slate-600 font-semibold">Tahy</div>
+                        <div id="memory-moves" class="font-display text-lg font-bold text-slate-900">0</div>
+                    </div>
+                    <button onclick="initMemoryGame()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                        🔄 Nová hra
+                    </button>
+                </div>
+            </div>
+
+            <div id="memory-victory" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 text-center space-y-2">
+                <div class="text-4xl">🎉</div>
+                <h3 class="font-display text-xl font-bold text-emerald-950">Félicitations ! Všechny dvojice jsou nalezeny!</h3>
+                <p id="memory-victory-text" class="text-sm text-emerald-800"></p>
+            </div>
+
+            <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                <!-- 12 karet pexesa vygenerovaných v JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SEKCE 6: SKLÁDÁNÍ SLOV (SPELLING)                         -->
+        <!-- ========================================================= -->
+        <section id="section-spelling" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-slate-900">Skládání slov: Napiš to správně francouzsky</h2>
+                    <p class="text-sm text-slate-600 mt-1">Podívej se na obrázek a český překlad. Klikáním na písmenka poskládej celé slovíčko včetně členu (<em>un / une / des</em>).</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-50 border border-indigo-200 px-4 py-2 rounded-xl text-center">
+                        <div class="text-xs text-indigo-700 font-semibold">Hotovo</div>
+                        <div id="spelling-score" class="font-display text-xl font-bold text-indigo-900">0 / 8</div>
+                    </div>
+                    <button onclick="initSpellingGame()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+                        🔄 Nová sada
+                    </button>
+                </div>
+            </div>
+
+            <div id="spelling-container" class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <!-- Dynamický obsah skládání slov -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-10">
+        Interaktivní procvičování pro 7. ročník ZŠ • Téma: <em>Dans ma trousse, dans mon sac à dos et dans ma classe</em>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIKA APLIKACE                                -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. DATABÁZE SLOVNÍ ZÁSOBY (školní potřeby a vybavení třídy)
+        const vocabularyData = [
+            // Dans ma trousse (V penále)
+            { id: 'trousse', article: 'une', word: 'trousse', full: 'une trousse', czech: 'pouzdro / penál', phonetic: '[ün trus]', emoji: '👝', category: 'trousse', fromWordsearch: true },
+            { 
+                id: 'gomme', 
+                article: 'une', 
+                word: 'gomme', 
+                full: 'une gomme', 
+                czech: 'guma', 
+                phonetic: '[ün gom]', 
+                emoji: `<svg viewBox="0 0 64 64" style="width:1em;height:1em;vertical-align:-0.15em;display:inline-block;" aria-hidden="true">
+                    <path d="M10 42 L26 26 L44 44 L28 60 Q24 63 20 59 L11 50 Q7 46 10 42 Z" fill="#FB7185" stroke="#E11D48" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M26 26 L38 14 Q42 10 46 14 L55 23 Q59 27 55 31 L44 44 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M20 32 L32 20 L50 38 L38 50 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.2" stroke-linejoin="round"/>
+                    <line x1="25" y1="33" x2="37" y2="45" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+                </svg>`, 
+                category: 'trousse', 
+                fromWordsearch: true 
+            },
+            { id: 'crayon', article: 'un', word: 'crayon', full: 'un crayon', czech: 'tužka', phonetic: '[ã krejon]', emoji: '✏️', category: 'trousse', fromWordsearch: true },
+            { id: 'stylo', article: 'un', word: 'stylo', full: 'un stylo', czech: 'pero / propiska', phonetic: '[ã stylo]', emoji: '🖊️', category: 'trousse', fromWordsearch: true },
+            { id: 'regle', article: 'une', word: 'règle', full: 'une règle', czech: 'pravítko', phonetic: '[ün regl]', emoji: '📏', category: 'trousse', fromWordsearch: false },
+            { 
+                id: 'taille', 
+                article: 'un', 
+                word: 'taille-crayon', 
+                full: 'un taille-crayon', 
+                czech: 'ořezávátko', 
+                phonetic: '[ã taj-krejon]', 
+                emoji: `<svg viewBox="0 0 64 64" style="width:1em;height:1em;vertical-align:-0.15em;display:inline-block;" aria-hidden="true">
+                    <rect x="12" y="14" width="40" height="36" rx="7" fill="#2563EB" stroke="#1E40AF" stroke-width="2.5"/>
+                    <path d="M12 24 Q19 32 12 40" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+                    <path d="M52 24 Q45 32 52 40" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+                    <rect x="22" y="19" width="20" height="26" rx="2.5" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                    <line x1="28" y1="19" x2="28" y2="45" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="36" cy="32" r="3.2" fill="#94A3B8" stroke="#334155" stroke-width="1.5"/>
+                    <line x1="34" y1="30" x2="38" y2="34" stroke="#334155" stroke-width="1.5"/>
+                </svg>`, 
+                category: 'trousse', 
+                fromWordsearch: false 
+            },
+            { id: 'ciseaux', article: 'des', word: 'ciseaux', full: 'des ciseaux', czech: 'nůžky', phonetic: '[de sizo]', emoji: '✂️', category: 'trousse', fromWordsearch: false },
+            { 
+                id: 'colle', 
+                article: 'une', 
+                word: 'colle', 
+                full: 'une colle', 
+                czech: 'lepidlo', 
+                phonetic: '[ün kol]', 
+                emoji: `<svg viewBox="0 0 64 64" style="width:1em;height:1em;vertical-align:-0.15em;display:inline-block;" aria-hidden="true">
+                    <rect x="24" y="7" width="16" height="11" rx="2" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.2"/>
+                    <rect x="20" y="18" width="24" height="32" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+                    <rect x="20" y="24" width="24" height="10" fill="#2563EB"/>
+                    <rect x="20" y="34" width="24" height="8" fill="#FACC15"/>
+                    <rect x="19" y="50" width="26" height="8" rx="2.5" fill="#EF4444" stroke="#B91C1C" stroke-width="2.2"/>
+                    <line x1="25" y1="51" x2="25" y2="57" stroke="#991B1B" stroke-width="1.8"/>
+                    <line x1="32" y1="51" x2="32" y2="57" stroke="#991B1B" stroke-width="1.8"/>
+                    <line x1="39" y1="51" x2="39" y2="57" stroke="#991B1B" stroke-width="1.8"/>
+                </svg>`, 
+                category: 'trousse', 
+                fromWordsearch: false 
+            },
+
+            // Dans mon sac à dos (V batohu)
+            { id: 'sac', article: 'un', word: 'sac à dos', full: 'un sac à dos', czech: 'batoh', phonetic: '[ã sak a do]', emoji: '🎒', category: 'sac', fromWordsearch: false },
+            { id: 'cahier', article: 'un', word: 'cahier', full: 'un cahier', czech: 'sešit', phonetic: '[ã kaje]', emoji: '📓', category: 'sac', fromWordsearch: true },
+            { id: 'livre', article: 'un', word: 'livre', full: 'un livre', czech: 'kniha / učebnice', phonetic: '[ã livr]', emoji: '📕', category: 'sac', fromWordsearch: true },
+            { id: 'agenda', article: 'un', word: 'agenda', full: 'un agenda', czech: 'diář / žákovská', phonetic: '[ã ažãda]', emoji: '📅', category: 'sac', fromWordsearch: false },
+            { 
+                id: 'bouteille', 
+                article: 'une', 
+                word: "bouteille d'eau", 
+                full: "une bouteille d'eau", 
+                czech: 'láhev na vodu', 
+                phonetic: '[ün butej do]', 
+                emoji: `<svg viewBox="0 0 36 36" class="w-[1em] h-[1em] inline-block align-middle" aria-hidden="true">
+                    <rect x="13.5" y="2" width="9" height="4.5" rx="1.5" fill="#2563EB"/>
+                    <rect x="14.5" y="6.5" width="7" height="3.5" fill="#93C5FD"/>
+                    <path d="M11.5 11.5C11.5 10.4 12.4 9.5 13.5 9.5H22.5C23.6 9.5 24.5 10.4 24.5 11.5V15.5C23.2 16 23.2 17.5 24.5 18V21.5C23.2 22 23.2 23.5 24.5 24V31C24.5 32.7 23.1 34 21.5 34H14.5C12.9 34 11.5 32.7 11.5 31V24C12.8 23.5 12.8 22 11.5 21.5V18C12.8 17.5 12.8 16 11.5 15.5V11.5Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.6"/>
+                    <path d="M12.3 20.5C15 19.5 21 21.5 23.7 20.5V31C23.7 32.2 22.7 33.2 21.5 33.2H14.5C13.3 33.2 12.3 32.2 12.3 31V20.5Z" fill="#60A5FA" opacity="0.75"/>
+                    <path d="M18 22.8C18 22.8 15.6 25.8 15.6 27.3C15.6 28.6 16.7 29.7 18 29.7C19.3 29.7 20.4 28.6 20.4 27.3C20.4 25.8 18 22.8 18 22.8Z" fill="#1D4ED8"/>
+                </svg>`, 
+                category: 'sac', 
+                fromWordsearch: false 
+            },
+
+            // Dans ma classe (Ve třídě)
+            { id: 'chaise', article: 'une', word: 'chaise', full: 'une chaise', czech: 'židle', phonetic: '[ün šez]', emoji: '🪑', category: 'classe', fromWordsearch: true },
+            { 
+                id: 'table', 
+                article: 'une', 
+                word: 'table', 
+                full: 'une table', 
+                czech: 'stůl / lavice', 
+                phonetic: '[ün tabl]', 
+                emoji: `<svg viewBox="0 0 36 36" style="width:1.1em;height:1.1em;display:inline-block;vertical-align:middle;" aria-hidden="true">
+                    <rect x="6.5" y="16" width="2.5" height="14" rx="0.8" fill="#78350F"/>
+                    <rect x="27" y="16" width="2.5" height="14" rx="0.8" fill="#78350F"/>
+                    <rect x="4.5" y="15" width="27" height="3.5" rx="1" fill="#B45309"/>
+                    <rect x="3" y="11" width="30" height="4.5" rx="1.5" fill="#D97706" stroke="#92400E" stroke-width="1.2"/>
+                    <rect x="4" y="17.5" width="2.8" height="14.5" rx="0.8" fill="#92400E"/>
+                    <rect x="29.2" y="17.5" width="2.8" height="14.5" rx="0.8" fill="#92400E"/>
+                </svg>`, 
+                category: 'classe', 
+                fromWordsearch: true 
+            },
+            { id: 'tableau', article: 'un', word: 'tableau', full: 'un tableau', czech: 'tabule', phonetic: '[ã tablo]', emoji: '🟩', category: 'classe', fromWordsearch: true },
+            { 
+                id: 'craie', 
+                article: 'une', 
+                word: 'craie', 
+                full: 'une craie', 
+                czech: 'křída', 
+                phonetic: '[ün kre]', 
+                emoji: `<svg viewBox="0 0 64 64" style="width:1em;height:1em;vertical-align:-0.15em;display:inline-block;" aria-hidden="true">
+                    <rect x="6" y="6" width="52" height="52" rx="14" fill="#1E293B"/>
+                    <g transform="rotate(-32 28 32)">
+                        <rect x="12" y="23" width="34" height="9" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+                        <ellipse cx="45" cy="27.5" rx="2.2" ry="4.2" fill="#E2E8F0"/>
+                    </g>
+                    <g transform="rotate(-32 38 40)">
+                        <rect x="22" y="34" width="30" height="9" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>
+                        <ellipse cx="51" cy="38.5" rx="2.2" ry="4.2" fill="#CBD5E1"/>
+                    </g>
+                    <circle cx="17" cy="49" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+                    <circle cx="22" cy="51" r="1.1" fill="#CBD5E1" opacity="0.7"/>
+                    <circle cx="49" cy="17" r="1.4" fill="#FFFFFF" opacity="0.75"/>
+                </svg>`, 
+                category: 'classe', 
+                fromWordsearch: true 
+            },
+            { id: 'image', article: 'une', word: 'image', full: 'une image', czech: 'obrázek', phonetic: '[ün imaž]', emoji: '🖼️', category: 'classe', fromWordsearch: true },
+            { id: 'affiche', article: 'une', word: 'affiche', full: 'une affiche', czech: 'plakát', phonetic: '[ün afiš]', emoji: '📰', category: 'classe', fromWordsearch: true },
+            { id: 'lumiere', article: 'une', word: 'lumière', full: 'une lumière', czech: 'světlo', phonetic: '[ün lümjer]', emoji: '💡', category: 'classe', fromWordsearch: true },
+            { id: 'porte', article: 'une', word: 'porte', full: 'une porte', czech: 'dveře', phonetic: '[ün port]', emoji: '🚪', category: 'classe', fromWordsearch: true },
+            { id: 'fenetre', article: 'une', word: 'fenêtre', full: 'une fenêtre', czech: 'okno', phonetic: '[ün fnetr]', emoji: '🪟', category: 'classe', fromWordsearch: false },
+            { id: 'poubelle', article: 'une', word: 'poubelle', full: 'une poubelle', czech: 'odpadkový koš', phonetic: '[ün pubel]', emoji: '🗑️', category: 'classe', fromWordsearch: false }
+        ];
+
+        // 2. WEB SPEECH API (FRANCOUZSKÁ VÝSLOVNOST)
+        let currentSpeechRate = 0.88;
+        let frVoice = null;
+
+        function loadFrenchVoice() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('tts-warning').classList.remove('hidden');
+                return;
+            }
+            const voices = window.speechSynthesis.getVoices();
+            // Hledáme francouzský hlas (preferujeme fr-FR)
+            frVoice = voices.find(v => v.lang === 'fr-FR') || 
+                      voices.find(v => v.lang.startsWith('fr')) || 
+                      null;
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadFrenchVoice;
+            loadFrenchVoice();
+        }
+
+        function setSpeechRate(rate) {
+            currentSpeechRate = rate;
+            const slowBtn = document.getElementById('speed-slow');
+            const normBtn = document.getElementById('speed-normal');
+            if (rate < 0.8) {
+                slowBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg transition bg-blue-600 text-white shadow-sm';
+                normBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg transition bg-white text-slate-700 shadow-sm';
+            } else {
+                normBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg transition bg-blue-600 text-white shadow-sm';
+                slowBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg transition bg-white text-slate-700 shadow-sm';
+            }
+        }
+
+        function speakText(text, btnElement = null) {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('tts-warning').classList.remove('hidden');
+                return;
+            }
+
+            // Zastavit předchozí mluvení
+            window.speechSynthesis.cancel();
+
+            // Odstranit animaci ze všech tlačítek
+            document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            utterance.rate = currentSpeechRate;
+            if (frVoice) {
+                utterance.voice = frVoice;
+            }
+
+            if (btnElement) {
+                btnElement.classList.add('speaking-active');
+                utterance.onend = () => btnElement.classList.remove('speaking-active');
+                utterance.onerror = () => btnElement.classList.remove('speaking-active');
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 3. PŘEPÍNÁNÍ ZÁLOŽEK
+        function switchTab(tabName) {
+            const tabs = ['vocab', 'sort', 'articles', 'counting', 'memory', 'spelling'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    btn.className = 'tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-blue-600 text-white shadow-md';
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'tab-btn flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200';
+                }
+            });
+        }
+
+        // 4. SEKCE 1: VYKRESLENÍ SLOVNÍČKU
+        function getArticleStyle(article) {
+            if (article === 'un') return { bg: 'bg-blue-100 text-blue-800 border-blue-200', border: 'border-blue-200' };
+            if (article === 'une') return { bg: 'bg-rose-100 text-rose-800 border-rose-200', border: 'border-rose-200' };
+            return { bg: 'bg-emerald-100 text-emerald-800 border-emerald-200', border: 'border-emerald-200' };
+        }
+
+        function getCategoryBadge(cat) {
+            if (cat === 'trousse') return '<span class="text-[11px] font-medium text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">✏️ penál</span>';
+            if (cat === 'sac') return '<span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">🎒 batoh</span>';
+            return '<span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">🏫 třída</span>';
+        }
+
+        function renderVocab(filter = 'all') {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? vocabularyData 
+                : vocabularyData.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const style = getArticleStyle(item.article);
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-4 border ${style.border} shadow-sm card-hover flex flex-col justify-between cursor-pointer`;
+                card.onclick = (e) => {
+                    // Pokud klikneme na kartu, přehraje se zvuk přes tlačítko na kartě
+                    const audioBtn = card.querySelector('.audio-play-btn');
+                    speakText(item.full, audioBtn);
+                };
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            ${getCategoryBadge(item.category)}
+                            ${item.fromWordsearch ? '<span class="text-[10px] font-semibold text-slate-400" title="Slovo z vaší osmisměrky">★ osmisměrka</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-3 my-2">
+                            <div class="text-4xl bg-slate-50 w-14 h-14 rounded-2xl flex items-center justify-center border border-slate-100 shrink-0">
+                                ${item.emoji}
+                            </div>
+                            <div>
+                                <div class="flex items-baseline gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-md text-xs font-extrabold uppercase border ${style.bg}">${item.article}</span>
+                                    <span class="font-display text-lg font-bold text-slate-900">${item.word}</span>
+                                </div>
+                                <div class="text-xs font-mono text-slate-500 mt-0.5">${item.phonetic}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-sm font-semibold text-slate-700">${item.czech}</span>
+                        <button class="audio-play-btn px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white font-semibold text-xs transition flex items-center gap-1 shrink-0">
+                            <span>🔊</span> Poslechnout
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterVocab(category) {
+            document.querySelectorAll('.vocab-filter').forEach(btn => {
+                btn.className = 'vocab-filter px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+            });
+            const activeBtn = document.getElementById(`filter-${category}`);
+            activeBtn.className = 'vocab-filter px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-white shadow-sm transition';
+            renderVocab(category);
+        }
+
+        // 5. SEKCE 2: TŘÍDĚNÍ (KAM TO PATŘÍ?)
+        let sortItems = [];
+        let selectedSortItemId = null;
+        let sortedCount = 0;
+        let totalSortItemsCount = 14;
+
+        function initSortGame() {
+            // Vybereme položky z každé kategorie (vynecháme samotný batoh 'sac', aby se netřídil do batohu)
+            const trousseItems = vocabularyData.filter(i => i.category === 'trousse').slice(0, 5);
+            const sacItems = vocabularyData.filter(i => i.category === 'sac' && i.id !== 'sac').slice(0, 4);
+            const classeItems = vocabularyData.filter(i => i.category === 'classe').slice(0, 5);
+
+            sortItems = [...trousseItems, ...sacItems, ...classeItems].sort(() => Math.random() - 0.5);
+            selectedSortItemId = null;
+            sortedCount = 0;
+            totalSortItemsCount = sortItems.length;
+
+            document.getElementById('sort-score').textContent = `0 / ${totalSortItemsCount}`;
+            document.getElementById('zone-trousse').innerHTML = '';
+            document.getElementById('zone-sac').innerHTML = '';
+            document.getElementById('zone-classe').innerHTML = '';
+            document.getElementById('sort-feedback').classList.add('hidden');
+
+            renderSortPool();
+        }
+
+        function renderSortPool() {
+            const pool = document.getElementById('sort-pool');
+            pool.innerHTML = '';
+
+            if (sortItems.length === 0) {
+                pool.innerHTML = `
+                    <div class="w-full py-4 text-center text-emerald-700 font-bold bg-emerald-50 rounded-xl border border-emerald-200">
+                        🎉 Výborně! Všechny předměty jsou správně roztříděné!
+                    </div>
+                `;
+                return;
+            }
+
+            sortItems.forEach(item => {
+                const isSelected = selectedSortItemId === item.id;
+                const badge = document.createElement('div');
+                badge.draggable = true;
+                badge.ondragstart = (e) => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedSortItemId = item.id;
+                };
+                badge.onclick = () => selectSortItem(item.id, item.full);
+
+                badge.className = `cursor-pointer select-none px-3.5 py-2 rounded-xl border-2 font-semibold text-sm flex items-center gap-2 transition-all ${
+                    isSelected
+                        ? 'bg-blue-600 text-white border-blue-700 shadow-md scale-105'
+                        : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200 hover:border-blue-300'
+                }`;
+                badge.innerHTML = `<span>${item.full}</span>`;
+                pool.appendChild(badge);
+            });
+        }
+
+        function selectSortItem(id, fullText) {
+            selectedSortItemId = (selectedSortItemId === id) ? null : id;
+            if (selectedSortItemId) {
+                speakText(fullText);
+            }
+            renderSortPool();
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drop-zone-hover');
+        }
+
+        function leaveDrop(e) {
+            e.currentTarget.classList.remove('drop-zone-hover');
+        }
+
+        function handleDrop(e, targetCategory) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drop-zone-hover');
+            const itemId = e.dataTransfer.getData('text/plain') || selectedSortItemId;
+            if (itemId) {
+                attemptSortItem(itemId, targetCategory);
+            }
+        }
+
+        function handleZoneClick(targetCategory) {
+            if (!selectedSortItemId) {
+                showSortFeedback('👆 Nejprve klikni na nějaké slovíčko nahoře a pak vyber, kam patří.', 'amber');
+                return;
+            }
+            attemptSortItem(selectedSortItemId, targetCategory);
+        }
+
+        function attemptSortItem(itemId, targetCategory) {
+            const itemIndex = sortItems.findIndex(i => i.id === itemId);
+            if (itemIndex === -1) return;
+
+            const item = sortItems[itemIndex];
+
+            if (item.category === targetCategory) {
+                // Správně!
+                sortItems.splice(itemIndex, 1);
+                selectedSortItemId = null;
+                sortedCount++;
+                document.getElementById('sort-score').textContent = `${sortedCount} / ${totalSortItemsCount}`;
+
+                // Přidat do cílové zóny
+                const zoneContainer = document.getElementById(`zone-${targetCategory}`);
+                const placedBadge = document.createElement('div');
+                placedBadge.onclick = (e) => { e.stopPropagation(); speakText(item.full); };
+                placedBadge.className = 'bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm text-xs font-bold text-slate-800 flex items-center gap-1.5 cursor-pointer hover:bg-slate-50';
+                placedBadge.innerHTML = `<span>${item.emoji}</span> <span>${item.full}</span> <span class="text-emerald-600">✓</span>`;
+                zoneContainer.appendChild(placedBadge);
+
+                showSortFeedback(`✅ Super ! „${item.full}“ (${item.czech}) patří přesně sem!`, 'emerald');
+                renderSortPool();
+            } else {
+                // Chyba
+                showSortFeedback(`❌ Zkus to znovu! Kam obvykle patří „${item.full}“ (${item.czech})?`, 'rose');
+            }
+        }
+
+        function showSortFeedback(msg, color) {
+            const fb = document.getElementById('sort-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900', 'bg-amber-100', 'text-amber-900');
+            fb.classList.add(`bg-${color}-100`, `text-${color}-900`);
+            fb.textContent = msg;
+        }
+
+        // 6. SEKCE 3: ČLENY UN / UNE / DES
+        let articleQuestions = [];
+        let articlesCorrect = 0;
+
+        function initArticlesQuiz() {
+            // Vybereme 12 slovíček (4x un, 4x une, 4x des/mix)
+            const shuffled = [...vocabularyData].sort(() => Math.random() - 0.5).slice(0, 12);
+            articleQuestions = shuffled.map(item => ({
+                ...item,
+                answered: false,
+                isCorrect: false
+            }));
+            articlesCorrect = 0;
+            updateArticlesScore();
+            renderArticlesQuiz();
+        }
+
+        function updateArticlesScore() {
+            document.getElementById('articles-score').textContent = `${articlesCorrect} / ${articleQuestions.length}`;
+        }
+
+        function renderArticlesQuiz() {
+            const grid = document.getElementById('articles-grid');
+            grid.innerHTML = '';
+
+            articleQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-4 border-2 transition-all shadow-sm ${
+                    q.answered 
+                        ? (q.isCorrect ? 'border-emerald-400 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30') 
+                        : 'border-slate-200'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-3xl">${q.emoji}</span>
+                            <div>
+                                <div class="font-display text-lg font-bold text-slate-900">
+                                    <span class="inline-block min-w-[44px] border-b-2 border-dashed border-slate-400 text-center text-blue-600">
+                                        ${q.answered ? q.article : '___'}
+                                    </span> ${q.word}
+                                </div>
+                                <div class="text-xs text-slate-500">${q.czech}</div>
+                            </div>
+                        </div>
+                        <button onclick="speakText('${q.full.replace("'", "\\'")}', this)" class="p-2.5 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white transition" title="Poslechnout výslovnost">
+                            🔊
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mt-3">
+                        ${['un', 'une', 'des'].map(opt => {
+                            let btnClass = 'py-2 rounded-xl font-bold text-sm border transition ';
+                            if (!q.answered) {
+                                btnClass += 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200';
+                            } else if (opt === q.article) {
+                                btnClass += 'bg-emerald-600 text-white border-emerald-700';
+                            } else {
+                                btnClass += 'bg-slate-100 text-slate-400 border-slate-200 opacity-60';
+                            }
+                            return `<button onclick="answerArticle(${idx}, '${opt}')" ${q.answered ? 'disabled' : ''} class="${btnClass}">${opt}</button>`;
+                        }).join('')}
+                    </div>
+
+                    ${q.answered ? `
+                        <div class="mt-2.5 text-xs font-semibold ${q.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${q.isCorrect ? '🎉 Výborně!' : `💡 Správně je „${q.full}“.`}
+                        </div>
+                    ` : ''}
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function answerArticle(index, chosen) {
+            const q = articleQuestions[index];
+            if (q.answered) return;
+
+            q.answered = true;
+            q.isCorrect = (chosen === q.article);
+            if (q.isCorrect) articlesCorrect++;
+
+            speakText(q.full);
+            updateArticlesScore();
+            renderArticlesQuiz();
+        }
+
+        // 7. SEKCE 4: POČÍTÁME VE ŠKOLE (0–20 + POSLECHOVÝ KVÍZ)
+        const countingQuestionsPool = [
+            {
+                sentence: "Dans ma classe, il y a vingt chaises et dix tables.",
+                translation: "V mé třídě je 20 židlí a 10 stolů.",
+                options: [
+                    { items: [{ count: 12, id: 'chaise' }, { count: 2, id: 'table' }], correct: false },
+                    { items: [{ count: 20, id: 'table' }, { count: 10, id: 'chaise' }], correct: false },
+                    { items: [{ count: 20, id: 'chaise' }, { count: 10, id: 'table' }], correct: true }
+                ]
+            },
+            {
+                sentence: "J'ai douze crayons et un taille-crayon.",
+                translation: "Mám 12 tužek a 1 ořezávátko.",
+                options: [
+                    { items: [{ count: 2, id: 'crayon' }, { count: 1, id: 'taille' }], correct: false },
+                    { items: [{ count: 12, id: 'crayon' }, { count: 1, id: 'taille' }], correct: true },
+                    { items: [{ count: 12, id: 'stylo' }, { count: 2, id: 'taille' }], correct: false }
+                ]
+            },
+            {
+                sentence: "Dans ma classe, il y a quatre fenêtres et deux portes.",
+                translation: "V mé třídě jsou 4 okna a 2 dveře.",
+                options: [
+                    { items: [{ count: 4, id: 'fenetre' }, { count: 2, id: 'porte' }], correct: true },
+                    { items: [{ count: 14, id: 'fenetre' }, { count: 12, id: 'porte' }], correct: false },
+                    { items: [{ count: 4, id: 'image' }, { count: 2, id: 'affiche' }], correct: false }
+                ]
+            },
+            {
+                sentence: "J'ai sept règles et huit ciseaux.",
+                translation: "Mám 7 pravítek a 8 nůžek.",
+                options: [
+                    { items: [{ count: 17, id: 'regle' }, { count: 18, id: 'ciseaux' }], correct: false },
+                    { items: [{ count: 7, id: 'regle' }, { count: 8, id: 'ciseaux' }], correct: true },
+                    { items: [{ count: 6, id: 'regle' }, { count: 9, id: 'ciseaux' }], correct: false }
+                ]
+            },
+            {
+                sentence: "Dans ma classe, il y a onze affiches et six images.",
+                translation: "V mé třídě je 11 plakátů a 6 obrázků.",
+                options: [
+                    { items: [{ count: 11, id: 'affiche' }, { count: 6, id: 'image' }], correct: true },
+                    { items: [{ count: 1, id: 'affiche' }, { count: 16, id: 'image' }], correct: false },
+                    { items: [{ count: 11, id: 'image' }, { count: 6, id: 'affiche' }], correct: false }
+                ]
+            },
+            {
+                sentence: "J'ai zéro craie, mais j'ai dix-neuf stylos !",
+                translation: "Mám 0 kříd, ale mám 19 per!",
+                options: [
+                    { items: [{ count: 10, id: 'craie' }, { count: 9, id: 'stylo' }], correct: false },
+                    { items: [{ count: 0, id: 'craie' }, { count: 9, id: 'stylo' }], correct: false },
+                    { items: [{ count: 0, id: 'craie' }, { count: 19, id: 'stylo' }], correct: true }
+                ]
+            }
+        ];
+
+        function getVocabIconById(id) {
+            const found = vocabularyData.find(v => v.id === id);
+            return found ? found.emoji : '📦';
+        }
+
+        function formatCountingOption(opt) {
+            return opt.items
+                .map(entry => `${entry.count}× <span class="inline-flex items-center text-2xl align-middle">${getVocabIconById(entry.id)}</span>`)
+                .join(' <span class="mx-1 text-slate-400">+</span> ');
+        }
+
+        let currentCountingIdx = 0;
+        let countingScore = 0;
+        let countingAnswered = false;
+        let showTranscript = false;
+
+        function initCountingQuiz() {
+            currentCountingIdx = 0;
+            countingScore = 0;
+            countingAnswered = false;
+            showTranscript = false;
+            document.getElementById('counting-score').textContent = `0 / ${countingQuestionsPool.length}`;
+            renderCountingQuestion();
+        }
+
+        function renderCountingQuestion() {
+            const container = document.getElementById('counting-container');
+
+            if (currentCountingIdx >= countingQuestionsPool.length) {
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="text-6xl">🏆</div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Skvělá práce! Kvíz je u konce.</h3>
+                        <p class="text-slate-600">Tvé celkové skóre je <strong class="text-blue-600 text-lg">${countingScore} z ${countingQuestionsPool.length}</strong> bodů.</p>
+                        <button onclick="initCountingQuiz()" class="mt-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-md transition">
+                            🔄 Zkusit kvíz znovu
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = countingQuestionsPool[currentCountingIdx];
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                    <span>Otázka ${currentCountingIdx + 1} z ${countingQuestionsPool.length}</span>
+                    <span>Číslovky 0–20 + slovní zásoba</span>
+                </div>
+
+                <!-- Velké tlačítko pro poslech věty -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-6 text-center mb-6">
+                    <button id="play-sentence-btn" onclick="speakText('${q.sentence.replace("'", "\\'")}', this)" 
+                            class="mx-auto px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-display text-lg font-bold rounded-2xl shadow-lg transition flex items-center gap-3">
+                        <span class="text-2xl">🔊</span> Přehrát větu francouzsky
+                    </button>
+
+                    <div class="mt-4">
+                        <button onclick="toggleTranscript()" class="text-xs font-semibold text-blue-700 hover:underline">
+                            ${showTranscript ? '🙈 Skrýt text nápovědy' : '👁️ Zobrazit francouzský text (nápověda)'}
+                        </button>
+                        ${showTranscript ? `<p class="mt-2 font-display text-base font-semibold text-slate-800 bg-white/80 py-2 px-4 rounded-xl border border-blue-100">„${q.sentence}“</p>` : ''}
+                    </div>
+                </div>
+
+                <!-- Možnosti odpovědí -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    ${q.options.map((opt, idx) => {
+                        let style = 'p-4 rounded-2xl border-2 font-display text-lg font-bold text-center transition-all flex items-center justify-center flex-wrap gap-1 ';
+                        if (!countingAnswered) {
+                            style += 'bg-white hover:bg-amber-50 border-slate-200 hover:border-amber-400 text-slate-800 cursor-pointer';
+                        } else if (opt.correct) {
+                            style += 'bg-emerald-500 border-emerald-600 text-white shadow-md scale-105';
+                        } else {
+                            style += 'bg-slate-100 border-slate-200 text-slate-400 opacity-60';
+                        }
+                        return `<button onclick="answerCounting(${idx})" ${countingAnswered ? 'disabled' : ''} class="${style}">${formatCountingOption(opt)}</button>`;
+                    }).join('')}
+                </div>
+
+                <!-- Vysvětlení a tlačítko Další po odpovědi -->
+                ${countingAnswered ? `
+                    <div class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">„${q.sentence}“</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Česky: ${q.translation}</div>
+                        </div>
+                        <button onclick="nextCountingQuestion()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition shrink-0">
+                            Další otázka ➡️
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function toggleTranscript() {
+            showTranscript = !showTranscript;
+            renderCountingQuestion();
+        }
+
+        function answerCounting(optionIdx) {
+            if (countingAnswered) return;
+            countingAnswered = true;
+            showTranscript = true;
+
+            const q = countingQuestionsPool[currentCountingIdx];
+            if (q.options[optionIdx].correct) {
+                countingScore++;
+                document.getElementById('counting-score').textContent = `${countingScore} / ${countingQuestionsPool.length}`;
+            }
+            renderCountingQuestion();
+        }
+
+        function nextCountingQuestion() {
+            currentCountingIdx++;
+            countingAnswered = false;
+            showTranscript = false;
+            renderCountingQuestion();
+            // Automaticky přehrát další větu pro plynulý zážitek
+            if (currentCountingIdx < countingQuestionsPool.length) {
+                setTimeout(() => {
+                    const btn = document.getElementById('play-sentence-btn');
+                    speakText(countingQuestionsPool[currentCountingIdx].sentence, btn);
+                }, 250);
+            }
+        }
+
+        // 8. SEKCE 5: PEXESO (MEMORY)
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let memoryMoves = 0;
+        let memoryLock = false;
+
+        function initMemoryGame() {
+            // Náhodný výběr 6 slovíček ze slovní zásoby
+            const selected = [...vocabularyData].sort(() => Math.random() - 0.5).slice(0, 6);
+            memoryCards = [];
+
+            selected.forEach(item => {
+                // Karta A: Obrázek + český překlad
+                memoryCards.push({
+                    uid: `${item.id}-cz`,
+                    pairId: item.id,
+                    type: 'cz',
+                    emoji: item.emoji,
+                    czech: item.czech,
+                    full: item.full,
+                    flipped: false,
+                    matched: false
+                });
+                // Karta B: Francouzský výraz včetně členu
+                memoryCards.push({
+                    uid: `${item.id}-fr`,
+                    pairId: item.id,
+                    type: 'fr',
+                    article: item.article,
+                    word: item.word,
+                    full: item.full,
+                    phonetic: item.phonetic,
+                    flipped: false,
+                    matched: false
+                });
+            });
+
+            // Zamíchat všech 12 karet
+            memoryCards.sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            matchedPairs = 0;
+            memoryMoves = 0;
+            memoryLock = false;
+
+            document.getElementById('memory-pairs').textContent = '0 / 6';
+            document.getElementById('memory-moves').textContent = '0';
+            document.getElementById('memory-victory').classList.add('hidden');
+
+            renderMemoryGrid();
+        }
+
+        function renderMemoryGrid() {
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+
+            memoryCards.forEach((card, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => flipMemoryCard(idx);
+
+                if (card.matched) {
+                    btn.className = 'memory-card h-32 sm:h-36 rounded-2xl p-3 bg-emerald-50 border-2 border-emerald-400 flex flex-col items-center justify-center text-center shadow-sm cursor-default';
+                    btn.innerHTML = card.type === 'cz'
+                        ? `<div class="text-3xl mb-1">${card.emoji}</div><div class="text-xs sm:text-sm font-bold text-emerald-900 leading-tight">${card.czech}</div><span class="mt-1 text-[10px] font-bold text-emerald-600">✓ Spojeno</span>`
+                        : `<div class="font-display text-base sm:text-lg font-bold text-emerald-900 leading-tight">${card.full}</div><div class="text-[11px] font-mono text-emerald-700 mt-0.5">${card.phonetic}</div><span class="mt-1 text-[10px] font-bold text-emerald-600">🔊 Znovu</span>`;
+                    btn.onclick = () => speakText(card.full);
+                } else if (card.flipped) {
+                    if (card.type === 'cz') {
+                        btn.className = 'memory-card h-32 sm:h-36 rounded-2xl p-3 bg-white border-2 border-amber-400 flex flex-col items-center justify-center text-center shadow-md';
+                        btn.innerHTML = `
+                            <div class="text-3xl sm:text-4xl mb-1.5">${card.emoji}</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-800 leading-tight">${card.czech}</div>
+                        `;
+                    } else {
+                        const artStyle = getArticleStyle(card.article);
+                        btn.className = 'memory-card h-32 sm:h-36 rounded-2xl p-3 bg-white border-2 border-blue-500 flex flex-col items-center justify-center text-center shadow-md';
+                        btn.innerHTML = `
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase border ${artStyle.bg} mb-1">${card.article}</span>
+                            <div class="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">${card.word}</div>
+                            <div class="text-[11px] font-mono text-slate-500 mt-1">${card.phonetic}</div>
+                        `;
+                    }
+                } else {
+                    btn.className = 'memory-card h-32 sm:h-36 rounded-2xl p-3 bg-gradient-to-br from-blue-600 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 border-2 border-blue-800 flex flex-col items-center justify-center text-white shadow-md cursor-pointer';
+                    btn.innerHTML = `
+                        <span class="text-2xl sm:text-3xl opacity-90">🇫🇷</span>
+                        <span class="font-display text-xs font-bold tracking-wider uppercase mt-1 opacity-75">Le français</span>
+                    `;
+                }
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function flipMemoryCard(index) {
+            if (memoryLock) return;
+            const card = memoryCards[index];
+            if (card.flipped || card.matched) return;
+
+            card.flipped = true;
+            flippedCards.push(index);
+
+            // Při otočení francouzské karty automaticky přehrát výslovnost
+            if (card.type === 'fr') {
+                speakText(card.full);
+            }
+
+            renderMemoryGrid();
+
+            if (flippedCards.length === 2) {
+                memoryMoves++;
+                document.getElementById('memory-moves').textContent = memoryMoves;
+                memoryLock = true;
+
+                const [idx1, idx2] = flippedCards;
+                const card1 = memoryCards[idx1];
+                const card2 = memoryCards[idx2];
+
+                if (card1.pairId === card2.pairId) {
+                    setTimeout(() => {
+                        card1.matched = true;
+                        card2.matched = true;
+                        matchedPairs++;
+                        document.getElementById('memory-pairs').textContent = `${matchedPairs} / 6`;
+                        flippedCards = [];
+                        memoryLock = false;
+                        renderMemoryGrid();
+
+                        if (matchedPairs === 6) {
+                            const vicBox = document.getElementById('memory-victory');
+                            vicBox.classList.remove('hidden');
+                            document.getElementById('memory-victory-text').textContent = `Zvládl(a) jsi to na ${memoryMoves} tahů! Klikni na libovolnou kartu pro zopakování výslovnosti.`;
+                        }
+                    }, 550);
+                } else {
+                    setTimeout(() => {
+                        card1.flipped = false;
+                        card2.flipped = false;
+                        flippedCards = [];
+                        memoryLock = false;
+                        renderMemoryGrid();
+                    }, 1050);
+                }
+            }
+        }
+
+        // 9. SEKCE 6: SKLÁDÁNÍ SLOV (SPELLING)
+        let spellingItems = [];
+        let currentSpellingIdx = 0;
+        let spellingScore = 0;
+        let letterPool = [];
+        let builtLetters = [];
+        let spellingSolved = false;
+
+        function initSpellingGame() {
+            // Vybereme 8 vhodných slovíček z databáze (bez apostrofů a mezer navíc, max 14 znaků)
+            const eligible = vocabularyData.filter(item => !item.full.includes("'") && item.full.length <= 15);
+            spellingItems = [...eligible].sort(() => Math.random() - 0.5).slice(0, 8);
+            currentSpellingIdx = 0;
+            spellingScore = 0;
+            document.getElementById('spelling-score').textContent = `0 / ${spellingItems.length}`;
+            setupSpellingRound();
+        }
+
+        function setupSpellingRound() {
+            if (currentSpellingIdx >= spellingItems.length) {
+                renderSpellingGame();
+                return;
+            }
+            const item = spellingItems[currentSpellingIdx];
+            const target = item.full.toLowerCase();
+            spellingSolved = false;
+            builtLetters = [];
+
+            // Vytvoříme žetony z jednotlivých znaků (včetně mezery mezi členem a slovem)
+            letterPool = target.split('').map((ch, i) => ({
+                id: i,
+                char: ch,
+                used: false
+            })).sort(() => Math.random() - 0.5);
+
+            renderSpellingGame();
+        }
+
+        function renderSpellingGame() {
+            const container = document.getElementById('spelling-container');
+
+            if (currentSpellingIdx >= spellingItems.length) {
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="text-6xl">✍️</div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Parfait ! Všechna slovíčka jsou poskládaná.</h3>
+                        <p class="text-slate-600">Úspěšně jsi složil(a) <strong class="text-indigo-600 text-lg">${spellingScore} z ${spellingItems.length}</strong> slov.</p>
+                        <button onclick="initSpellingGame()" class="mt-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md transition">
+                            🔄 Hrát s novými slovíčky
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const item = spellingItems[currentSpellingIdx];
+            const targetChars = item.full.toLowerCase().split('');
+            const currentAttempt = builtLetters.map(idx => letterPool[idx].char).join('');
+            const isFullAttempt = builtLetters.length === targetChars.length;
+            const isWrongAttempt = isFullAttempt && !spellingSolved;
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                    <span>Slovíčko ${currentSpellingIdx + 1} z ${spellingItems.length}</span>
+                    <span>Psaní včetně členu</span>
+                </div>
+
+                <!-- Zadání: Obrázek + český význam + možnost poslechu -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="text-5xl bg-white w-16 h-16 rounded-2xl flex items-center justify-center border border-slate-200 shadow-sm shrink-0">
+                            ${item.emoji}
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase">Česky:</div>
+                            <div class="font-display text-2xl font-bold text-slate-900">${item.czech}</div>
+                            <div class="text-xs font-mono text-slate-500 mt-0.5">Výslovnost: ${item.phonetic}</div>
+                        </div>
+                    </div>
+                    <button onclick="speakText('${item.full}', this)" class="px-4 py-2.5 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white font-bold text-xs rounded-xl border border-blue-200 transition flex items-center gap-1.5 shrink-0">
+                        <span>🔊</span> Poslechnout
+                    </button>
+                </div>
+
+                <!-- Políčka pro skládané slovo -->
+                <div class="mb-6">
+                    <div class="text-xs font-bold text-slate-500 mb-2 text-center">Tvé slovo (klikni na písmeno nahoře pro jeho vrácení):</div>
+                    <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 min-h-[54px] p-3 rounded-2xl border-2 ${
+                        spellingSolved ? 'bg-emerald-50 border-emerald-400' : (isWrongAttempt ? 'bg-rose-50 border-rose-400' : 'bg-indigo-50/50 border-indigo-200')
+                    }">
+                        ${targetChars.map((expectedChar, slotIdx) => {
+                            const poolIdx = builtLetters[slotIdx];
+                            const hasChar = poolIdx !== undefined;
+                            const charToShow = hasChar ? (letterPool[poolIdx].char === ' ' ? '␣' : letterPool[poolIdx].char) : '';
+                            const isSpaceSlot = expectedChar === ' ';
+
+                            return `
+                                <button type="button" onclick="removeBuiltLetterAt(${slotIdx})" ${!hasChar || spellingSolved ? 'disabled' : ''}
+                                    class="w-9 h-11 sm:w-10 sm:h-12 rounded-xl font-display text-lg sm:text-xl font-bold flex items-center justify-center border-2 transition ${
+                                        hasChar 
+                                            ? (spellingSolved 
+                                                ? 'bg-emerald-600 text-white border-emerald-700' 
+                                                : (isWrongAttempt ? 'bg-rose-500 text-white border-rose-600' : 'bg-white text-slate-900 border-indigo-400 hover:bg-rose-50 cursor-pointer shadow-sm'))
+                                            : (isSpaceSlot ? 'bg-slate-200/70 border-dashed border-slate-400 text-slate-400' : 'bg-white/70 border-dashed border-slate-300')
+                                    }">
+                                    ${charToShow}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                    ${isWrongAttempt ? `<p class="text-center text-xs font-bold text-rose-600 mt-2">❌ To ještě není úplně přesně. Zkus opravit pořadí písmen nebo použít nápovědu.</p>` : ''}
+                </div>
+
+                <!-- Zásobník přeházených písmen -->
+                ${!spellingSolved ? `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap justify-center gap-2">
+                            ${letterPool.map((token, idx) => `
+                                <button type="button" onclick="pickSpellingLetter(${idx})" ${token.used ? 'disabled' : ''}
+                                    class="w-10 h-11 sm:w-11 sm:h-12 rounded-xl font-display text-lg font-bold border-2 transition ${
+                                        token.used 
+                                            ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-default' 
+                                            : 'bg-white hover:bg-indigo-600 text-slate-800 hover:text-white border-slate-300 hover:border-indigo-700 shadow-sm cursor-pointer'
+                                    }">
+                                    ${token.char === ' ' ? '␣' : token.char}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                            <button type="button" onclick="backspaceSpellingLetter()" ${builtLetters.length === 0 ? 'disabled' : ''}
+                                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 transition">
+                                ⌫ Smazat poslední
+                            </button>
+                            <button type="button" onclick="giveSpellingHint()"
+                                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
+                                💡 Nápověda (další písmeno)
+                            </button>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <div class="font-display text-lg font-bold text-emerald-900">🎉 Bravo ! „${item.full}“</div>
+                            <div class="text-xs text-emerald-700">Výslovnost: ${item.phonetic} • ${item.czech}</div>
+                        </div>
+                        <button type="button" onclick="nextSpellingRound()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition shrink-0">
+                            Další slovíčko ➡️
+                        </button>
+                    </div>
+                `}
+            `;
+        }
+
+        function pickSpellingLetter(poolIdx) {
+            if (spellingSolved || letterPool[poolIdx].used) return;
+            const targetLength = spellingItems[currentSpellingIdx].full.length;
+            if (builtLetters.length >= targetLength) return;
+
+            letterPool[poolIdx].used = true;
+            builtLetters.push(poolIdx);
+            checkSpellingCompletion();
+            renderSpellingGame();
+        }
+
+        function removeBuiltLetterAt(slotIdx) {
+            if (spellingSolved || slotIdx >= builtLetters.length) return;
+            const poolIdx = builtLetters[slotIdx];
+            letterPool[poolIdx].used = false;
+            builtLetters.splice(slotIdx, 1);
+            renderSpellingGame();
+        }
+
+        function backspaceSpellingLetter() {
+            if (spellingSolved || builtLetters.length === 0) return;
+            const lastPoolIdx = builtLetters.pop();
+            letterPool[lastPoolIdx].used = false;
+            renderSpellingGame();
+        }
+
+        function giveSpellingHint() {
+            if (spellingSolved) return;
+            const targetChars = spellingItems[currentSpellingIdx].full.toLowerCase().split('');
+
+            // Najdeme první pozici, kde je chyba nebo prázdno, a opravíme ji
+            let fixIndex = builtLetters.findIndex((pIdx, sIdx) => letterPool[pIdx].char !== targetChars[sIdx]);
+            if (fixIndex === -1) {
+                fixIndex = builtLetters.length;
+            } else {
+                // Vrátíme chybná písmena od fixIndex dál zpět do zásobníku
+                while (builtLetters.length > fixIndex) {
+                    const removed = builtLetters.pop();
+                    letterPool[removed].used = false;
+                }
+            }
+
+            if (fixIndex < targetChars.length) {
+                const neededChar = targetChars[fixIndex];
+                const availableTokenIdx = letterPool.findIndex(t => !t.used && t.char === neededChar);
+                if (availableTokenIdx !== -1) {
+                    letterPool[availableTokenIdx].used = true;
+                    builtLetters.push(availableTokenIdx);
+                    checkSpellingCompletion();
+                    renderSpellingGame();
+                }
+            }
+        }
+
+        function checkSpellingCompletion() {
+            const item = spellingItems[currentSpellingIdx];
+            const target = item.full.toLowerCase();
+            const attempt = builtLetters.map(idx => letterPool[idx].char).join('');
+
+            if (attempt === target) {
+                spellingSolved = true;
+                spellingScore++;
+                document.getElementById('spelling-score').textContent = `${spellingScore} / ${spellingItems.length}`;
+                speakText(item.full);
+            }
+        }
+
+        function nextSpellingRound() {
+            currentSpellingIdx++;
+            setupSpellingRound();
+        }
+
+        // Inicializace celé aplikace po načtení
+        window.onload = function() {
+            renderVocab('all');
+            initSortGame();
+            initArticlesQuiz();
+            initCountingQuiz();
+            initMemoryGame();
+            initSpellingGame();
+        };
+    </script>
+</body>
+</html>
