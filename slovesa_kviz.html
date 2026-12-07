@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vše o slovesech a přísudku (9. třída)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #d97706;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* HORNÍ LIŠTA */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    /* ČASOVAČ / STOPKY */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.32rem 0.6rem;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-select {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 0.28rem 0.48rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-select option {
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.3rem;
+      font-weight: 900;
+      min-width: 66px;
+      text-align: center;
+      padding: 0.08rem 0.42rem;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .timer-display.warning {
+      background: #dc2626;
+      color: #ffffff;
+      animation: pulse 0.65s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      padding: 0.4rem 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-top:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-top.play-active {
+      background: #16a34a;
+      border-color: #22c55e;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* HLAVNÍ OBSAH */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 2.5rem;
+    }
+
+    /* LIŠTA SKUPIN VE HŘE */
+    .scoreboard-wrap {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .scoreboard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .teams-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .team-card {
+      border-radius: 12px;
+      padding: 0.58rem 0.68rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .team-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .team-card.active-turn {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      outline: 3px solid #0f172a;
+    }
+
+    .turn-pill {
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .team-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.28rem;
+    }
+
+    .team-num-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .team-name-label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      margin-top: 0.22rem;
+    }
+
+    .team-score-val {
+      font-size: 1.24rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-score-btns {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .btn-mini {
+      border: 1px solid rgba(15, 23, 42, 0.24);
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 0.18rem 0.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: #ffffff;
+    }
+
+    /* ÚVODNÍ OBRAZOVKA */
+    .setup-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .setup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .setup-header h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 920px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .panel-box h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-select {
+      padding: 0.45rem 0.7rem;
+      border-radius: 9px;
+      border: 1px solid #94a3b8;
+      font-size: 0.94rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .setup-teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .setup-team-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.44rem 0.6rem;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .setup-team-item input {
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      font-size: 0.94rem;
+      width: 100%;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .launch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    @media (max-width: 720px) {
+      .launch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-launch-primary, .btn-launch-secondary {
+      border: none;
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.3rem;
+      font-weight: 900;
+      font-size: 1.18rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-launch-primary {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+
+    .btn-launch-secondary {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    }
+
+    .btn-launch-primary:hover, .btn-launch-secondary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-launch-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.93;
+    }
+
+    /* HRACÍ DESKA RISKUJ! (6×6) */
+    .board-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 1060px) {
+      .board-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .board-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .cat-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .cat-header {
+      background: #1e293b;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 0.68rem 0.55rem;
+      text-align: center;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .cat-header-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .cat-header-sub {
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      line-height: 1.2;
+    }
+
+    .tile-btn {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 2px solid #1e40af;
+      border-radius: 12px;
+      padding: 0.74rem 0.5rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.2);
+      transition: transform 0.14s, background 0.14s;
+    }
+
+    .tile-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .tile-points {
+      font-size: 1.44rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .tile-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tile-tag.open-tag {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tile-btn.used {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .tile-btn.used .tile-tag {
+      background: #cbd5e1;
+      color: #64748b;
+    }
+
+    /* RYCHLÝ KVÍZ */
+    .quick-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 0.9rem 0;
+    }
+
+    .pill-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .pill-btn.type-active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    /* MODÁLNÍ OKNA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border: 2px solid #cbd5e1;
+    }
+
+    .modal-head {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.88rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .modal-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+
+    .badge {
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .badge-cat {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .badge-pts {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    .badge-type-open {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-type-abcd {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .modal-timer-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.24rem 0.58rem;
+      border-radius: 10px;
+    }
+
+    .modal-body {
+      padding: 1.35rem 1.5rem;
+      overflow-y: auto;
+    }
+
+    .bonus-banner {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-weight: 900;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-prompt {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .q-sentence {
+      background: #f1f5f9;
+      border-left: 5px solid #1d4ed8;
+      padding: 0.82rem 1.05rem;
+      border-radius: 10px;
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 1.05rem;
+      color: #1e293b;
+    }
+
+    .q-sentence u {
+      color: #1d4ed8;
+      text-decoration-thickness: 3px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: #16a34a;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: #dc2626;
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .open-box {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .open-box h4 {
+      color: #b45309;
+      font-size: 1.08rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .open-box p {
+      color: #78350f;
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .answer-box {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .answer-box h4 {
+      color: #14532d;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .answer-box p {
+      color: #166534;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .rule-box {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 0.92rem 1.15rem;
+    }
+
+    .rule-box h4 {
+      color: #1e40af;
+      font-size: 0.96rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .rule-box p {
+      color: #1e3a8a;
+      font-size: 0.95rem;
+    }
+
+    .modal-foot {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 0.82rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 10px;
+      padding: 0.56rem 0.92rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: filter 0.14s;
+    }
+
+    .btn-action:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-action:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn-neutral {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-amber {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-half {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-red {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-blue {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* AHA! MAPA UČIVA */
+    .aha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .aha-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .aha-card h4 {
+      color: #1e3a8a;
+      font-size: 1.02rem;
+      margin-bottom: 0.42rem;
+    }
+
+    .aha-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.91rem;
+      color: #1e293b;
+    }
+
+    .aha-card li {
+      margin-bottom: 0.28rem;
+    }
+
+    /* UČITELSKÝ PŘEHLED OTÁZEK */
+    .bank-cat-block {
+      margin-bottom: 1.4rem;
+    }
+
+    .bank-cat-title {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .bank-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.45rem;
+      background: #f8fafc;
+      font-size: 0.91rem;
+    }
+
+    .bank-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 0.2rem;
+    }
+
+    /* VYHLÁŠENÍ VÍTĚZŮ */
+    .results-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .podium-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .podium-place {
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      min-width: 190px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .podium-place.first {
+      background: #fef9c3;
+      border-color: #eab308;
+      transform: scale(1.06);
+    }
+
+    .ranking-table {
+      max-width: 650px;
+      margin: 0 auto 1.5rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HORNÍ LIŠTA -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">9. TŘÍDA • ČJ</span>
+      <div>
+        <h1>Vše o slovesech a přísudku (9. třída)</h1>
+        <small>Interaktivní soutěž pro celou vyučovací hodinu</small>
+      </div>
+    </div>
+
+    <!-- ADAPTIVNÍ ČASOVAČ / STOPKY -->
+    <div class="timer-box">
+      <select id="timerModeSelect" class="timer-select" title="Režim časovače">
+        <option value="auto" selected>Adaptivní (15s ABCD / 30s otevřená)</option>
+        <option value="15">15 s</option>
+        <option value="30">30 s</option>
+        <option value="45">45 s</option>
+        <option value="stopwatch">Stopky (00:00 ↑)</option>
+      </select>
+      <div id="topTimerDisplay" class="timer-display">00:15</div>
+      <button type="button" id="btnTopTimerStart" class="btn-top play-active">▶ Start</button>
+      <button type="button" id="btnTopTimerReset" class="btn-top">↺ Reset</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btnNavBoard" class="btn-top hidden">🎲 Riskuj! (6×6)</button>
+      <button type="button" id="btnNavQuick" class="btn-top hidden">⚡ Rychlý kvíz</button>
+      <button type="button" id="btnNavAha" class="btn-top">📖 Přehled učiva (Aha! mapa)</button>
+      <button type="button" id="btnNavSound" class="btn-top">🔊 Zvuk: Zap</button>
+      <button type="button" id="btnNavResults" class="btn-top hidden">🏆 Vyhlášení vítězů</button>
+      <button type="button" id="btnNavSetup" class="btn-top hidden">⚙ Skupiny</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PANEL SKUPIN VE HŘE -->
+    <section id="scoreboardSection" class="scoreboard-wrap hidden">
+      <div class="scoreboard-head">
+        <span><strong>Skupiny ve hře</strong> (kliknutím na kartu přepnete skupinu <strong>NA TAHU</strong>):</span>
+        <span>Aktivní skupina: <strong id="activeTurnLabel" style="color: #1d4ed8;">1. skupina</strong></span>
+      </div>
+      <div id="teamsStrip" class="teams-strip"></div>
+    </section>
+
+    <!-- 1. ÚVODNÍ OBRAZOVKA -->
+    <section id="setupView" class="setup-card">
+      <div class="setup-header">
+        <div>
+          <h2>Vše o slovesech a přísudku (9. třída)</h2>
+          <p style="color: var(--muted); margin-top: 0.25rem;">
+            Rozdělte třídu do <strong>2 až 12 skupin</strong>. Časovač automaticky nastavuje <strong>15 s na ABCD</strong> a <strong>30 s na otevřené otázky</strong>.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="btnSetupAha" class="btn-action btn-amber">📖 Přehled učiva (Aha! mapa)</button>
+          <button type="button" id="btnSetupBank" class="btn-action btn-neutral">📋 Učitelský přehled všech 54 otázek</button>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- LEVÝ PANEL: SKUPINY -->
+        <div class="panel-box">
+          <div class="control-row">
+            <h3>1. Počet skupin (2 až 12)</h3>
+            <select id="teamCountSelect" class="form-select" style="font-weight: 800;">
+              <option value="2">2 skupiny</option>
+              <option value="3">3 skupiny</option>
+              <option value="4">4 skupiny</option>
+              <option value="5">5 skupin</option>
+              <option value="6" selected>6 skupin</option>
+              <option value="7">7 skupin</option>
+              <option value="8">8 skupin</option>
+              <option value="9">9 skupin</option>
+              <option value="10">10 skupin</option>
+              <option value="11">11 skupin</option>
+              <option value="12">12 skupin</option>
+            </select>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 0.55rem;">
+            Skupiny jsou přehledně očíslované a barevně odlišené (název můžete kliknutím upravit):
+          </p>
+          <div id="setupTeamsList" class="setup-teams-grid"></div>
+        </div>
+
+        <!-- PRAVÝ PANEL: PRAVIDLA A ČAS -->
+        <div class="panel-box">
+          <h3>2. Nastavení časovače a bodování</h3>
+
+          <div class="control-row">
+            <label for="setupTimerSelect"><strong>Režim časovače:</strong></label>
+            <select id="setupTimerSelect" class="form-select" style="font-weight: 700;">
+              <option value="auto" selected>Adaptivní (15s ABCD / 30s otevřená)</option>
+              <option value="15">Pevných 15 s</option>
+              <option value="30">Pevných 30 s</option>
+              <option value="45">Pevných 45 s</option>
+              <option value="stopwatch">Stopky (00:00 ↑)</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label for="autoTimerCheck"><strong>Spouštět odpočet automaticky při otevření otázky:</strong></label>
+            <input type="checkbox" id="autoTimerCheck" checked style="width: 20px; height: 20px; cursor: pointer;" />
+          </div>
+
+          <div class="control-row">
+            <label for="penaltyCheck"><strong>Odečítat polovinu bodů při chybě:</strong></label>
+            <input type="checkbox" id="penaltyCheck" style="width: 20px; height: 20px; cursor: pointer;" />
+          </div>
+
+          <div style="margin-top: 0.85rem; padding: 0.85rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; font-size: 0.88rem; color: #1e3a8a;">
+            <strong>Systematická stavba desky Riskuj! (6×6):</strong><br />
+            1. Druhy sloves • 2. Mluvnické kategorie a způsoby • 3. Slovesný rod • 4. Slovesný vid • 5. Třídy, vzory a určité/neurčité tvary • 6. Druhy přísudku.<br />
+            <em>Od pevných základů (100 b.) po náročnější úlohy pro 9. ročník (600 b.).</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- DVĚ HLAVNÍ SPUŠTĚCÍ TLAČÍTKA -->
+      <div class="launch-grid">
+        <button type="button" id="btnStartRiskuj" class="btn-launch-primary">
+          <span>🎲 Hrát Týmové Riskuj! (Deska 6×6)</span>
+          <span class="btn-launch-sub">36 otázek podle obtížnosti + 4 skryté bonusy 2× BODY</span>
+        </button>
+
+        <button type="button" id="btnStartQuick" class="btn-launch-secondary">
+          <span>⚡ Hrát Rychlý kvíz</span>
+          <span class="btn-launch-sub">54 otázek s filtrem okruhu i typu + Bleskový rozstřel (500 b.)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. REŽIM RISKUJ! (6×6) -->
+    <section id="boardView" class="hidden">
+      <div class="board-bar">
+        <div style="font-size: 0.94rem;">
+          <strong>Týmové Riskuj! (6×6):</strong> Zbývá <strong id="boardRemainingLabel" style="color: #1d4ed8;">36</strong> / 36 políček • Skryta <strong>4 bonusová políčka (2× BODY!)</strong>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="btnBoardShootout" class="btn-action btn-amber">⚡ Bleskový rozstřel (500 b.)</button>
+          <button type="button" id="btnBoardReset" class="btn-action btn-neutral">🔄 Obnovit desku</button>
+        </div>
+      </div>
+      <div id="boardGrid" class="board-grid"></div>
+    </section>
+
+    <!-- 3. REŽIM RYCHLÝ KVÍZ -->
+    <section id="quickView" class="hidden">
+      <div class="quick-card">
+        <div style="font-size: 2.2rem; margin-bottom: 0.25rem;">⚡</div>
+        <h2 style="font-size: 1.58rem; font-weight: 900;">
+          Rychlý kvíz — v zásobníku zbývá <span id="quickPoolLabel" style="color: #1d4ed8;">54</span> otázek
+        </h2>
+        <p style="color: var(--muted); margin-top: 0.25rem; font-size: 1.04rem;">
+          Právě na tahu: <strong id="quickTeamLabel" style="color: #1d4ed8;">1. skupina</strong>
+        </p>
+
+        <div id="quickTopicPills" class="topic-pills"></div>
+        <div id="quickTypePills" class="topic-pills"></div>
+
+        <div style="display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap; margin-top: 1.2rem;">
+          <button type="button" id="btnQuickDraw" class="btn-launch-primary" style="flex-direction: row; padding: 0.9rem 1.7rem; font-size: 1.06rem;">
+            🎯 Vylosovat další otázku
+          </button>
+          <button type="button" id="btnQuickShootout" class="btn-launch-secondary" style="flex-direction: row; padding: 0.9rem 1.5rem; font-size: 1.04rem;">
+            ⚡ Bleskový rozstřel (500 b.)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VYHLÁŠENÍ VÍTĚZŮ -->
+    <section id="resultsView" class="results-card hidden">
+      <div style="font-size: 2.6rem;">🏆</div>
+      <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 0.25rem;">Vyhlášení vítězů</h2>
+      <p style="color: var(--muted);">Konečné pořadí skupin po procvičení sloves a přísudku:</p>
+      <div id="podiumRow" class="podium-row"></div>
+      <div id="rankingTable" class="ranking-table"></div>
+      <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" id="btnResultsBack" class="btn-action btn-neutral">← Zpět do hry</button>
+        <button type="button" id="btnResultsAha" class="btn-action btn-amber">📖 Přehled učiva (Aha! mapa)</button>
+        <button type="button" id="btnResultsRestart" class="btn-action btn-blue">🔄 Nová soutěž</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODÁLNÍ OKNO OTÁZKY -->
+  <div id="questionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-badges">
+          <span id="qBadgeCat" class="badge badge-cat">Okruh</span>
+          <span id="qBadgePts" class="badge badge-pts">100 b.</span>
+          <span id="qBadgeType" class="badge badge-type-abcd">ABCD • 15 s</span>
+        </div>
+
+        <div class="modal-timer-inline">
+          <span id="modalTimerDisplay" class="timer-display" style="font-size: 1.12rem; min-width: 58px;">00:15</span>
+          <button type="button" id="btnModalTimerToggle" class="btn-top play-active" style="padding: 0.26rem 0.52rem;">⏸ Pauza</button>
+          <button type="button" id="btnModalTimerReset" class="btn-top" style="padding: 0.26rem 0.52rem;">↺</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.45rem;">
+          <label for="modalTeamSelect" style="font-size: 0.84rem; font-weight: 700;">Bodovat:</label>
+          <select id="modalTeamSelect" class="timer-select"></select>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="qBonusBanner" class="bonus-banner hidden">
+          <span>🌟 BONUSOVÉ POLÍČKO: DVOJNÁSOBEK BODŮ!</span>
+          <span>2× BODY!</span>
+        </div>
+
+        <div id="qPromptText" class="q-prompt">Text otázky</div>
+        <div id="qSentenceBox" class="q-sentence hidden"></div>
+
+        <!-- MOŽNOSTI ABCD -->
+        <div id="qOptionsGrid" class="options-grid"></div>
+
+        <!-- OTEVŘENÁ OTÁZKA BEZ MOŽNOSTÍ -->
+        <div id="qOpenBox" class="open-box hidden">
+          <h4>🧠 OTEVŘENÁ OTÁZKA BEZ MOŽNOSTÍ (30 s)</h4>
+          <p>Skupina promyslí a zformuluje odpověď vlastními slovy. Poté odhalte vzorovou odpověď:</p>
+          <button type="button" id="btnOpenReveal" class="btn-action btn-blue" style="font-size: 1rem; padding: 0.72rem 1.3rem;">
+            👁 Zobrazit odpověď a pravidlo
+          </button>
+        </div>
+
+        <!-- SPRÁVNÁ ODPOVĚĎ A PRAVIDLO -->
+        <div id="qAnswerBox" class="answer-box hidden">
+          <h4>✅ Správná odpověď:</h4>
+          <p id="qAnswerText"></p>
+        </div>
+
+        <div id="qRuleBox" class="rule-box hidden">
+          <h4>📝 Jazykové vysvětlení:</h4>
+          <p id="qRuleText"></p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.42rem;">
+          <button type="button" id="btnHint5050" class="btn-action btn-amber">🌗 50:50 Nápověda</button>
+          <button type="button" id="btnRevealAll" class="btn-action btn-neutral">👁 Zobrazit odpověď</button>
+          <button type="button" id="btnAwardFull" class="btn-action btn-green">✓ Správně (+100 b.)</button>
+          <button type="button" id="btnAwardHalf" class="btn-action btn-half hidden">½ Částečně (+50 b.)</button>
+          <button type="button" id="btnAwardWrong" class="btn-action btn-red">✗ Chyba</button>
+        </div>
+        <button type="button" id="btnModalNext" class="btn-action btn-blue">Pokračovat ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: PŘEHLED UČIVA (AHA! MAPA) -->
+  <div id="ahaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 1080px;">
+      <div class="modal-head">
+        <strong style="font-size: 1.12rem;">📖 Přehled učiva (Aha! mapa): Vše o slovesech a přísudku (9. třída)</strong>
+        <button type="button" id="btnCloseAha" class="btn-top">✖ Zavřít</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--muted); margin-bottom: 1rem;">
+          Přehledné shrnutí učiva 9. ročníku:
+        </p>
+        <div class="aha-grid">
+          <div class="aha-card">
+            <h4>1. Druhy sloves podle významu</h4>
+            <ul>
+              <li><strong>Plnovýznamová:</strong> mají vlastní dějový význam (<em>číst, kreslit, zpívat, zůstat</em>).</li>
+              <li><strong>Neplnovýznamová (pomocná):</strong>
+                <br>• <em>způsobová (modální):</em> muset, moct, smět, chtít, mít + infinitiv
+                <br>• <em>fázová:</em> začít/začínat, přestat/přestávat, zůstat stát + infinitiv
+                <br>• <em>sponová:</em> pouze <strong>být, bývat, stát se, stávat se</strong> + jméno (<em>zůstat</em> sem nepatří!)
+              </li>
+            </ul>
+          </div>
+
+          <div class="aha-card">
+            <h4>2. Mluvnické kategorie a 3 způsoby</h4>
+            <ul>
+              <li><strong>Určujeme:</strong> osobu, číslo, čas, způsob, slovesný rod, vid, <strong>třídu a vzor</strong> (u příčestí v minulém čase či trpném rodě také <strong>jmenný rod</strong>).</li>
+              <li><strong>3 způsoby:</strong> oznamovací (<em>píše</em>), rozkazovací (<em>piš!</em>), podmiňovací přítomný (<em>psal bych</em>) a minulý (<em>byl bych přišel</em>).</li>
+              <li><strong>Čas:</strong> Určujeme ho pouze u způsobu oznamovacího.</li>
+            </ul>
+          </div>
+
+          <div class="aha-card">
+            <h4>3. Slovesný rod (činný a trpný)</h4>
+            <ul>
+              <li><strong>Rod činný:</strong> podmět děj sám vykonává (<em>Architekt navrhl knihovnu.</em>).</li>
+              <li><strong>Opisný trpný rod:</strong> tvar slovesa <em>být</em> + příčestí trpné (<em>Knihovna byla navržena architektem.</em>).</li>
+              <li><strong>Zvratný trpný rod:</strong> 3. osoba slovesa + <em>se</em> (<em>Chléb se peče každé ráno.</em>).</li>
+            </ul>
+          </div>
+
+          <div class="aha-card">
+            <h4>4. Slovesný vid</h4>
+            <ul>
+              <li><strong>Vid nedokonavý:</strong> děj probíhá, není ukončen (<em>psát, přepisovat</em>).</li>
+              <li><strong>Vid dokonavý:</strong> děj ukončený, ohraničený (<em>napsat, opsat</em>).</li>
+              <li><strong>Zkouška:</strong> Lze spojit s <em>„budu + infinitiv“</em>? ANO = <strong>nedokonavý</strong> (<em>budu psát</em>), NE = <strong>dokonavý</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="aha-card">
+            <h4>5. Třídy, vzory a určité/neurčité tvary</h4>
+            <ul>
+              <li>Třídu a vzor určujeme podle <strong>3. os. č. j. času přítomného</strong> (u dokonavých budoucího):</li>
+              <li><strong>1. (-e):</strong> nese, bere, maže, peče, umře • <strong>2. (-ne):</strong> tiskne, mine, začne</li>
+              <li><strong>3. (-je):</strong> kryje, kupuje • <strong>4. (-í):</strong> prosí, trpí, sází • <strong>5. (-á):</strong> dělá</li>
+              <li><strong>Neurčité tvary:</strong> infinitiv (<em>psát</em>), příčestí činné (<em>psal</em>), příčestí trpné (<em>psán</em>), slovesné přídavné jméno (<em>píšící, psaný</em>).</li>
+            </ul>
+          </div>
+
+          <div class="aha-card">
+            <h4>6. Druhy přísudku ve větě</h4>
+            <ul>
+              <li><strong>Přísudek slovesný jednoduchý:</strong> 1 plnovýznamové sloveso, i ve složeném tvaru (<em>jsme procvičovali, tatínek jel nakoupit</em>).</li>
+              <li><strong>Přísudek slovesný složený:</strong> způsobové/fázové sloveso + infinitiv (<em>musí uklidit, začalo pršet</em>).</li>
+              <li><strong>Přísudek jmenný:</strong> se sponou (<em>se stal architektem</em>) nebo beze spony (<em>Mladost – radost.</em>).</li>
+              <li><strong>Přísudek neslovesný:</strong> citoslovečný (<em>Žába žbluňk.</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: UČITELSKÝ PŘEHLED OTÁZEK -->
+  <div id="bankModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 1020px;">
+      <div class="modal-head">
+        <strong style="font-size: 1.1rem;">📋 Učitelský přehled všech 54 otázek a vzorových odpovědí</strong>
+        <button type="button" id="btnCloseBank" class="btn-top">✖ Zavřít</button>
+      </div>
+      <div id="bankModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastEl" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 12 VÝRAZNÝCH BAREV PRO SKUPINY 1–12 */
+      const TEAM_PALETTE = [
+        { bg: "#eff6ff", border: "#2563eb", badge: "#1d4ed8" },
+        { bg: "#fef2f2", border: "#dc2626", badge: "#b91c1c" },
+        { bg: "#f0fdf4", border: "#16a34a", badge: "#15803d" },
+        { bg: "#fffbeb", border: "#d97706", badge: "#b45309" },
+        { bg: "#faf5ff", border: "#9333ea", badge: "#7e22ce" },
+        { bg: "#ecfeff", border: "#0891b2", badge: "#0e7490" },
+        { bg: "#fdf2f8", border: "#db2777", badge: "#be185d" },
+        { bg: "#f7fee7", border: "#65a30d", badge: "#4d7c0f" },
+        { bg: "#eef2ff", border: "#4f46e5", badge: "#4338ca" },
+        { bg: "#fff7ed", border: "#ea580c", badge: "#c2410c" },
+        { bg: "#f0fdfa", border: "#0d9488", badge: "#0f766e" },
+        { bg: "#f8fafc", border: "#475569", badge: "#334155" }
+      ];
+
+      /* 6 SYSTEMATICKÝCH OKRUHŮ */
+      const CATEGORIES = [
+        { id: "druhy", title: "1. Druhy sloves", subtitle: "významová × pomocná, zvratnost" },
+        { id: "kategorie", title: "2. Kategorie a způsoby", subtitle: "kategorie, způsoby, vykání" },
+        { id: "rod", title: "3. Slovesný rod", subtitle: "činný × trpný opisný a zvratný" },
+        { id: "vid", title: "4. Slovesný vid", subtitle: "dokonavý × nedokonavý, vidové dvojice" },
+        { id: "tridy", title: "5. Třídy, vzory a tvary", subtitle: "určité × neurčité tvary, 5 tříd" },
+        { id: "prisudek", title: "6. Druhy přísudku", subtitle: "slovesný, jmenný, neslovesný" }
+      ];
+
+      /* DATABÁZE 54 OTÁZEK (36 NA DESKU 6×6 + 18 DO RYCHLÉHO KVÍZU) */
+      const QUESTIONS = [
+        /* ================= 1. DRUHY SLOVES ================= */
+        {
+          id: "s1-100", board: true, type: "abcd", category: "druhy", points: 100,
+          prompt: "Jaký je základní rozdíl mezi slovesy plnovýznamovými a neplnovýznamovými (pomocnými)?",
+          sentence: "Porovnej dvojici: Malíř maluje obraz. × Malíř musí malovat obraz.",
+          options: [
+            "Plnovýznamová mají vlastní věcný význam, neplnovýznamová sama o sobě význam věty nevyjádří",
+            "Plnovýznamová jsou vždy zvratná, neplnovýznamová vždy nezvratná",
+            "Plnovýznamová tvoří pouze minulý čas, neplnovýznamová pouze přítomný",
+            "Plnovýznamová nemají infinitiv, neplnovýznamová mají pouze infinitiv"
+          ],
+          correct: 0,
+          rule: "Plnovýznamová slovesa (malovat, číst, běžet) nesou vlastní dějový význam; neplnovýznamová (způsobová, fázová, sponová) doplňují jiné sloveso nebo jméno."
+        },
+        {
+          id: "s1-200", board: true, type: "open", category: "druhy", points: 200,
+          prompt: "Vyjmenuj alespoň 4 způsobová (modální) slovesa a uveď, jaký větný člen tvoří spolu s infinitivem plnovýznamového slovesa.",
+          sentence: "Příklad: Žáci musí odevzdat referát včas.",
+          modelAnswer: "Muset, moct (moci), smět, chtít, mít (ve významu povinnosti). Spolu s infinitivem tvoří přísudek slovesný složený.",
+          rule: "Způsobová slovesa (muset, moct, smět, chtít, mít) vyjadřují nutnost, možnost nebo vůli a s infinitivem tvoří přísudek slovesný složený."
+        },
+        {
+          id: "s1-300", board: true, type: "abcd", category: "druhy", points: 300,
+          prompt: "Která z následujících možností obsahuje pouze slovesa sponová?",
+          sentence: "Sponová slovesa pojí podmět se jmennou částí přísudku a sama nemají plný věcný význam.",
+          options: [
+            "být, bývat, stát se, stávat se",
+            "být, zůstat, zdát se, muset",
+            "začít, přestat, zůstat, bývat",
+            "stát se, chtít, smět, mít"
+          ],
+          correct: 0,
+          rule: "Mezi sponová slovesa v češtině řadíme pouze slovesa být, bývat, stát se, stávat se. Sloveso zůstat mezi sponová slovesa nepatří."
+        },
+        {
+          id: "s1-400", board: true, type: "open", category: "druhy", points: 400,
+          prompt: "Urči funkci slovesa „být“ v každé ze čtyř uvedených vět.",
+          sentence: "1) Babička byla na zahradě. • 2) Babička byla učitelkou. • 3) Babička byla pozvána na oslavu. • 4) Byla jsem tam celý den.",
+          modelAnswer: "1) plnovýznamové (nacházet se) • 2) sponové (součást přísudku jmenného se sponou) • 3) pomocné (tvoří opisný trpný rod) • 4) pomocné (tvoří minulý čas)",
+          rule: "Sloveso být může vystupovat jako plnovýznamové, sponové i pomocné (pro minulý čas, podmiňovací způsob a opisný trpný rod)."
+        },
+        {
+          id: "s1-500", board: true, type: "abcd", category: "druhy", points: 500,
+          prompt: "Ve které větě plní sloveso „zůstat“ funkci fázového slovesa?",
+          sentence: "Rozlišuj plnovýznamové užití a spojení s infinitivem vyjadřujícím trvání děje.",
+          options: [
+            "Překvapením zůstal stát na prahu dveří.",
+            "Po vyučování zůstal Petr v knihovně.",
+            "Všechny knihy zůstaly na svém místě.",
+            "Náš třídní učitel zůstal i letos stejný."
+          ],
+          correct: 0,
+          rule: "Sloveso zůstat je fázové tehdy, když se pojí s infinitivem významového slovesa a vyjadřuje trvání děje (zůstal stát, zůstal sedět)."
+        },
+        {
+          id: "s1-600", board: true, type: "open", category: "druhy", points: 600,
+          prompt: "Vysvětli mluvnický rozdíl mezi zvratností sloves „bát se“ a „česat se“.",
+          sentence: "Porovnej věty: Dítě se bojí tmy. × Dívka se češe před zrcadlem.",
+          modelAnswer: "U slovesa „bát se“ je „se“ pevnou součástí slovesa, protože bez něj sloveso neexistuje. U slovesa „česat se“ je „se“ zvratné zájmeno ve 4. pádě (= česat sebe) a existuje i nezvratné sloveso „česat“.",
+          rule: "Slovesa jako bát se, smát se, dívat se mají se/si jako svou neoddělitelnou součást; u sloves jako česat se, mýt se lze se nahradit tvarem sebe."
+        },
+
+        /* ================= 2. KATEGORIE A ZPŮSOBY ================= */
+        {
+          id: "s2-100", board: true, type: "abcd", category: "kategorie", points: 100,
+          prompt: "Které mluvnické kategorie určujeme u sloves v určitém tvaru?",
+          sentence: "Vyber kompletní výčet slovesných kategorií.",
+          options: [
+            "Osobu, číslo, čas, způsob, slovesný rod a vid",
+            "Pád, číslo, rod a vzor",
+            "Osobu, pád, čas, vid a stupeň",
+            "Číslo, čas, pád, způsob a rod"
+          ],
+          correct: 0,
+          rule: "U určitých slovesných tvarů určujeme osobu, číslo, čas, způsob, slovesný rod a vid (a navíc slovesnou třídu a vzor)."
+        },
+        {
+          id: "s2-200", board: true, type: "open", category: "kategorie", points: 200,
+          prompt: "U kterého ze tří slovesných způsobů určujeme mluvnický čas a u kterých způsobů čas neurčujeme?",
+          sentence: "Porovnej tvary: čteme – čtěte – četli bychom.",
+          modelAnswer: "Mluvnický čas určujeme pouze u způsobu oznamovacího (přítomný, minulý, budoucí). U způsobu rozkazovacího a podmiňovacího čas neurčujeme.",
+          rule: "Čas je mluvnickou kategorií vázanou pouze na způsob oznamovací; v rozkazovacím a podmiňovacím způsobu čas neurčujeme."
+        },
+        {
+          id: "s2-300", board: true, type: "abcd", category: "kategorie", points: 300,
+          prompt: "Urči správně osobu, číslo, způsob, rod, vid, třídu a vzor u podtrženého slovesného tvaru.",
+          sentence: "Závodník by jistě <u>přinesl</u> týmu další zlatou medaili.",
+          options: [
+            "3. os., č. j., zp. podmiňovací přítomný, rod činný, vid dokonavý, 1. tř., vz. nese",
+            "3. os., č. j., zp. oznamovací minulý, rod činný, vid dokonavý, 1. tř., vz. nese",
+            "3. os., č. j., zp. podmiňovací minulý, rod činný, vid nedokonavý, 1. tř., vz. bere",
+            "1. os., č. j., zp. podmiňovací přítomný, rod trpný, vid dokonavý, 2. tř., vz. tiskne"
+          ],
+          correct: 0,
+          rule: "Tvar „by přinesl“ vyjadřuje 3. os. č. j. podmiňovacího způsobu přítomného, rod činný, vid dokonavý; 3. os. č. j. on přinese -> 1. třída, vzor nese."
+        },
+        {
+          id: "s2-400", board: true, type: "open", category: "kategorie", points: 400,
+          prompt: "Urči všechny mluvnické kategorie (osobu, číslo, způsob, slovesný rod, vid), třídu a vzor u podtrženého slovesného tvaru.",
+          sentence: "V létě <u>bychom procestovali</u> celou jižní Moravu.",
+          modelAnswer: "1. osoba, číslo množné, způsob podmiňovací přítomný (čas se u podmiňovacího způsobu neurčuje), rod činný, vid dokonavý; 3. třída, vzor kupuje (on procestuje).",
+          rule: "U podmiňovacího způsobu neurčujeme mluvnický čas. Sloveso procestovat je dokonavé a podle 3. osoby čísla jednotného (on procestuje) patří do 3. slovesné třídy ke vzoru kupuje."
+        },
+        {
+          id: "s2-500", board: true, type: "open", category: "kategorie", points: 500,
+          prompt: "Oprav chyby v utvoření spisovného podmiňovacího způsobu ve větě.",
+          sentence: "Kdyby jste ten úkol udělali včas, by jsme mohli jít dříve domů.",
+          modelAnswer: "Spisovně: Kdybyste ten úkol udělali/udělaly včas, mohli/mohly bychom jít dříve domů.",
+          rule: "Spisovné tvary podmiňovacího způsobu jsou bych, bys, by, bychom, byste, by. Příklonka bychom nestojí na absolutním začátku věty ani za čárkou."
+        },
+        {
+          id: "s2-600", board: true, type: "open", category: "kategorie", points: 600,
+          prompt: "Rozliš podmiňovací způsob přítomný a minulý u dvou uvedených slovesných tvarů a u obou urči osobu, číslo, vid, třídu a vzor.",
+          sentence: "1) Byli bychom přinesli všechny podklady včas. • 2) Kdyby čekali na nástupišti, nezmeškali by vlak.",
+          modelAnswer: "1) Byli bychom přinesli: podmiňovací způsob minulý, 1. os., č. mn., vid dokonavý, 1. tř., vz. nese (on přinese). • 2) Kdyby čekali: podmiňovací způsob přítomný, 3. os., č. mn., vid nedokonavý, 5. tř., vz. dělá (on čeká).",
+          rule: "Podmiňovací způsob minulý se tvoří vložením příčestí činného slovesa být (byl bych přinesl); přítomný pouze tvarem bych + příčestí (čekali by)."
+        },
+
+        /* ================= 3. SLOVESNÝ ROD ================= */
+        {
+          id: "s3-100", board: true, type: "abcd", category: "rod", points: 100,
+          prompt: "Co vyjadřuje slovesný rod činný?",
+          sentence: "Porovnej věty: Zahradník zasadil strom. × Strom byl zasazen zahradníkem.",
+          options: [
+            "Podmět je původcem děje, děj sám vykonává",
+            "Podmět děj nevykonává, ale je jím zasažen",
+            "Děj probíhá pouze v přítomném čase",
+            "Sloveso nemá ve větě žádný podmět"
+          ],
+          correct: 0,
+          rule: "V rodě činném podmět děj sám vykonává (Zahradník zasadil strom); v rodě trpném je podmět dějem zasažen (Strom byl zasazen)."
+        },
+        {
+          id: "s3-200", board: true, type: "open", category: "rod", points: 200,
+          prompt: "Uveď oba způsoby, jakými se v češtině tvoří slovesný rod trpný, a ke každému napiš vlastní příklad.",
+          sentence: "Rozlišujeme opisný trpný rod a zvratný trpný rod.",
+          modelAnswer: "1) Opisný trpný rod: tvar slovesa být + příčestí trpné (např. Most byl opraven.). • 2) Zvratný trpný rod: 3. osoba slovesa + zvratné zájmeno se (např. V pekárně se peče chléb.).",
+          rule: "Trpný rod má dvě podoby: opisný (být + příčestí trpné) a zvratný (3. osoba činného slovesa + se)."
+        },
+        {
+          id: "s3-300", board: true, type: "abcd", category: "rod", points: 300,
+          prompt: "Ve které větě je sloveso v rodě trpném zvratném?",
+          sentence: "Pozor na rozdíl mezi zvratným trpným rodem a běžným zvratným slovesem v rodě činném.",
+          options: [
+            "V naší obci se staví nová sportovní hala.",
+            "Bratr se ráno oblékl a odešel do školy.",
+            "Děti se celý týden těšily na výlet.",
+            "Petra se dlouze dívala z okna."
+          ],
+          correct: 0,
+          rule: "Ve větě „V naší obci se staví nová sportovní hala“ je hala předmětem děje (někdo ji staví) -> jde o zvratný trpný rod."
+        },
+        {
+          id: "s3-400", board: true, type: "open", category: "rod", points: 400,
+          prompt: "Převeď větu z rodu činného do opisného rodu trpného tak, aby zůstal zachován mluvnický čas i slovesný vid.",
+          sentence: "Zkušený architekt navrhl moderní městskou knihovnu.",
+          modelAnswer: "Moderní městská knihovna byla navržena zkušeným architektem.",
+          rule: "Při převodu z činného do trpného rodu se předmět ve 4. pádě stává podmětem v 1. pádě a původní podmět se vyjadřuje 7. pádem (architektem)."
+        },
+        {
+          id: "s3-500", board: true, type: "abcd", category: "rod", points: 500,
+          prompt: "Urči slovesný rod v obou větách: 1) Vstupenky se prodávají u pokladny. 2) Chlapec se posadil do první lavice.",
+          sentence: "Rozliš původce děje v obou výpovědích.",
+          options: [
+            "1) rod trpný (zvratný) • 2) rod činný",
+            "1) rod činný • 2) rod trpný (zvratný)",
+            "Obě věty jsou v rodě trpném zvratném",
+            "Obě věty jsou v rodě činném"
+          ],
+          correct: 0,
+          rule: "Vstupenky se samy neprodávají (jsou prodávány -> rod trpný zvratný). Chlapec se posadil sám -> rod činný."
+        },
+        {
+          id: "s3-600", board: true, type: "open", category: "rod", points: 600,
+          prompt: "Převeď větu do slovesného rodu činného tak, aby zůstal zachován původní čas i vid slovesa, a uveď dvě mluvnické změny, ke kterým při převodu došlo.",
+          sentence: "Nový most přes řeku byl architekty navržen už loni.",
+          modelAnswer: "Převod: Architekti navrhli nový most přes řeku už loni. • Změny: 1) Původní činitel v 7. pádě (architekty) se stal podmětem v 1. pádě (architekti); 2) Původní podmět v 1. pádě (nový most) se stal předmětem ve 4. pádě (nový most), přičemž zůstal zachován minulý čas i dokonavý vid.",
+          rule: "Při převodu z opisného trpného rodu do činného rodu se původce děje přesouvá ze 7. pádu do 1. pádu (podmět) a zasažený předmět z 1. pádu do 4. pádu (předmět); čas (minulý) i vid (dokonavý) se nemění."
+        },
+
+        /* ================= 4. SLOVESNÝ VID ================= */
+        {
+          id: "s4-100", board: true, type: "abcd", category: "vid", points: 100,
+          prompt: "Jaký je základní významový rozdíl mezi slovesem nedokonavým a dokonavým?",
+          sentence: "Porovnej slovesa: psát × napsat.",
+          options: [
+            "Nedokonavé vyjadřuje děj probíhající (neukončený), dokonavé děj ukončený (ohraničený)",
+            "Nedokonavé má pouze minulý čas, dokonavé pouze budoucí čas",
+            "Nedokonavé se tvoří předponou, dokonavé vždy příponou",
+            "Nedokonavé vyjadřuje rozkaz, dokonavé přání"
+          ],
+          correct: 0,
+          rule: "Slovesa nedokonavá vyjadřují děj probíhající, neohraničený (psát); slovesa dokonavá vyjadřují děj ukončený, ohraničený (napsat)."
+        },
+        {
+          id: "s4-200", board: true, type: "open", category: "vid", points: 200,
+          prompt: "Popiš spolehlivou mluvnickou zkoušku pomocí slovesa „budu“, kterou ověříme slovesný vid, a předveď ji na dvojici „učit se – naučit se“.",
+          modelAnswer: "Pokud lze sloveso spojit se tvarem „budu + infinitiv“, je nedokonavé (budu se učit -> nedokonavé). Pokud toto spojení utvořit nelze, je sloveso dokonavé (nelze říci *budu se naučit -> naučit se je dokonavé).",
+          rule: "Zkouška s „budu“: budu + infinitiv = vid nedokonavý; tvar jednoduchý pro budoucnost (naučím se) = vid dokonavý."
+        },
+        {
+          id: "s4-300", board: true, type: "abcd", category: "vid", points: 300,
+          prompt: "Které z následujících sloves je vidu dokonavého, přestože nemá žádnou předponu?",
+          sentence: "Pozor na bezpředponová slovesa, která sama o sobě vyjadřují ukončený děj.",
+          options: [
+            "koupit",
+            "kupovat",
+            "stavět",
+            "hledat"
+          ],
+          correct: 0,
+          rule: "Slovesa jako koupit, dát, říct, hodit nebo chytit jsou vidu dokonavého i bez předpony (nelze říci *budu koupit)."
+        },
+        {
+          id: "s4-400", board: true, type: "open", category: "vid", points: 400,
+          prompt: "Urči slovesný vid u všech čtyř sloves a ke každému utvoř protějšek opačného vidu se stejným věcným významem.",
+          sentence: "1) dokoupit • 2) skákat • 3) vyřešit • 4) zametat",
+          modelAnswer: "1) dokoupit (dokonavé) – dokupovat (nedokonavé) • 2) skákat (nedokonavé) – skočit (dokonavé) • 3) vyřešit (dokonavé) – řešit (nedokonavé) • 4) zametat (nedokonavé) – zamést (dokonavé)",
+          rule: "Vidové protějšky tvoříme změnou přípony (dokoupit – dokupovat) nebo přidáním čistě vidové předpony (řešit – vyřešit, zametat – zamést)."
+        },
+        {
+          id: "s4-500", board: true, type: "abcd", category: "vid", points: 500,
+          prompt: "Jaký mluvnický čas vyjadřuje dokonavé sloveso v tvaru „napíšu“ (např. Zítra ti napíšu zprávu)?",
+          sentence: "Tvar má přítomnou koncovku, ale sloveso je vidu dokonavého.",
+          options: [
+            "Čas budoucí",
+            "Čas přítomný",
+            "Čas minulý",
+            "Čas se u dokonavých sloves neurčuje"
+          ],
+          correct: 0,
+          rule: "Dokonavá slovesa nemají přítomný čas; tvar s přítomnou koncovkou (napíšu, udělám, přijdu) vyjadřuje vždy čas budoucí."
+        },
+        {
+          id: "s4-600", board: true, type: "open", category: "vid", points: 600,
+          prompt: "Urči slovesný vid a mluvnický čas u všech tří podtržených slovesných tvarů v souvětí a vysvětli, proč tvary v 1. a 3. větě nevyjadřují přítomnost.",
+          sentence: "Až zítra <u>přečtu</u> celou knihu, <u>budu ji vracet</u> do knihovny a hned si <u>vyberu</u> jinou.",
+          modelAnswer: "1) přečtu: vid dokonavý, čas budoucí • 2) budu vracet: vid nedokonavý, čas budoucí • 3) vyberu: vid dokonavý, čas budoucí. • Zdůvodnění: Dokonavá slovesa (přečíst, vybrat) nemají přítomný čas, proto jejich tvary s přítomnou koncovkou (přečtu, vyberu) vyjadřují vždy budoucnost.",
+          rule: "Dokonavá slovesa tvoří budoucí čas jednoduchým tvarem (přečtu, vyberu), zatímco nedokonavá slovesa tvoří budoucí čas složeně pomocí tvaru budu + infinitiv (budu vracet)."
+        },
+
+        /* ================= 5. TŘÍDY, VZORY A TVARY ================= */
+        {
+          id: "s5-100", board: true, type: "abcd", category: "tridy", points: 100,
+          prompt: "Podle jakého slovesného tvaru určujeme slovesnou třídu a vzor?",
+          sentence: "Např. u slovesa <u>vyprávět</u> si pomůžeme tvarem <u>on vypráví</u>.",
+          options: [
+            "Podle 3. osoby čísla jednotného času přítomného (u dokonavých budoucího)",
+            "Podle infinitivu zakončeného na -t nebo -ti",
+            "Podle 1. osoby čísla množného času minulého",
+            "Podle rozkazovacího způsobu v 2. osobě čísla jednotného"
+          ],
+          correct: 0,
+          rule: "Slovesnou třídu a vzor určujeme vždy podle 3. osoby čísla jednotného přítomného času (u dokonavých sloves budoucího času): -e (1. tř.), -ne (2. tř.), -je (3. tř.), -í (4. tř.), -á (5. tř.)."
+        },
+        {
+          id: "s5-200", board: true, type: "abcd", category: "tridy", points: 200,
+          prompt: "Který z uvedených tvarů je neurčitý slovesný tvar?",
+          sentence: "Porovnej tvary slovesa psát: <u>psát</u> – <u>píšeme</u> – <u>psal by</u> – <u>napiš!</u>",
+          options: [
+            "psát",
+            "píšeme",
+            "psal by",
+            "napiš!"
+          ],
+          correct: 0,
+          rule: "Neurčitým tvarem slovesným je v 9. ročníku především infinitiv (psát), u něhož neurčujeme osobu, číslo, čas ani způsob. Tvary píšeme, psal by i napiš! jsou určité slovesné tvary."
+        },
+        {
+          id: "s5-300", board: true, type: "abcd", category: "tridy", points: 300,
+          prompt: "Do které slovesné třídy a ke kterému vzoru patří sloveso „dopisovat“ (on dopisuje)?",
+          sentence: "Večer si kamarádi pravidelně <u>dopisují</u> o zážitcích ze školy.",
+          options: [
+            "3. třída, vzor kupuje",
+            "3. třída, vzor kryje",
+            "1. třída, vzor maže",
+            "5. třída, vzor dělá"
+          ],
+          correct: 0,
+          rule: "3. osoba čísla jednotného zní „on dopisuje“ (zakončení -uje, minulý čas „dopisoval“) -> 3. slovesná třída, vzor kupuje."
+        },
+        {
+          id: "s5-400", board: true, type: "open", category: "tridy", points: 400,
+          prompt: "Urči slovesnou třídu a vzor u všech tří konkrétních sloves: 1) upekl (on upeče) • 2) rozkvetla (ona rozkvete) • 3) zalila (ona zalije).",
+          sentence: "Převeď si každé sloveso do 3. osoby čísla jednotného.",
+          modelAnswer: "1) upekl (on upeče): 1. třída, vzor peče • 2) rozkvetla (ona rozkvete): 1. třída, vzor nese • 3) zalila (ona zalije): 3. třída, vzor kryje",
+          rule: "1) upeče -> 1. tř., vzor peče; 2) rozkvete (min. čas rozkvetl) -> 1. tř., vzor nese; 3) zalije (min. čas zalil) -> 3. tř., vzor kryje."
+        },
+        {
+          id: "s5-500", board: true, type: "abcd", category: "tridy", points: 500,
+          prompt: "Ve které větě je použito příčestí trpné (nikoli slovesné přídavné jméno)?",
+          sentence: "Rozlišuj jmenný tvar příčestí trpného a přídavné jméno odvozené od slovesa.",
+          options: [
+            "Celý sál byl slavnostně vyzdoben.",
+            "Vstoupili jsme do slavnostně vyzdobeného sálu.",
+            "Na stole ležel pečlivě zabalený dárek.",
+            "Učitel pochválil dobře napsaný sloh."
+          ],
+          correct: 0,
+          rule: "Příčestí trpné má krátké jmenné zakončení (byl vyzdoben, napsán, zabalen) a tvoří opisný trpný rod; tvary vyzdobeného, zabalený, napsaný jsou slovesná přídavná jména."
+        },
+        {
+          id: "s5-600", board: true, type: "open", category: "tridy", points: 600,
+          prompt: "Určete slovesnou třídu a vzor u sloves: vařit, volat.",
+          sentence: "Převeďte obě slovesa do 3. osoby čísla jednotného času přítomného.",
+          modelAnswer: "vařit (on vaří -> zakončení -í, 4. třída, vzor prosí); volat (on volá -> zakončení -á, 5. třída, vzor dělá).",
+          rule: "Slovesnou třídu a vzor určujeme podle 3. osoby čísla jednotného času přítomného: on vaří (oni vaří) -> 4. třída, vzor prosí; on volá -> 5. třída, vzor dělá."
+        },
+        {
+          id: "q-13", board: false, type: "abcd", category: "tridy", points: 200,
+          prompt: "Do které slovesné třídy a ke kterému vzoru patří sloveso „kreslit“ (on kreslí)?",
+          sentence: "Urči podle 3. osoby čísla jednotného přítomného času.",
+          options: [
+            "4. třída, vzor prosí",
+            "4. třída, vzor sází",
+            "5. třída, vzor dělá",
+            "3. třída, vzor kryje"
+          ],
+          correct: 0,
+          rule: "3. osoba čísla jednotného zní „on kreslí“ a 3. osoba čísla množného „oni kreslí“ (nikoli *kreslejí) -> 4. slovesná třída, vzor prosí."
+        },
+        {
+          id: "q-14", board: false, type: "open", category: "tridy", points: 300,
+          prompt: "Od slovesa „napsat“ utvoř příčestí činné (čas minulý; rod mužský životný, č. j.), příčestí trpné (rod mužský neživotný, č. j.) a slovesné přídavné jméno.",
+          sentence: "Neurčité slovesné tvary od slovesa napsat.",
+          modelAnswer: "Příčestí činné (čas minulý): napsal • Příčestí trpné: napsán • Slovesné přídavné jméno: napsaný",
+          rule: "Příčestí činné (čas minulý) končí v č. j. na -l (napsal), příčestí trpné na -n/-t (napsán) a slovesné přídavné jméno na -ný/-tý/-cí (napsaný)."
+        },
+        {
+          id: "q-15", board: false, type: "abcd", category: "tridy", points: 400,
+          prompt: "Do které slovesné třídy a ke kterému vzoru patří slovesný tvar „zavřel“ (on zavře)?",
+          sentence: "Urči podle 3. osoby čísla jednotného.",
+          options: [
+            "1. třída, vzor umře",
+            "2. třída, vzor začne",
+            "1. třída, vzor bere",
+            "3. třída, vzor kryje"
+          ],
+          correct: 0,
+          rule: "3. osoba čísla jednotného zní „on zavře“ (minulý čas „zavřel“, rozkazovací způsob „zavři!“) -> 1. slovesná třída, vzor umře."
+        },
+
+        /* ================= 6. DRUHY PŘÍSUDKU ================= */
+        {
+          id: "s6-100", board: true, type: "abcd", category: "prisudek", points: 100,
+          prompt: "Jaký druh přísudku je ve větě: „Včera odpoledne jsme společně procvičovali slovesné tvary“?",
+          sentence: "Přísudek: <u>jsme procvičovali</u>",
+          options: [
+            "Přísudek slovesný jednoduchý",
+            "Přísudek slovesný složený",
+            "Přísudek jmenný se sponou",
+            "Přísudek jmenný beze spony"
+          ],
+          correct: 0,
+          rule: "Složený slovesný tvar jednoho plnovýznamového slovesa (minulý čas „jsme procvičovali“, podmiňovací způsob „bychom procvičovali“ nebo trpný rod „bylo procvičováno“) je vždy přísudek slovesný jednoduchý."
+        },
+        {
+          id: "s6-200", board: true, type: "open", category: "prisudek", points: 200,
+          prompt: "Vypiš přísudek z obou vět a urči jeho druh: 1) Starší bratr se stal úspěšným architektem. • 2) Na podzim začalo brzy pršet.",
+          sentence: "Rozlišuj sponové sloveso se jménem a fázové sloveso s infinitivem.",
+          modelAnswer: "1) se stal architektem – přísudek jmenný se sponou • 2) začalo pršet – přísudek slovesný složený",
+          rule: "Sponové sloveso „stát se“ + podstatné jméno tvoří přísudek jmenný se sponou. Fázové sloveso „začít“ + infinitiv tvoří přísudek slovesný složený."
+        },
+        {
+          id: "s6-300", board: true, type: "abcd", category: "prisudek", points: 300,
+          prompt: "Jaký druh přísudku je ve větě: „Žába žbluňk do rybníka“?",
+          sentence: "Přísudek: <u>žbluňk</u>",
+          options: [
+            "Přísudek neslovesný (citoslovečný)",
+            "Přísudek slovesný jednoduchý",
+            "Přísudek jmenný beze spony",
+            "Přísudek slovesný složený"
+          ],
+          correct: 0,
+          rule: "Citoslovce zastupující ve větě určité sloveso (žbluňk = žbluňkla, hop = skočil) tvoří přísudek neslovesný (citoslovečný)."
+        },
+        {
+          id: "s6-400", board: true, type: "open", category: "prisudek", points: 400,
+          prompt: "Urči druh přísudku ve větě „Tatínek jel nakoupit čerstvé pečivo“ a vysvětli, proč nejde o přísudek slovesný složený.",
+          sentence: "Přísudek: <u>jel</u> (nakoupit = příslovečné určení účelu)",
+          modelAnswer: "Jde o přísudek slovesný jednoduchý (jel). Sloveso „jet“ je plnovýznamové pohybové sloveso, nikoli způsobové ani fázové, a infinitiv „nakoupit“ vyjadřuje účel pohybu (jel za účelem nákupu).",
+          rule: "Po plnovýznamových slovesech pohybu (jít, jet, běžet, přijít) plní infinitiv funkci příslovečného určení účelu, takže přísudkem je pouze samotné sloveso pohybu."
+        },
+        {
+          id: "s6-500", board: true, type: "abcd", category: "prisudek", points: 500,
+          prompt: "Ve které z následujících vět je přísudek jmenný se sponou?",
+          sentence: "Pozor na rozdíl mezi sponovým a plnovýznamovým užitím slovesa „být“.",
+          options: [
+            "Naše babička byla celý život učitelkou.",
+            "Naše babička byla celý víkend na chalupě.",
+            "Naše babička byla pozvána na školní akademii.",
+            "Naše babička byla vždy včas připravena pomoci."
+          ],
+          correct: 0,
+          rule: "Pouze ve větě „byla učitelkou“ je sloveso „být“ sponou spojenou se jmennou částí (podstatným jménem). Ve 2. větě je „být“ plnovýznamové (= pobývala), ve 3. a 4. tvoří opisný trpný rod."
+        },
+        {
+          id: "s6-600", board: true, type: "open", category: "prisudek", points: 600,
+          prompt: "V následujícím souvětí najdi oba přísudky a u každého přesně urči jeho druh: „Kdybychom se nebyli museli vrátit pro zapomenuté klíče, byli bychom už dávno doma.“",
+          sentence: "Analýza dvou přísudků v souvětí (pozor na složené tvary).",
+          modelAnswer: "1) kdybychom se nebyli museli vrátit – přísudek slovesný složený (způsobové sloveso „muset“ v podmiňovacím způsobu minulém + infinitiv „vrátit se“) • 2) byli bychom (doma) – přísudek slovesný jednoduchý (plnovýznamové sloveso „být“ ve významu nacházet se v podmiňovacím způsobu přítomném; „doma“ je příslovečné určení místa)",
+          rule: "Způsobové sloveso v jakémkoli čase či způsobu + infinitiv tvoří přísudek slovesný složený. Sloveso „být“ ve významu nacházet se (být doma) je plnovýznamové a tvoří přísudek slovesný jednoduchý."
+        },
+        {
+          id: "q-16", board: false, type: "abcd", category: "prisudek", points: 200,
+          prompt: "Jaký druh přísudku je ve větě: „Počasí bylo celé dopoledne slunečné“?",
+          sentence: "Přísudek: <u>bylo slunečné</u>",
+          options: [
+            "Přísudek jmenný se sponou",
+            "Přísudek slovesný jednoduchý",
+            "Přísudek slovesný složený",
+            "Přísudek jmenný beze spony"
+          ],
+          correct: 0,
+          rule: "Sponové sloveso „být“ + přídavné jméno „slunečné“ tvoří přísudek jmenný se sponou."
+        },
+        {
+          id: "q-17", board: false, type: "open", category: "prisudek", points: 300,
+          prompt: "Urči druh přísudku ve větě: „Sliby – chyby.“ a vysvětli, jak vznikl.",
+          sentence: "České přísloví bez určitého slovesa.",
+          modelAnswer: "Přísudek jmenný beze spony (chyby) – vznikl vynecháním sponového slovesa „jsou“ (Sliby jsou chyby).",
+          rule: "V příslovích, heslech a nadpisech se sponové sloveso často vypouští; vzniká tak přísudek jmenný beze spony."
+        },
+        {
+          id: "q-18", board: false, type: "abcd", category: "prisudek", points: 500,
+          prompt: "Ve které z následujících vět je přísudek slovesný složený?",
+          sentence: "Hledej spojení způsobového nebo fázového slovesa s infinitivem.",
+          options: [
+            "Všichni žáci musí odevzdat pracovní list.",
+            "Všichni žáci budou psát pololetní práci.",
+            "Všichni žáci byli včas ve třídě.",
+            "Všichni žáci přišli včas do třídy."
+          ],
+          correct: 0,
+          rule: "Pouze ve větě „musí odevzdat“ je způsobové sloveso + infinitiv (přísudek slovesný složený). Tvar „budou psát“ je budoucí čas jednoho slovesa (přísudek slovesný jednoduchý)."
+        }
+      ];
+
+      /* STAV APLIKACE */
+      const state = {
+        view: "setup",
+        teams: [],
+        activeTeamIndex: 0,
+        penaltyHalf: false,
+        autoTimer: true,
+        soundOn: true,
+        timerMode: "auto",
+        timerSeconds: 15,
+        timerRunning: false,
+        timerInterval: null,
+        usedIds: new Set(),
+        bonusIds: new Set(),
+        currentQuestion: null,
+        currentIsBonus: false,
+        currentEffectivePoints: 0,
+        eliminatedOptions: new Set(),
+        answeredCorrectly: false,
+        quickTopic: "all",
+        quickType: "all"
+      };
+
+      /* POMOCNÉ ELEMENTY */
+      const el = (id) => document.getElementById(id);
+
+      /* ZVUKOVÉ EFEKTY (WEB AUDIO API) */
+      let audioCtx = null;
+      function playTone(freq, duration, type = "sine") {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          /* Ignorovat blokování zvuku prohlížečem */
+        }
+      }
+
+      function soundCorrect() {
+        playTone(523.25, 0.14, "triangle");
+        setTimeout(() => playTone(659.25, 0.14, "triangle"), 110);
+        setTimeout(() => playTone(783.99, 0.28, "triangle"), 220);
+      }
+
+      function soundWrong() {
+        playTone(220, 0.22, "sawtooth");
+        setTimeout(() => playTone(185, 0.32, "sawtooth"), 180);
+      }
+
+      function soundTimeUp() {
+        playTone(440, 0.16, "square");
+        setTimeout(() => playTone(440, 0.28, "square"), 200);
+      }
+
+      /* TOAST OZNÁMENÍ */
+      let toastTimeout = null;
+      function showToast(msg) {
+        const t = el("toastEl");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => t.classList.add("hidden"), 2600);
+      }
+
+      /* INICIALIZACE SKUPIN */
+      function initTeams(count) {
+        const prev = state.teams;
+        const next = [];
+        for (let i = 0; i < count; i++) {
+          const palette = TEAM_PALETTE[i % TEAM_PALETTE.length];
+          next.push({
+            id: i,
+            name: prev[i] ? prev[i].name : `${i + 1}. skupina`,
+            score: prev[i] ? prev[i].score : 0,
+            color: palette
+          });
+        }
+        state.teams = next;
+        if (state.activeTeamIndex >= state.teams.length) {
+          state.activeTeamIndex = 0;
+        }
+        renderSetupTeams();
+        renderScoreboard();
+      }
+
+      function renderSetupTeams() {
+        const container = el("setupTeamsList");
+        container.innerHTML = "";
+        state.teams.forEach((team, idx) => {
+          const item = document.createElement("div");
+          item.className = "setup-team-item";
+          item.style.borderColor = team.color.border;
+          item.style.background = team.color.bg;
+
+          const badge = document.createElement("span");
+          badge.className = "team-num-badge";
+          badge.style.background = team.color.badge;
+          badge.textContent = idx + 1;
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.value = team.name;
+          input.maxLength = 24;
+          input.addEventListener("input", (e) => {
+            team.name = e.target.value.trim() || `${idx + 1}. skupina`;
+          });
+
+          item.appendChild(badge);
+          item.appendChild(input);
+          container.appendChild(item);
+        });
+      }
+
+      function renderScoreboard() {
+        const strip = el("teamsStrip");
+        strip.innerHTML = "";
+        state.teams.forEach((team, idx) => {
+          const card = document.createElement("div");
+          card.className = "team-card" + (idx === state.activeTeamIndex ? " active-turn" : "");
+          card.style.borderColor = team.color.border;
+          card.style.background = team.color.bg;
+          card.addEventListener("click", (e) => {
+            if (e.target.closest(".btn-mini")) return;
+            state.activeTeamIndex = idx;
+            renderScoreboard();
+            updateQuickTeamLabel();
+          });
+
+          if (idx === state.activeTeamIndex) {
+            const pill = document.createElement("span");
+            pill.className = "turn-pill";
+            pill.textContent = "NA TAHU";
+            card.appendChild(pill);
+          }
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "team-title-row";
+
+          const badge = document.createElement("span");
+          badge.className = "team-num-badge";
+          badge.style.background = team.color.badge;
+          badge.textContent = idx + 1;
+
+          const nameLbl = document.createElement("span");
+          nameLbl.className = "team-name-label";
+          nameLbl.textContent = team.name;
+
+          titleRow.appendChild(badge);
+          titleRow.appendChild(nameLbl);
+
+          const scoreRow = document.createElement("div");
+          scoreRow.className = "team-score-row";
+
+          const scoreVal = document.createElement("span");
+          scoreVal.className = "team-score-val";
+          scoreVal.style.color = team.color.badge;
+          scoreVal.textContent = `${team.score} b.`;
+
+          const miniBtns = document.createElement("div");
+          miniBtns.className = "mini-score-btns";
+
+          const btnPlus = document.createElement("button");
+          btnPlus.type = "button";
+          btnPlus.className = "btn-mini";
+          btnPlus.textContent = "+50";
+          btnPlus.title = "Přidat 50 bodů";
+          btnPlus.addEventListener("click", () => {
+            team.score += 50;
+            renderScoreboard();
+          });
+
+          const btnMinus = document.createElement("button");
+          btnMinus.type = "button";
+          btnMinus.className = "btn-mini";
+          btnMinus.textContent = "-50";
+          btnMinus.title = "Odečíst 50 bodů";
+          btnMinus.addEventListener("click", () => {
+            team.score -= 50;
+            renderScoreboard();
+          });
+
+          miniBtns.appendChild(btnPlus);
+          miniBtns.appendChild(btnMinus);
+
+          scoreRow.appendChild(scoreVal);
+          scoreRow.appendChild(miniBtns);
+
+          card.appendChild(titleRow);
+          card.appendChild(scoreRow);
+          strip.appendChild(card);
+        });
+
+        const activeTeam = state.teams[state.activeTeamIndex];
+        if (activeTeam) {
+          el("activeTurnLabel").textContent = activeTeam.name;
+          el("activeTurnLabel").style.color = activeTeam.color.badge;
+        }
+      }
+
+      /* ČASOVAČ A STOPKY */
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mins = String(Math.floor(s / 60)).padStart(2, "0");
+        const secs = String(s % 60).padStart(2, "0");
+        return `${mins}:${secs}`;
+      }
+
+      function getInitialSecondsForQuestion(q) {
+        if (state.timerMode === "stopwatch") return 0;
+        if (state.timerMode === "auto") {
+          return q && q.type === "open" ? 30 : 15;
+        }
+        return parseInt(state.timerMode, 10) || 15;
+      }
+
+      function updateTimerDisplays() {
+        const txt = formatTime(state.timerSeconds);
+        const topDisp = el("topTimerDisplay");
+        const modDisp = el("modalTimerDisplay");
+        topDisp.textContent = txt;
+        modDisp.textContent = txt;
+
+        const isWarn = state.timerMode !== "stopwatch" && state.timerSeconds <= 5 && state.timerSeconds > 0 && state.timerRunning;
+        topDisp.classList.toggle("warning", isWarn);
+        modDisp.classList.toggle("warning", isWarn);
+
+        const topBtn = el("btnTopTimerStart");
+        const modBtn = el("btnModalTimerToggle");
+        if (state.timerRunning) {
+          topBtn.textContent = "⏸ Pauza";
+          topBtn.classList.remove("play-active");
+          modBtn.textContent = "⏸ Pauza";
+          modBtn.classList.remove("play-active");
+        } else {
+          topBtn.textContent = "▶ Start";
+          topBtn.classList.add("play-active");
+          modBtn.textContent = "▶ Start";
+          modBtn.classList.add("play-active");
+        }
+      }
+
+      function stopTimer() {
+        state.timerRunning = false;
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        updateTimerDisplays();
+      }
+
+      function startTimer() {
+        if (state.timerRunning) return;
+        state.timerRunning = true;
+        updateTimerDisplays();
+        state.timerInterval = setInterval(() => {
+          if (state.timerMode === "stopwatch") {
+            state.timerSeconds += 1;
+            updateTimerDisplays();
+          } else {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds -= 1;
+              updateTimerDisplays();
+              if (state.timerSeconds === 0) {
+                stopTimer();
+                soundTimeUp();
+                showToast("⏰ Čas vypršel!");
+              }
+            } else {
+              stopTimer();
+            }
+          }
+        }, 1000);
+      }
+
+      function resetTimer(q = state.currentQuestion) {
+        stopTimer();
+        state.timerSeconds = getInitialSecondsForQuestion(q);
+        updateTimerDisplays();
+      }
+
+      function syncTimerMode(val) {
+        state.timerMode = val;
+        el("timerModeSelect").value = val;
+        el("setupTimerSelect").value = val;
+        resetTimer(state.currentQuestion);
+      }
+
+      /* PŘEPÍNÁNÍ OBRAZOVEK */
+      function switchView(viewName) {
+        state.view = viewName;
+        el("setupView").classList.toggle("hidden", viewName !== "setup");
+        el("boardView").classList.toggle("hidden", viewName !== "board");
+        el("quickView").classList.toggle("hidden", viewName !== "quick");
+        el("resultsView").classList.toggle("hidden", viewName !== "results");
+
+        const inGame = viewName !== "setup";
+        el("scoreboardSection").classList.toggle("hidden", !inGame);
+        el("btnNavBoard").classList.toggle("hidden", !inGame);
+        el("btnNavQuick").classList.toggle("hidden", !inGame);
+        el("btnNavResults").classList.toggle("hidden", !inGame);
+        el("btnNavSetup").classList.toggle("hidden", !inGame);
+
+        if (viewName === "board") renderBoard();
+        if (viewName === "quick") renderQuickView();
+        if (viewName === "results") renderResults();
+      }
+
+      /* DESKA RISKUJ! (6×6) */
+      function assignRandomBonuses() {
+        state.bonusIds.clear();
+        const boardQs = QUESTIONS.filter((q) => q.board && q.points >= 200);
+        const shuffled = [...boardQs].sort(() => Math.random() - 0.5);
+        shuffled.slice(0, 4).forEach((q) => state.bonusIds.add(q.id));
+      }
+
+      function renderBoard() {
+        const grid = el("boardGrid");
+        grid.innerHTML = "";
+
+        const boardQs = QUESTIONS.filter((q) => q.board);
+        const remaining = boardQs.filter((q) => !state.usedIds.has(q.id)).length;
+        el("boardRemainingLabel").textContent = remaining;
+
+        CATEGORIES.forEach((cat) => {
+          const col = document.createElement("div");
+          col.className = "cat-column";
+
+          const header = document.createElement("div");
+          header.className = "cat-header";
+          header.innerHTML = `
+            <div class="cat-header-title">${cat.title}</div>
+            <div class="cat-header-sub">${cat.subtitle}</div>
+          `;
+          col.appendChild(header);
+
+          const catQuestions = boardQs
+            .filter((q) => q.category === cat.id)
+            .sort((a, b) => a.points - b.points);
+
+          catQuestions.forEach((q) => {
+            const used = state.usedIds.has(q.id);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tile-btn" + (used ? " used" : "");
+            btn.disabled = used;
+
+            const typeLabel = q.type === "open" ? "OTEVŘENÁ • 30s" : "ABCD • 15s";
+            const tagClass = q.type === "open" ? "tile-tag open-tag" : "tile-tag";
+
+            btn.innerHTML = `
+              <span class="tile-points">${used ? "✓" : q.points}</span>
+              <span class="${tagClass}">${used ? "HOTOVO" : typeLabel}</span>
+            `;
+
+            if (!used) {
+              btn.addEventListener("click", () => openQuestion(q, true));
+            }
+            col.appendChild(btn);
+          });
+
+          grid.appendChild(col);
+        });
+      }
+
+      /* RYCHLÝ KVÍZ */
+      function getFilteredQuickPool() {
+        return QUESTIONS.filter((q) => {
+          if (state.usedIds.has(q.id)) return false;
+          if (state.quickTopic !== "all" && q.category !== state.quickTopic) return false;
+          if (state.quickType !== "all" && q.type !== state.quickType) return false;
+          return true;
+        });
+      }
+
+      function updateQuickTeamLabel() {
+        const activeTeam = state.teams[state.activeTeamIndex];
+        if (activeTeam) {
+          el("quickTeamLabel").textContent = activeTeam.name;
+          el("quickTeamLabel").style.color = activeTeam.color.badge;
+        }
+      }
+
+      function renderQuickView() {
+        updateQuickTeamLabel();
+        const topicWrap = el("quickTopicPills");
+        topicWrap.innerHTML = "";
+
+        const allTopicBtn = document.createElement("button");
+        allTopicBtn.type = "button";
+        allTopicBtn.className = "pill-btn" + (state.quickTopic === "all" ? " active" : "");
+        allTopicBtn.textContent = "Všechny okruhy";
+        allTopicBtn.addEventListener("click", () => {
+          state.quickTopic = "all";
+          renderQuickView();
+        });
+        topicWrap.appendChild(allTopicBtn);
+
+        CATEGORIES.forEach((cat) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill-btn" + (state.quickTopic === cat.id ? " active" : "");
+          b.textContent = cat.title;
+          b.addEventListener("click", () => {
+            state.quickTopic = cat.id;
+            renderQuickView();
+          });
+          topicWrap.appendChild(b);
+        });
+
+        const typeWrap = el("quickTypePills");
+        typeWrap.innerHTML = "";
+        const types = [
+          { id: "all", label: "Všechny typy otázek" },
+          { id: "abcd", label: "Pouze ABCD (15 s)" },
+          { id: "open", label: "Pouze otevřené (30 s)" }
+        ];
+        types.forEach((t) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill-btn" + (state.quickType === t.id ? " type-active" : "");
+          b.textContent = t.label;
+          b.addEventListener("click", () => {
+            state.quickType = t.id;
+            renderQuickView();
+          });
+          typeWrap.appendChild(b);
+        });
+
+        const pool = getFilteredQuickPool();
+        el("quickPoolLabel").textContent = pool.length;
+      }
+
+      function drawQuickQuestion(isShootout = false) {
+        let pool = getFilteredQuickPool();
+        if (pool.length === 0) {
+          pool = QUESTIONS.filter((q) => !state.usedIds.has(q.id));
+        }
+        if (pool.length === 0) {
+          showToast("Všechny otázky v zásobníku již byly zodpovězeny!");
+          return;
+        }
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        openQuestion(chosen, false, isShootout);
+      }
+
+      /* MODÁLNÍ OKNO OTÁZKY */
+      function openQuestion(q, allowBoardBonus = false, isShootout = false) {
+        state.currentQuestion = q;
+        state.eliminatedOptions.clear();
+        state.answeredCorrectly = false;
+
+        const isBonus = allowBoardBonus && state.bonusIds.has(q.id);
+        state.currentIsBonus = isBonus;
+
+        const basePts = isShootout ? 500 : q.points;
+        state.currentEffectivePoints = isBonus ? basePts * 2 : basePts;
+
+        const catObj = CATEGORIES.find((c) => c.id === q.category);
+        el("qBadgeCat").textContent = isShootout ? "⚡ BLESKOVÝ ROZSTŘEL" : (catObj ? catObj.title : q.category);
+        el("qBadgePts").textContent = `${state.currentEffectivePoints} b.`;
+
+        const typeBadge = el("qBadgeType");
+        if (q.type === "open") {
+          typeBadge.textContent = "OTEVŘENÁ • 30 s";
+          typeBadge.className = "badge badge-type-open";
+        } else {
+          typeBadge.textContent = "ABCD • 15 s";
+          typeBadge.className = "badge badge-type-abcd";
+        }
+
+        el("qBonusBanner").classList.toggle("hidden", !isBonus);
+        el("qPromptText").textContent = q.prompt;
+
+        const sentBox = el("qSentenceBox");
+        if (q.sentence) {
+          sentBox.innerHTML = q.sentence;
+          sentBox.classList.remove("hidden");
+        } else {
+          sentBox.classList.add("hidden");
+        }
+
+        /* Výběr týmu pro bodování */
+        const teamSel = el("modalTeamSelect");
+        teamSel.innerHTML = "";
+        state.teams.forEach((t, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `${t.name} (${t.score} b.)`;
+          if (idx === state.activeTeamIndex) opt.selected = true;
+          teamSel.appendChild(opt);
+        });
+
+        /* Reset odpovědí */
+        el("qAnswerBox").classList.add("hidden");
+        el("qRuleBox").classList.add("hidden");
+
+        const optGrid = el("qOptionsGrid");
+        const openBox = el("qOpenBox");
+        const btn5050 = el("btnHint5050");
+        const btnHalf = el("btnAwardHalf");
+
+        if (q.type === "abcd") {
+          openBox.classList.add("hidden");
+          optGrid.classList.remove("hidden");
+          btn5050.classList.remove("hidden");
+          btn5050.disabled = false;
+          btnHalf.classList.add("hidden");
+          renderAbcdOptions(q);
+        } else {
+          optGrid.classList.add("hidden");
+          openBox.classList.remove("hidden");
+          btn5050.classList.add("hidden");
+          btnHalf.classList.remove("hidden");
+          btnHalf.textContent = `½ Částečně (+${Math.round(state.currentEffectivePoints / 2)} b.)`;
+        }
+
+        el("btnAwardFull").textContent = `✓ Správně (+${state.currentEffectivePoints} b.)`;
+        el("questionModal").classList.remove("hidden");
+
+        resetTimer(q);
+        if (state.autoTimer) {
+          startTimer();
+        }
+      }
+
+      function renderAbcdOptions(q) {
+        const grid = el("qOptionsGrid");
+        grid.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          if (state.eliminatedOptions.has(idx)) {
+            btn.classList.add("eliminated");
+          }
+          btn.innerHTML = `
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${optText}</span>
+          `;
+          btn.addEventListener("click", () => handleAbcdClick(idx, btn));
+          grid.appendChild(btn);
+        });
+      }
+
+      function handleAbcdClick(selectedIndex, btnEl) {
+        const q = state.currentQuestion;
+        if (!q || q.type !== "abcd") return;
+
+        const allBtns = el("qOptionsGrid").querySelectorAll(".option-btn");
+        if (selectedIndex === q.correct) {
+          stopTimer();
+          btnEl.classList.add("correct");
+          allBtns.forEach((b) => (b.disabled = true));
+          revealAnswerAndRule();
+          soundCorrect();
+          awardPoints(1);
+        } else {
+          btnEl.classList.add("wrong");
+          btnEl.disabled = true;
+          soundWrong();
+          if (state.penaltyHalf) {
+            const teamIdx = parseInt(el("modalTeamSelect").value, 10);
+            const pen = Math.round(state.currentEffectivePoints / 2);
+            state.teams[teamIdx].score -= pen;
+            renderScoreboard();
+            showToast(`Chyba! Odečteno −${pen} b.`);
+          } else {
+            showToast("Nesprávná odpověď — může odpovídat další skupina.");
+          }
+        }
+      }
+
+      function applyHint5050() {
+        const q = state.currentQuestion;
+        if (!q || q.type !== "abcd") return;
+        const wrongIndices = [0, 1, 2, 3].filter((i) => i !== q.correct && !state.eliminatedOptions.has(i));
+        const shuffled = wrongIndices.sort(() => Math.random() - 0.5);
+        shuffled.slice(0, 2).forEach((i) => state.eliminatedOptions.add(i));
+        renderAbcdOptions(q);
+        el("btnHint5050").disabled = true;
+      }
+
+      function revealAnswerAndRule() {
+        const q = state.currentQuestion;
+        if (!q) return;
+
+        if (q.type === "abcd") {
+          const allBtns = el("qOptionsGrid").querySelectorAll(".option-btn");
+          allBtns.forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === q.correct) b.classList.add("correct");
+          });
+          el("qAnswerText").textContent = q.options[q.correct];
+        } else {
+          el("openBox")?.classList.add("hidden");
+          el("qOpenBox").classList.add("hidden");
+          el("qAnswerText").textContent = q.modelAnswer;
+        }
+
+        el("qAnswerBox").classList.remove("hidden");
+        el("qRuleText").textContent = q.rule;
+        el("qRuleBox").classList.remove("hidden");
+      }
+
+      function awardPoints(multiplier) {
+        if (!state.currentQuestion) return;
+        const teamIdx = parseInt(el("modalTeamSelect").value, 10);
+        const pts = Math.round(state.currentEffectivePoints * multiplier);
+        state.teams[teamIdx].score += pts;
+        state.answeredCorrectly = true;
+        renderScoreboard();
+
+        const teamSel = el("modalTeamSelect");
+        if (teamSel.options[teamIdx]) {
+          teamSel.options[teamIdx].textContent = `${state.teams[teamIdx].name} (${state.teams[teamIdx].score} b.)`;
+        }
+        showToast(`${state.teams[teamIdx].name}: +${pts} b.`);
+      }
+
+      function handleWrongButton() {
+        stopTimer();
+        soundWrong();
+        if (state.penaltyHalf && state.currentQuestion) {
+          const teamIdx = parseInt(el("modalTeamSelect").value, 10);
+          const pen = Math.round(state.currentEffectivePoints / 2);
+          state.teams[teamIdx].score -= pen;
+          renderScoreboard();
+          showToast(`${state.teams[teamIdx].name}: −${pen} b.`);
+        } else {
+          showToast("Bez bodového zisku.");
+        }
+      }
+
+      function closeQuestionAndAdvance() {
+        stopTimer();
+        if (state.currentQuestion) {
+          state.usedIds.add(state.currentQuestion.id);
+        }
+        el("questionModal").classList.add("hidden");
+        state.currentQuestion = null;
+
+        /* Posun na další skupinu na tahu */
+        state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teams.length;
+        renderScoreboard();
+
+        if (state.view === "board") renderBoard();
+        if (state.view === "quick") renderQuickView();
+      }
+
+      /* VYHLÁŠENÍ VÍTĚZŮ */
+      function renderResults() {
+        const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+        const podium = el("podiumRow");
+        const table = el("rankingTable");
+        podium.innerHTML = "";
+        table.innerHTML = "";
+
+        const medals = ["🥇 1. místo", "🥈 2. místo", "🥉 3. místo"];
+        sorted.slice(0, 3).forEach((t, idx) => {
+          const card = document.createElement("div");
+          card.className = "podium-place" + (idx === 0 ? " first" : "");
+          card.innerHTML = `
+            <div style="font-size: 1.15rem; font-weight: 900; margin-bottom: 0.25rem;">${medals[idx]}</div>
+            <div style="font-size: 1.25rem; font-weight: 900; color: ${t.color.badge};">${t.name}</div>
+            <div style="font-size: 1.45rem; font-weight: 900; margin-top: 0.25rem;">${t.score} b.</div>
+          `;
+          podium.appendChild(card);
+        });
+
+        sorted.forEach((t, idx) => {
+          const row = document.createElement("div");
+          row.className = "rank-row";
+          row.style.background = t.color.bg;
+          row.style.borderColor = t.color.border;
+          row.innerHTML = `
+            <span>${idx + 1}. místo — <span style="color: ${t.color.badge};">${t.name}</span></span>
+            <span style="font-size: 1.12rem;">${t.score} b.</span>
+          `;
+          table.appendChild(row);
+        });
+      }
+
+      /* UČITELSKÝ PŘEHLED OTÁZEK */
+      function renderTeacherBank() {
+        const body = el("bankModalBody");
+        body.innerHTML = "";
+
+        CATEGORIES.forEach((cat) => {
+          const block = document.createElement("div");
+          block.className = "bank-cat-block";
+
+          const title = document.createElement("div");
+          title.className = "bank-cat-title";
+          title.textContent = `${cat.title} (${cat.subtitle})`;
+          block.appendChild(title);
+
+          const qs = QUESTIONS.filter((q) => q.category === cat.id);
+          qs.forEach((q) => {
+            const item = document.createElement("div");
+            item.className = "bank-item";
+            const ans = q.type === "abcd" ? q.options[q.correct] : q.modelAnswer;
+            const src = q.board ? `Deska ${q.points} b.` : `Rychlý kvíz (${q.points} b.)`;
+            item.innerHTML = `
+              <div class="bank-item-head">
+                <span>${src} • ${q.type === "open" ? "Otevřená" : "ABCD"}</span>
+                <span>${q.id}</span>
+              </div>
+              <div style="font-weight: 700; margin-bottom: 0.2rem;">${q.prompt}</div>
+              ${q.sentence ? `<div style="color: #334155; font-style: italic; margin-bottom: 0.2rem;">${q.sentence}</div>` : ""}
+              <div style="color: #15803d; font-weight: 700;">✓ ${ans}</div>
+            `;
+            block.appendChild(item);
+          });
+
+          body.appendChild(block);
+        });
+      }
+
+      /* PROPOJENÍ OVLÁDACÍCH PRVKŮ */
+      function bindEvents() {
+        el("teamCountSelect").addEventListener("change", (e) => {
+          initTeams(parseInt(e.target.value, 10));
+        });
+
+        el("timerModeSelect").addEventListener("change", (e) => syncTimerMode(e.target.value));
+        el("setupTimerSelect").addEventListener("change", (e) => syncTimerMode(e.target.value));
+
+        el("autoTimerCheck").addEventListener("change", (e) => {
+          state.autoTimer = e.target.checked;
+        });
+
+        el("penaltyCheck").addEventListener("change", (e) => {
+          state.penaltyHalf = e.target.checked;
+        });
+
+        el("btnTopTimerStart").addEventListener("click", () => {
+          if (state.timerRunning) stopTimer();
+          else startTimer();
+        });
+
+        el("btnTopTimerReset").addEventListener("click", () => resetTimer(state.currentQuestion));
+
+        el("btnModalTimerToggle").addEventListener("click", () => {
+          if (state.timerRunning) stopTimer();
+          else startTimer();
+        });
+
+        el("btnModalTimerReset").addEventListener("click", () => resetTimer(state.currentQuestion));
+
+        el("btnStartRiskuj").addEventListener("click", () => {
+          if (state.bonusIds.size === 0) assignRandomBonuses();
+          switchView("board");
+        });
+
+        el("btnStartQuick").addEventListener("click", () => switchView("quick"));
+
+        el("btnNavBoard").addEventListener("click", () => switchView("board"));
+        el("btnNavQuick").addEventListener("click", () => switchView("quick"));
+        el("btnNavResults").addEventListener("click", () => switchView("results"));
+        el("btnNavSetup").addEventListener("click", () => switchView("setup"));
+
+        el("btnNavSound").addEventListener("click", () => {
+          state.soundOn = !state.soundOn;
+          el("btnNavSound").textContent = state.soundOn ? "🔊 Zvuk: Zap" : "🔇 Zvuk: Vyp";
+        });
+
+        /* Aha! mapa */
+        const openAha = () => el("ahaModal").classList.remove("hidden");
+        el("btnNavAha").addEventListener("click", openAha);
+        el("btnSetupAha").addEventListener("click", openAha);
+        el("btnResultsAha").addEventListener("click", openAha);
+        el("btnCloseAha").addEventListener("click", () => el("ahaModal").classList.add("hidden"));
+
+        /* Učitelský přehled otázek */
+        el("btnSetupBank").addEventListener("click", () => {
+          renderTeacherBank();
+          el("bankModal").classList.remove("hidden");
+        });
+        el("btnCloseBank").addEventListener("click", () => el("bankModal").classList.add("hidden"));
+
+        /* Ovládání desky a kvízu */
+        el("btnBoardReset").addEventListener("click", () => {
+          state.usedIds.clear();
+          assignRandomBonuses();
+          renderBoard();
+          showToast("Deska Riskuj! (6×6) byla obnovena.");
+        });
+
+        el("btnBoardShootout").addEventListener("click", () => drawQuickQuestion(true));
+        el("btnQuickDraw").addEventListener("click", () => drawQuickQuestion(false));
+        el("btnQuickShootout").addEventListener("click", () => drawQuickQuestion(true));
+
+        /* Modální okno otázky */
+        el("btnHint5050").addEventListener("click", applyHint5050);
+        el("btnOpenReveal").addEventListener("click", () => {
+          stopTimer();
+          revealAnswerAndRule();
+        });
+        el("btnRevealAll").addEventListener("click", () => {
+          stopTimer();
+          revealAnswerAndRule();
+        });
+        el("btnAwardFull").addEventListener("click", () => {
+          stopTimer();
+          revealAnswerAndRule();
+          soundCorrect();
+          awardPoints(1);
+        });
+        el("btnAwardHalf").addEventListener("click", () => {
+          stopTimer();
+          revealAnswerAndRule();
+          soundCorrect();
+          awardPoints(0.5);
+        });
+        el("btnAwardWrong").addEventListener("click", handleWrongButton);
+        el("btnModalNext").addEventListener("click", closeQuestionAndAdvance);
+
+        /* Výsledky */
+        el("btnResultsBack").addEventListener("click", () => switchView("board"));
+        el("btnResultsRestart").addEventListener("click", () => {
+          state.usedIds.clear();
+          state.teams.forEach((t) => (t.score = 0));
+          state.activeTeamIndex = 0;
+          assignRandomBonuses();
+          renderScoreboard();
+          switchView("setup");
+        });
+      }
+
+      /* SPUŠTĚNÍ APLIKACE */
+      initTeams(6);
+      assignRandomBonuses();
+      bindEvents();
+      updateTimerDisplays();
+    })();
+  </script>
+</body>
+</html>
