@@ -239,4 +239,569 @@
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    font-size:
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .m-note {
+    opacity: 0.25;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+  }
+  .show-margin .m-note {
+    opacity: 1;
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+    font-weight: 700;
+  }
+
+  /* Dvě sloupce pro srovnání na dalších záložkách */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+  .box-panel {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    background: #f8fafc;
+  }
+  .box-panel h4 { margin: 0 0 8px 0; color: var(--primary); font-size: 1.05rem; }
+
+  .example-card {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 0.98rem;
+  }
+
+  /* Graf z CSS pro záložku 3 */
+  .fake-chart {
+    background: #fff;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  .chart-title { font-weight: 700; text-align: center; margin-bottom: 10px; color: var(--primary); }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 140px;
+    border-left: 2px solid #334155;
+    border-bottom: 2px solid #334155;
+    padding: 10px 20px 0;
+    margin-left: 40px;
+    position: relative;
+  }
+  .y-label {
+    position: absolute;
+    left: -45px;
+    top: 35%;
+    transform: rotate(-90deg);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--danger);
+  }
+  .bar-col { text-align: center; width: 60px; }
+  .bar { background: var(--accent); border-radius: 4px 4px 0 0; color: #fff; font-weight: 700; font-size: 0.85rem; padding-top: 4px; }
+  .bar-lbl { font-size: 0.85rem; margin-top: 4px; font-weight: 600; }
+
+  /* Karty pro fakta / domněnky / postoj */
+  .tri-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .tri-card {
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .tri-fakt { background: #eff6ff; border-top: 5px solid #2563eb; }
+  .tri-domn { background: #fefce8; border-top: 5px solid #eab308; }
+  .tri-subj { background: #fdf2f8; border-top: 5px solid #db2777; }
+
+  /* Chytáky */
+  .trap-item {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--danger);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .trap-item strong { color: var(--danger); font-size: 1.05rem; display: block; margin-bottom: 4px; }
+  .qa-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; font-size: 0.92rem; }
+  @media (max-width: 700px) { .qa-row { grid-template-columns: 1fr; } }
+  .bad { background: var(--danger-bg); padding: 6px 10px; border-radius: 5px; }
+  .good { background: var(--success-bg); padding: 6px 10px; border-radius: 5px; }
+
+  /* Barevné odlišení 6 chytáků v textu */
+  .c1 { background: #fef08a; border-bottom: 2.5px solid #ca8a04; padding: 1px 4px; border-radius: 4px; }
+  .c2 { background: #fed7aa; border-bottom: 2.5px solid #ea580c; padding: 1px 4px; border-radius: 4px; }
+  .c3 { background: #e9d5ff; border-bottom: 2.5px solid #9333ea; padding: 1px 4px; border-radius: 4px; }
+  .c4 { background: #bae6fd; border-bottom: 2.5px solid #0284c7; padding: 1px 4px; border-radius: 4px; }
+  .c5 { background: #fbcfe8; border-bottom: 2.5px solid #db2777; padding: 1px 4px; border-radius: 4px; }
+  .c6 { background: #fecaca; border-bottom: 2.5px solid #dc2626; padding: 1px 4px; border-radius: 4px; }
+
+  .c-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0 5px;
+    border-radius: 4px;
+    margin-right: 3px;
+    vertical-align: baseline;
+    color: #0f172a;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+  .cb1 { background: #fef08a; }
+  .cb2 { background: #fed7aa; }
+  .cb3 { background: #e9d5ff; }
+  .cb4 { background: #bae6fd; }
+  .cb5 { background: #fbcfe8; }
+  .cb6 { background: #fecaca; }
+
+  .trap-item.t1 { border-left: 7px solid #ca8a04; }
+  .trap-item.t2 { border-left: 7px solid #ea580c; }
+  .trap-item.t3 { border-left: 7px solid #9333ea; }
+  .trap-item.t4 { border-left: 7px solid #0284c7; }
+  .trap-item.t5 { border-left: 7px solid #db2777; }
+  .trap-item.t6 { border-left: 7px solid #dc2626; }
+
+  /* Kvíz */
+  .q-row {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .btn-group { display: flex; gap: 10px; margin-top: 8px; }
+  .opt-btn {
+    padding: 7px 18px;
+    border: 1.5px solid #94a3b8;
+    background: #f8fafc;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .fb { display: none; margin-top: 8px; padding: 9px 12px; border-radius: 6px; background: #f1f5f9; font-size: 0.94rem; }
+  .fb.show { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Jak na delší texty u přijímaček (9. ročník – CERMAT)</h1>
+    <div class="subtitle">Interaktivní přehled pravidel pro práci s textem, grafy a chytáky</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab('p1', this)">1. Jak číst & co podtrhávat</button>
+  <button onclick="showTab('p2', this)">2. Dva texty (Text 1 + Text 2)</button>
+  <button onclick="showTab('p3', this)">3. Grafy a tabulky</button>
+  <button onclick="showTab('p4', this)">4. Fakt, domněnka, názor</button>
+  <button onclick="showTab('p5', this)">5. Nadsázka a manipulace</button>
+  <button class="tab-red" onclick="showTab('chytaky', this)">⚠️ 6 chytáků v testu</button>
+  <button class="tab-quiz" onclick="showTab('kviz', this)">🎯 Rychlý trénink</button>
+</nav>
+
+<main>
+  <!-- ZÁLOŽKA 1: JAK ČÍST A CO PODTRHÁVAT (HLAVNÍ) -->
+  <section id="sec-p1" class="section active">
+    <div class="card">
+      <h2>1. Pravidlo: Jak číst výchozí text a co v něm značit</h2>
+      
+      <div class="warn-banner">
+        <strong>🏆 ZLATÉ PRAVIDLO CERMATU:</strong> Vždy „zůstaň v textu“ a nedomýšlej si nic navíc. <strong>Nepromítej do textu znalosti z jiných předmětů ani to, co víš o dalším ději knihy, z níž ukázka pochází!</strong>
+      </div>
+
+      <div class="step-list">
+        <div class="step-box">
+          <span class="step-badge">1. KROK (Před čtením)</span>
+          <h4>Nejdřív si přečti otázky!</h4>
+          <ul>
+            <li>Nikdy nezačínej dlouhým textem naslepo.</li>
+            <li>Nejdřív si přečti zadání úloh (zatím bez možností A–D), ať víš, <strong>co v textu hledáš</strong>.</li>
+            <li>Jsou-li otázky obecné, prolétni text očima a zaměř se na <strong>nadpisy</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="step-box">
+          <span class="step-badge">2. KROK (Tužka v ruce)</span>
+          <h4>Co v textu podtrhávat a značit?</h4>
+          <ul>
+            <li><strong>Podtrhávej:</strong> klíčová slova – hlavně <strong>obecná a vlastní podstatná jména</strong>, čísla a příčiny.</li>
+            <li><strong>Kroužkuj:</strong> slova, která otáčejí význam (<em>avšak, přestože, nikoli, kromě, pouze, snad</em>).</li>
+            <li><strong>U naučného textu znač:</strong><br>
+              <strong>+</strong> = nová informace pro tebe<br>
+              <strong>!</strong> = informace, která tě překvapila</li>
+            <li><strong>Na okraj:</strong> napiš 1–2 slova o tom, o čem odstavec je.</li>
+          </ul>
+        </div>
+
+        <div class="step-box">
+          <span class="step-badge">3. KROK (Kontrola odpovědi)</span>
+          <h4>Posuzuj celek i každé slovo</h4>
+          <ul>
+            <li>Při rozhodování ANO/NE zkoumej význam tvrzení <strong>jako celku i každého jednotlivého slova</strong>.</li>
+            <li><strong>Ukaž prstem na větu</strong>, která tvrzení potvrzuje.</li>
+            <li>Správná odpověď bývá obvykle jen jinými slovy (synonymy) přepsaná věta z textu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🔍 Vyzkoušejte si na tabuli: Jak vypadá správně označený text?</h3>
+      <p style="margin-top:0; color:var(--muted);">Klikáním na tlačítka níže postupně zapínejte jednotlivé vrstvy čtenářských značek:</p>
+
+      <div class="demo-wrapper" id="demoBox">
+        <div class="demo-toolbar">
+          <span>Zapnout značky:</span>
+          <button class="tool-btn" onclick="toggleLayer('show-kw', this)">1. Podtrhnout klíčová podstatná jména</button>
+          <button class="tool-btn" onclick="toggleLayer('show-rev', this)">2. Zakroužkovat obraceče významu</button>
+          <button class="tool-btn" onclick="toggleLayer('show-signs', this)">3. Značky + a ! (naučný text)</button>
+          <button class="tool-btn" onclick="toggleLayer('show-margin', this)">4. Poznámky na okraj</button>
+          <button class="tool-btn" style="border-color:#15803d; color:#15803d;" onclick="toggleAllLayers(this)">✨ Ukázat vše najednou</button>
+        </div>
+
+        <div class="demo-body">
+          <div>
+            <p style="margin-top:0;">
+              <strong>1. odstavec:</strong> V letních měsících se <span class="kw">velkoměsta</span> přehřívají mnohem rychleji než okolní krajina. Tento jev odborníci nazývají <span class="kw">městský tepelný ostrov</span>.<span class="sign-badge sign-plus">+ nové</span> Hlavní příčinou <span class="rev">nejsou</span> jen <span class="kw">emise</span> z dopravy, nýbrž především <span class="kw">asfalt</span> a <span class="kw">beton</span>, které přes den sluneční záření pohlcují a v noci ho vyzařují zpět.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>2. odstavec:</strong> Řešením je takzvaná <span class="kw">modro-zelená infrastruktura</span> – například budování <span class="kw">zelených střech</span> nebo městských pítek. Tyto prvky dokážou <span class="rev">lokálně</span> snížit <span class="kw">pocitovou teplotu</span> až o čtyři stupně,<span class="sign-badge sign-bang">! překvapivé</span> <span class="rev">přestože</span> teplotu v celém městě samy o sobě nezmění.
+            </p>
+          </div>
+          <div class="margin-notes">
+            <div class="m-note">📝 <strong>1. odstavec:</strong><br>Proč se města přehřívají (beton, asfalt)</div>
+            <div class="m-note">📝 <strong>2. odstavec:</strong><br>Jak to řešit (zelené střechy – jen lokálně)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZÁLOŽKA 2: DVA TEXTY -->
+  <section id="sec-p2" class="section">
+    <div class="card">
+      <h2>2. Pravidlo: Práce se dvěma výchozími texty (Text 1 a Text 2)</h2>
+      <div class="rule-banner">
+        <strong>Jak na propojenou dvojici textů:</strong> Jeden text je běžná ukázka (příběh, článek nebo sada vět) a druhý vysvětluje odborný pojem. Úkolem je najít příklad z definice přímo v ukázce!
+      </div>
+
+      <div class="two-col">
+        <div class="box-panel">
+          <h4>📄 Text 1 (Ukázka / výčet vět)</h4>
+          <ul>
+            <li>Bývá to <strong>umělecký</strong> nebo <strong>naučný úryvek</strong>, případně několik očíslovaných vět.</li>
+            <li>Hledaný jev v něm <strong>není pojmenován přímo</strong> – poznáš ho jen podle znaků uvedených v Textu 2.</li>
+          </ul>
+        </div>
+        <div class="box-panel">
+          <h4>📘 Text 2 (Definice pojmu)</h4>
+          <ul>
+            <li>Přináší <strong>vysvětlení odborného pojmu</strong> z jazyka nebo literatury (např. <em>oxymóron, univerbizace</em>).</li>
+            <li><strong>⚠️ Pozor na dvojitou definici:</strong> Často jsou popsány <strong>dva různé jevy najednou</strong> (např. <em>typ A a typ B</em>). Přečti si je pomalu, ať je nezaměníš!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <strong>💡 Vlastní ukázka úlohy (Text 1 + Text 2):</strong><br>
+        <strong>Text 2 (Definice):</strong> <em>Oxymóron je spojení slov, která se navzájem logicky vylučují (např. živá mrtvola).</em><br>
+        <strong>Text 1 (Ukázka):</strong> <em>„Po zazvonění se ve třídě rozhostilo ohlušující ticho a všichni upřeli oči na tabuli.“</em><br>
+        <strong>Úkol:</strong> Vypiš z Textu 1 slovní spojení, které je oxymóronem → <strong>ohlušující ticho</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ZÁLOŽKA 3: GRAFY A TABULKY -->
+  <section id="sec-p3" class="section">
+    <div class="card">
+      <h2>3. Pravidlo: Porozumění informacím z grafu, tabulky či obrázku</h2>
+      <div class="rule-banner">
+        <strong>Graf i tabulka zachycují vždy jen omezený výsek dat!</strong> Nedomýšlej si údaje za období nebo skupiny, které v nich vůbec nejsou. Vždy začni u <strong>názvu, záhlaví a popisků os</strong>.
+      </div>
+
+      <div class="two-col">
+        <div class="box-panel">
+          <h4>🔎 Co zkontrolovat jako první (3 věci):</h4>
+          <ol style="padding-left:20px; margin:0; font-size:0.98rem;">
+            <li><strong>Název grafu / tabulky:</strong> O jakém období nebo skupině mluví? (Např. jen podzim, jen žáci 9. tříd).</li>
+            <li><strong>Jednotky u os a v záhlaví:</strong> Jsou čísla v kusech, v <strong>tisících</strong>, nebo v <strong>procentech</strong>?</li>
+            <li><strong>Legenda:</strong> Která barva patří ke kterému údaji?</li>
+          </ol>
+        </div>
+
+        <div class="fake-chart">
+          <div class="chart-title">Návštěvnost hradu Kost (podzim 2025)</div>
+          <div class="bars">
+            <span class="y-label">Počet osob (v tisících)</span>
+            <div class="bar-col">
+              <div class="bar" style="height:95px;">18</div>
+              <div class="bar-lbl">Září</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar" style="height:65px;">12</div>
+              <div class="bar-lbl">Říjen</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar" style="height:25px;">4</div>
+              <div class="bar-lbl">Listopad</div>
+            </div>
+          </div>
+          <div style="margin-top:10px; font-size:0.88rem; color:var(--danger); font-weight:600;">
+            ❌ Chyták: „V září přišlo 18 lidí.“ → NE, osa říká <em>v tisících</em> (18 000 lidí)!<br>
+            ❌ Chyták: „Ze všech měsíců v roce chodí nejvíc lidí v září.“ → NE, graf ukazuje jen podzim (ne celý rok)!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZÁLOŽKA 4: FAKTA, DOMNĚNKY, POSTOJ AUTORA -->
+  <section id="sec-p4" class="section">
+    <div class="card">
+      <h2>4. Pravidlo: Fakta, domněnky a subjektivní postoj autora</h2>
+      <p>U naučných a publicistických textů CERMAT často ověřuje, zda dokážeš rozlišit ověřené údaje od dohadů a osobních názorů pisatele.</p>
+
+      <div class="tri-grid">
+        <div class="tri-card tri-fakt">
+          <h4 style="margin-top:0; color:#1d4ed8;">1. FAKTA (Ověřené údaje)</h4>
+          <p>Jednoznačné, doložitelné a objektivní informace (data, rozměry, historické údaje).</p>
+          <div style="background:#fff; padding:8px 10px; border-radius:6px; font-size:0.9rem;">
+            <strong>Vlastní ukázka:</strong> <em>„Karlův most v Praze je dlouhý 516 metrů a jeho stavba začala v roce 1357.“</em>
+          </div>
+        </div>
+
+        <div class="tri-card tri-domn">
+          <h4 style="margin-top:0; color:#a16207;">2. DOMNĚNKY (Nejisté zdroje)</h4>
+          <p>Nepotvrzené zprávy, dohady a spekulace, za které autor neručí.</p>
+          <p><strong>Signální slova:</strong> <em>prý, údajně, zřejmě, snad, pravděpodobně, možná</em>.</p>
+          <div style="background:#fff; padding:8px 10px; border-radius:6px; font-size:0.9rem;">
+            <strong>Vlastní ukázka:</strong> <em>„Do malty se při stavbě mostu <strong>údajně</strong> přidávala syrová vejce.“</em>
+          </div>
+        </div>
+
+        <div class="tri-card tri-subj">
+          <h4 style="margin-top:0; color:#be185d;">3. SUBJEKTIVNÍ NÁZOR AUTORA</h4>
+          <p>Osobní hodnocení nebo výzva autora čtenářům. Poznáš ho podle 3 znaků:</p>
+          <ul style="padding-left:18px; margin:0; font-size:0.92rem;">
+            <li><strong>Osobní obraty:</strong> <em>podle mého názoru, myslím si, domnívám se</em></li>
+            <li><strong>Hodnotící slova:</strong> citově zabarvená přídavná jména (<em>úchvatný, zbytečný, skvělý</em>) a příslovce (<em>rozhodně, určitě</em>)</li>
+            <li><strong>1. os. mn. č. rozkazovacího způsobu:</strong> <em>chraňme památky, neničme přírodu</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZÁLOŽKA 5: NADSÁZKA A MANIPULACE -->
+  <section id="sec-p5" class="section">
+    <div class="card">
+      <h2>5. Pravidlo: Nadsázka (hyperbola) a manipulace</h2>
+      <div class="two-col">
+        <div class="box-panel" style="background:#eff6ff; border-color:#93c5fd;">
+          <h4 style="color:#1e40af;">🎭 Nadsázka (hyperbola)</h4>
+          <p><strong>Co to je:</strong> Vědomé zveličení skutečnosti – autor něco záměrně „přifoukne“, aby zdůraznil sílu zážitku nebo emoce.</p>
+          <ul>
+            <li><strong>V poezii a próze:</strong> <em>„Vyplakala celé moře slz.“</em></li>
+            <li><strong>V každodenní řeči:</strong> <em>„Ten batoh váží snad tunu! Čekám tu na tebe už sto let!“</em></li>
+          </ul>
+          <div style="background:#fff; padding:8px 10px; border-radius:6px; font-size:0.9rem; margin-top:8px;">
+            <strong>⚠️ Pozor:</strong> V testu nikdy neber nadsázku doslovně! Naopak obyčejné upozornění (<em>„Jestli nepřijdeš včas, odjedeme bez tebe.“</em>) nadsázka není.
+          </div>
+        </div>
+
+        <div class="box-panel" style="background:#fef2f2; border-color:#fca5a5;">
+          <h4 style="color:#b91c1c;">🧲 Manipulace</h4>
+          <p><strong>Co to je:</strong> Skrytý nátlak na čtenáře, aby udělal to, co chce autor textu (např. koupil výrobek).</p>
+          <ul>
+            <li><strong>Jak působí:</strong> Útočí na city – vyvolává v člověku <strong>strach, výčitky svědomí nebo pocit viny</strong>.</li>
+            <li><strong>Kde ji najdeš:</strong> Hlavně v reklamách, letácích a přesvědčovacích článcích.</li>
+          </ul>
+          <div style="background:#fff; padding:8px 10px; border-radius:6px; font-size:0.9rem; margin-top:8px;">
+            <strong>Vlastní ukázka z reklamy:</strong> <em>„Skuteční přátelé svého psa nešidí – dopřejte mu granule XY, jinak mu zkrátíte život.“</em> (Vyvolání pocitu viny a strachu).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZÁLOŽKA 6: 6 CHYTÁKŮ -->
+  <section id="sec-chytaky" class="section">
+    <div class="card">
+      <h2 style="color:var(--danger);">⚠️ 6 nejčastějších chytáků tvůrců testu</h2>
+
+      <div style="background:#f8fafc; border:1px solid #94a3b8; border-left:5px solid var(--accent); padding:16px 20px; border-radius:8px; margin-bottom:18px; font-size:1.02rem; line-height:1.75;">
+        <strong style="color:var(--primary); display:block; margin-bottom:8px;">📖 Výchozí text (barvy a čísla odpovídají jednotlivým chytákům níže):</strong>
+        <p style="margin:0 0 10px 0;">
+          V letních měsících se velkoměsta přehřívají mnohem rychleji než okolní krajina. Tento jev odborníci nazývají <strong>městský tepelný ostrov</strong>. <span class="c6"><span class="c-badge cb6">6</span>Hlavní příčinou nejsou jen emise z dopravy či klimatizací, jak se laická veřejnost často mylně domnívá, nýbrž především samotné stavební materiály.</span> <span class="c2"><span class="c-badge cb2">2</span>Asfalt, beton a tmavé střešní krytiny mají vysokou tepelnou kapacitu – přes den sluneční záření pohlcují a v noci naakumulované teplo pomalu vyzařují zpět do okolí.</span>
+        </p>
+        <p style="margin:0;">
+          Odborníci proto doporučují takzvanou <strong>modro-zelenou infrastrukturu</strong> – například budování zelených střech, <span class="c3"><span class="c-badge cb3">3</span>výsadbu vzrostlých stromů</span> nebo zakládání městských pítek a vodních prvků. <span class="c1"><span class="c-badge cb1">1</span>Tyto prvky dokážou lokálně snížit pocitovou teplotu až o čtyři stupně,</span> <span class="c4"><span class="c-badge cb4">4</span>přestože teplotu v celém městě samy o sobě nezmění.</span> <span class="c5"><span class="c-badge cb5">5</span>Lidé se v takovém prostředí cítí příjemněji a s nadšením tyto úpravy vítají.</span>
+        </p>
+      </div>
+
+      <div class="trap-item t1">
+        <strong><span class="c-badge cb1">1</span> 1. Zobecnění a absolutizace (Změna míry)</strong>
+        Text mluví o části (<em>někteří, často, lokálně</em>), otázka to rozšíří na celek (<em>všichni, vždy, v celém městě</em>).
+        <div class="qa-row">
+          <div class="bad">❌ <strong>NE:</strong> Zelené střechy sníží teplotu <strong>v celém městě</strong> o 4 °C.</div>
+          <div class="good">✅ <strong>Text:</strong> Dokážou <strong>lokálně</strong> snížit pocitovou teplotu.</div>
+        </div>
+      </div>
+
+      <div class="trap-item t2">
+        <strong><span class="c-badge cb2">2</span> 2. Přehození času, děje nebo příčiny</strong>
+        V otázce jsou stejná slova jako v textu, ale v opačném vztahu (den vs. noc, příčina vs. následek).
+        <div class="qa-row">
+          <div class="bad">❌ <strong>NE:</strong> Beton a asfalt <strong>v noci pohlcují</strong> teplo z okolí.</div>
+          <div class="good">✅ <strong>Text:</strong> Přes den teplo pohlcují a <strong>v noci ho vyzařují</strong>.</div>
+        </div>
+      </div>
+
+      <div class="trap-item t3">
+        <strong><span class="c-badge cb3">3</span> 3. Informace navíc (Logická domněnka, která v textu chybí)</strong>
+        Výrok zní v životě rozumně, ale v textu o něm není ani zmínka. Neukážeš-li prstem na důkaz → vždy <strong>NE</strong>.
+        <div class="qa-row">
+          <div class="bad">❌ <strong>NE:</strong> Výsadba vzrostlých stromů je <strong>nejlevnějším</strong> řešením přehřívání měst.</div>
+          <div class="good">✅ <strong>Text:</strong> O ceně výsadby stromů v textu není ani slovo.</div>
+        </div>
+      </div>
+
+      <div class="trap-item t4">
+        <strong><span class="c-badge cb4">4</span> 4. Obraceče významu a spojky (Kroužkuj tužkou!)</strong>
+        Jedno slovíčko (<em>nikoli, kromě, pouze, mimo, přestože</em>) otočí smysl věty naruby.
+        <div class="qa-row">
+          <div class="bad">❌ <strong>NE:</strong> Městská pítka dokážou sama o sobě snížit teplotu v celém městě.</div>
+          <div class="good">✅ <strong>Text:</strong> <em>„...<strong>přestože</strong> teplotu v celém městě samy o sobě nezmění.“</em></div>
+        </div>
+      </div>
+
+      <div class="trap-item t5">
+        <strong><span class="c-badge cb5">5</span> 5. Překroucení emocí či postoje (hlavně ve druhé půlce souvětí)</strong>
+        První půlka souvětí sedí, druhá převrátí náladu nebo postoj lidí. U souvětí ověř <strong>obě části zvlášť</strong>!
+        <div class="qa-row">
+          <div class="bad">❌ <strong>NE:</strong> Odborníci doporučují zelené střechy, <strong>obyvatelé měst je však odmítají</strong>.</div>
+          <div class="good">✅ <strong>Text:</strong> Lidé se v takovém prostředí cítí příjemněji a <strong>s nadšením tyto úpravy vítají</strong>.</div>
+        </div>
+      </div>
+
+      <div class="trap-item t6">
+        <strong><span class="c-badge cb6">6</span> 6. Záměna mylné domněnky za prokázaný fakt</strong>
+        Text uvádí, že si něco myslí laici nebo se to jen traduje, otázka to vydává za ověřený fakt nebo názor autora.
+        <div class="qa-row">
+          <div class="bad">❌ <strong>NE:</strong> Hlavní příčinou tepelných ostrovů jsou emise z automobilové dopravy.</div>
+          <div class="good">✅ <strong>Text:</strong> <em>„...jak se <strong>laická veřejnost často mylně domnívá</strong>...“</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZÁLOŽKA 7: RYCHLÝ TRÉNINK -->
+  <section id="sec-kviz" class="section">
+    <div class="card">
+      <h2 style="color:var(--didaktis);">🎯 Rychlý trénink pro třídu (2 minuty)</h2>
+      <div style="background:#f8fafc; border-left:4px solid var(--accent); padding:14px 18px; border-radius:6px; font-size:1.05rem; margin-bottom:16px;">
+        <strong>Výchozí odstavec:</strong><br>
+        Většina turistů míří do Českého ráje v letních měsících, kdy jsou zdejší skalní města nejrušnější. Odborníci na ochranu přírody však upozorňují, že nadměrný pohyb návštěvníků mimo značené stezky narušuje kořenový systém borovic. Správa CHKO proto instalovala obdivuhodné dřevěné zábrany, které prý dokážou snížit sešlap půdy až o polovinu. Chovejme se k přírodě ohleduplně a nevstupujme za zábrany!
+      </div>
+
+      <div class="q-row">
+        <strong>1. V textu je vyjádřen subjektivní názor / postoj autora.</strong>
+        <div class="btn-group">
+          <button class="opt-btn" onclick="checkMini(1, 'ANO', 'ANO', this)">ANO</button>
+          <button class="opt-btn" onclick="checkMini(1, 'NE', 'ANO', this)">NE</button>
+        </div>
+        <div class="fb" id="mfb-1">✅ <strong>ANO (Pravidlo 4):</strong> Hodnotící přídavné jméno <em>„obdivuhodné“</em> + 1. os. mn. č. rozkazovací (<em>„Chovejme se... nevstupujme“</em>).</div>
+      </div>
+
+      <div class="q-row">
+        <strong>2. Dřevěné zábrany prokazatelně snižují sešlap půdy o polovinu.</strong>
+        <div class="btn-group">
+          <button class="opt-btn" onclick="checkMini(2, 'ANO', 'NE', this)">ANO</button>
+          <button class="opt-btn" onclick="checkMini(2, 'NE', 'NE', this)">NE</button>
+        </div>
+        <div class="fb" id="mfb-2">⚠️ <strong>NE (Pravidlo 4 – Domněnka vs. fakt):</strong> V textu stojí <em>„prý dokážou“</em> – jde o nepotvrzenou domněnku.</div>
+      </div>
+
+      <div class="q-row">
+        <strong>3. Do Českého ráje jezdí turisté výhradně v letních měsících.</strong>
+        <div class="btn-group">
+          <button class="opt-btn" onclick="checkMini(3, 'ANO', 'NE', this)">ANO</button>
+          <button class="opt-btn" onclick="checkMini(3, 'NE', 'NE', this)">NE</button>
+        </div>
+        <div class="fb" id="mfb-3">⚠️ <strong>NE (Chyták 1 – Absolutizace):</strong> V textu je <em>„většina turistů“</em>, ne <em>výhradně</em> (všichni).</div>
+      </div>
+
+      <div class="q-row">
+        <strong>4. Nadměrný pohyb návštěvníků na značených stezkách poškozuje kořeny borovic.</strong>
+        <div class="btn-group">
+          <button class="opt-btn" onclick="checkMini(4, 'ANO', 'NE', this)">ANO</button>
+          <button class="opt-btn" onclick="checkMini(4, 'NE', 'NE', this)">NE</button>
+        </div>
+        <div class="fb" id="mfb-4">⚠️ <strong>NE (Chyták 4 – Obraceč významu):</strong> Text říká pohyb <em>mimo</em> značené stezky, nikoli na nich.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleLayer(cls, btn) {
+  const box = document.getElementById('demoBox');
+  box.classList.toggle(cls);
+  btn.classList.toggle('active');
+}
+
+function toggleAllLayers(btn) {
+  const box = document.getElementById('demoBox');
+  const layers = ['show-kw', 'show-rev', 'show-signs', 'show-margin'];
+  const allOn = layers.every(c => box.classList.contains(c));
+  const buttons = document.querySelectorAll('.demo-toolbar .tool-btn');
+  
+  if (allOn) {
+    layers.forEach(c => box.classList.remove(c));
+    buttons.forEach(b => b.classList.remove('active'));
+  } else {
+    layers.forEach(c => box.classList.add(c));
+    buttons.forEach(b => b.classList.add('active'));
+  }
+}
+
+function checkMini(num, chosen, correct, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+  btn.classList.add(chosen === correct ? 'correct' : 'wrong');
+  document.getElementById('mfb-' + num).classList.add('show');
+}
+</script>
+</body>
+</html>
