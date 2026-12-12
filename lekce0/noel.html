@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Noël ! – Interaktivní francouzština</title>
+    <style>
+        :root {
+            --navy: #1d3557;
+            --navy-light: #2b4c7e;
+            --red: #c1121f;
+            --red-dark: #9b0d17;
+            --green: #2b9348;
+            --green-dark: #1e6b34;
+            --gold: #ffb703;
+            --gold-soft: #fff8e6;
+            --bg: #f6f4ef;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fdfbf7 0%, #f2eee4 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(105deg, var(--red-dark) 0%, var(--red) 48%, var(--navy) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(29, 53, 87, 0.22);
+        }
+
+        .header-top {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 0.3px;
+        }
+
+        .brand p {
+            margin: 2px 0 0 0;
+            font-size: 0.85rem;
+            color: #f8fafc;
+            opacity: 0.92;
+        }
+
+        .score-badge {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1.5px solid rgba(255, 183, 3, 0.45);
+            border-radius: 16px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-badge .star {
+            font-size: 1.45rem;
+        }
+
+        .score-badge .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #fde68a;
+            font-weight: 700;
+        }
+
+        .score-badge .val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        /* NAV TABS */
+        nav {
+            background: rgba(0, 0, 0, 0.24);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 8px 14px;
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            scrollbar-width: none;
+        }
+
+        .nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-btn.active {
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 800;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* MAIN LAYOUT */
+        main {
+            flex: 1;
+            max-width: 1060px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px 36px 16px;
+        }
+
+        .panel {
+            background: var(--card);
+            border-radius: 24px;
+            border: 1.5px solid #e7e2d5;
+            box-shadow: 0 8px 24px rgba(29, 53, 87, 0.07);
+            padding: 24px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1.5px solid #f1f5f9;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 1.45rem;
+            color: var(--navy);
+        }
+
+        .panel-header p {
+            margin: 4px 0 0 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* BUTTONS */
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 11px 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(193, 18, 31, 0.25);
+        }
+
+        .btn-red:hover:not(:disabled) {
+            background: var(--red-dark);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(43, 147, 72, 0.22);
+        }
+
+        .btn-green:hover:not(:disabled) {
+            background: var(--green-dark);
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .btn-navy:hover:not(:disabled) {
+            background: var(--navy-light);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            background: #f5aa00;
+        }
+
+        .btn-soft {
+            background: #f1f5f9;
+            color: var(--navy);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-soft:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        /* SVG CONTAINER */
+        .svg-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .svg-wrap svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* =========================================================
+           1. DIKTÁT (DICTÉE)
+           ========================================================= */
+        .dictee-status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+            transition: width 0.3s ease;
+        }
+
+        .jump-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+            gap: 6px;
+            margin-top: 14px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .jump-btn {
+            height: 34px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .jump-btn:hover {
+            border-color: var(--navy);
+        }
+
+        .jump-btn.current {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 2.5px rgba(29, 53, 87, 0.25);
+            transform: scale(1.06);
+        }
+
+        .jump-btn.ok {
+            background: #dcfce7;
+            border-color: var(--green);
+            color: #14532d;
+        }
+
+        .jump-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--red);
+            color: #7f1d1d;
+        }
+
+        .dictee-stage {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dictee-card {
+            position: relative;
+            width: 100%;
+            max-width: 410px;
+            background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+            border: 2.5px solid var(--navy);
+            border-radius: 26px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(29, 53, 87, 0.08);
+        }
+
+        .card-number-pill {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background: var(--red);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            z-index: 2;
+        }
+
+        .dictee-illustration {
+            width: 185px;
+            height: 165px;
+            margin: 10px auto 6px auto;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .dictee-input-zone {
+            width: 100%;
+            max-width: 520px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .dictee-input-zone label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dictee-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--navy);
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            outline: none;
+            transition: border-color 0.16s, box-shadow 0.16s;
+        }
+
+        .dictee-input:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 4px rgba(29, 53, 87, 0.12);
+        }
+
+        .dictee-input.state-ok {
+            border-color: var(--green);
+            background: #f0fdf4;
+            color: #14532d;
+        }
+
+        .dictee-input.state-wrong {
+            border-color: var(--red);
+            background: #fef2f2;
+            color: #7f1d1d;
+        }
+
+        .accent-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .accent-btn {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--navy);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .accent-btn:hover {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .feedback-banner {
+            width: 100%;
+            max-width: 520px;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .feedback-ok {
+            background: #f0fdf4;
+            border-color: var(--green);
+            color: #14532d;
+        }
+
+        .feedback-wrong {
+            background: #fef2f2;
+            border-color: var(--red);
+            color: #7f1d1d;
+        }
+
+        .feedback-hint {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            color: #78350f;
+        }
+
+        /* =========================================================
+           2. SLOVNÍČEK (VOCABULAIRE)
+           ========================================================= */
+        .vocab-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 14px;
+        }
+
+        .vocab-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--red);
+            box-shadow: 0 8px 18px rgba(29, 53, 87, 0.1);
+        }
+
+        .vocab-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .vocab-card-svg {
+            width: 112px;
+            height: 98px;
+            margin: 6px auto;
+        }
+
+        .vocab-fr {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--red);
+            line-height: 1.25;
+            transition: filter 0.2s ease;
+        }
+
+        .vocab-masked .vocab-fr {
+            filter: blur(6px);
+            user-select: none;
+        }
+
+        .vocab-masked .vocab-card:hover .vocab-fr {
+            filter: none;
+        }
+
+        .vocab-cs {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* =========================================================
+           3. KVÍZ (QUIZ)
+           ========================================================= */
+        .quiz-box {
+            max-width: 620px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quiz-svg {
+            width: 175px;
+            height: 155px;
+            margin: 14px auto;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .quiz-opt {
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--navy);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--navy);
+            background: #eff6ff;
+        }
+
+        .quiz-opt.opt-ok {
+            background: #dcfce7;
+            border-color: var(--green);
+            color: #14532d;
+        }
+
+        .quiz-opt.opt-wrong {
+            background: #fee2e2;
+            border-color: var(--red);
+            color: #7f1d1d;
+        }
+
+        /* =========================================================
+           4. PEXESO (MEMORY - 10 DVOJIC = 20 KARET)
+           ========================================================= */
+        .memory-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 680px) {
+            .memory-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .mem-card {
+            height: 112px;
+            border-radius: 16px;
+            border: 2.5px solid var(--navy);
+            background: linear-gradient(135deg, var(--navy) 0%, var(--red-dark) 100%);
+            color: var(--gold);
+            font-size: 1.65rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(29, 53, 87, 0.14);
+            transition: transform 0.16s ease, background 0.16s ease;
+        }
+
+        .mem-card.open {
+            background: #ffffff;
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        .mem-card.matched {
+            background: #f0fdf4;
+            border-color: var(--green);
+            cursor: default;
+        }
+
+        /* =========================================================
+           5. ŠIBENICE (LE PENDU)
+           ========================================================= */
+        .hangman-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            background: var(--gold-soft);
+            border: 2px solid #fde68a;
+            border-radius: 22px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+
+        .word-slots {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 24px 0;
+        }
+
+        .letter-slot {
+            min-width: 28px;
+            height: 40px;
+            border-bottom: 3.5px solid var(--navy);
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: lowercase;
+        }
+
+        .letter-space {
+            width: 18px;
+        }
+
+        .kb-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .kb-key {
+            width: 38px;
+            height: 40px;
+            border-radius: 11px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .kb-key:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .kb-key.key-hit {
+            background: #dcfce7;
+            border-color: var(--green);
+            color: #14532d;
+        }
+
+        .kb-key.key-miss {
+            background: #fee2e2;
+            border-color: var(--red);
+            color: #991b1b;
+            opacity: 0.55;
+        }
+
+        /* TÝMOVÁ TABULKA V ŠIBENICI */
+        .team-panel {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 14px;
+            margin-top: 14px;
+        }
+
+        .team-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .team-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .team-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .team-card {
+            background: #ffffff;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            position: relative;
+        }
+
+        .team-card.team-1.active-turn {
+            border-color: var(--red);
+            background: #fff5f5;
+            box-shadow: 0 4px 14px rgba(193, 18, 31, 0.16);
+        }
+
+        .team-card.team-2.active-turn {
+            border-color: var(--green);
+            background: #f0fdf4;
+            box-shadow: 0 4px 14px rgba(43, 147, 72, 0.16);
+        }
+
+        .team-turn-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .team-1 .team-turn-pill {
+            background: #fee2e2;
+            color: var(--red-dark);
+        }
+
+        .team-2 .team-turn-pill {
+            background: #dcfce7;
+            color: var(--green-dark);
+        }
+
+        .team-name-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--navy);
+            border: 1.5px solid transparent;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            padding: 4px 8px;
+            text-align: center;
+            outline: none;
+        }
+
+        .team-name-input:hover,
+        .team-name-input:focus {
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+
+        .team-score-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .team-score-val {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--navy);
+            min-width: 42px;
+        }
+
+        .team-adj-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-adj-btn:hover {
+            background: #f1f5f9;
+            border-color: var(--navy);
+        }
+
+        .risk-box {
+            margin: 18px auto 0 auto;
+            max-width: 520px;
+            background: #fffbeb;
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        /* =========================================================
+           6. ZDOBENÍ HOLÉHO STROMEČKU (ÉCOUTE)
+           ========================================================= */
+        .tree-layout {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 740px) {
+            .tree-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tree-canvas-box {
+            background: radial-gradient(circle at 50% 25%, #284b7a 0%, #132540 75%, #0c1729 100%);
+            border: 3px solid var(--gold);
+            border-radius: 26px;
+            padding: 18px;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .tree-stage-svg {
+            width: 280px;
+            height: 290px;
+            margin: 0 auto;
+        }
+
+        @keyframes ornamentPop {
+            0% { transform: scale(0.1) rotate(-18deg); opacity: 0; }
+            70% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .ornament-layer {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .ornament-layer.visible {
+            opacity: 1;
+            animation: ornamentPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .tree-choices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .ornament-choice-btn {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 12px 8px;
+            height: 124px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(29, 53, 87, 0.06);
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+        }
+
+        .ornament-choice-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 18px rgba(29, 53, 87, 0.12);
+        }
+
+        .ornament-choice-btn.choice-wrong {
+            border-color: var(--red);
+            background: #fef2f2;
+        }
+
+        .ornament-choice-btn.choice-ok {
+            border-color: var(--green);
+            background: #f0fdf4;
+        }
+
+        /* =========================================================
+           7. POPIS POSTAVY A OBLEČENÍ (DÉCRIS LE PERSONNAGE - 100% FR)
+           ========================================================= */
+        .char-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .char-sel-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 8px 14px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--navy);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .char-sel-btn:hover {
+            border-color: var(--navy);
+            background: #eff6ff;
+        }
+
+        .char-sel-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+            box-shadow: 0 4px 12px rgba(29, 53, 87, 0.2);
+        }
+
+        .portrait-workspace {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 0.95fr 1.35fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .portrait-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .char-showcase {
+            background: linear-gradient(180deg, #fffdf7 0%, #f8fafc 100%);
+            border: 2.5px solid var(--navy);
+            border-radius: 22px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .char-big-svg {
+            width: 175px;
+            height: 165px;
+            margin: 6px auto 12px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 10px;
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .vocab-bank-box {
+            margin-top: 14px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.82rem;
+        }
+
+        .vocab-bank-title {
+            font-weight: 800;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+            font-size: 0.76rem;
+        }
+
+        .vocab-pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .vocab-pill {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: var(--navy);
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .vocab-pill:hover {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+        }
+
+        .char-exercise-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 22px;
+            padding: 18px;
+        }
+
+        .char-sentences {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 2.05;
+            color: var(--navy);
+        }
+
+        .char-sentences select {
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--navy);
+            background: var(--gold-soft);
+            border: 1.5px solid var(--gold);
+            border-radius: 9px;
+            padding: 3px 9px;
+            cursor: pointer;
+            margin: 0 2px;
+        }
+
+        .char-sentences select.sel-ok {
+            background: #dcfce7;
+            border-color: var(--green);
+            color: #14532d;
+        }
+
+        .char-sentences select.sel-wrong {
+            background: #fee2e2;
+            border-color: var(--red);
+            color: #7f1d1d;
+        }
+
+        .free-write-box {
+            margin-top: 16px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .free-write-area {
+            width: 100%;
+            min-height: 82px;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--navy);
+            resize: vertical;
+            outline: none;
+        }
+
+        .free-write-area:focus {
+            border-color: var(--navy);
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border-top: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.65);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HLAVIČKA -->
+    <header>
+        <div class="header-top">
+            <div class="brand">
+                <div class="brand-icon svg-wrap" id="header-logo-svg"></div>
+                <div>
+                    <h1>Joyeux Noël ! – Interaktivní francouzština</h1>
+                    <p>Vánoční slovní zásoba v obrazech • Diktát, poslech, hry a popis postav (7.–9. třída ZŠ)</p>
+                </div>
+            </div>
+            <div class="score-badge">
+                <span class="star">⭐</span>
+                <div>
+                    <div class="label">Celkové skóre</div>
+                    <div class="val"><span id="global-score">0</span> b.</div>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-inner">
+                <button class="nav-btn active" id="tab-dictee" onclick="switchTab('dictee')">🎧 Diktát (Dictée)</button>
+                <button class="nav-btn" id="tab-vocab" onclick="switchTab('vocab')">📖 Slovníček</button>
+                <button class="nav-btn" id="tab-quiz" onclick="switchTab('quiz')">❓ Kvíz</button>
+                <button class="nav-btn" id="tab-memory" onclick="switchTab('memory')">🃏 Pexeso</button>
+                <button class="nav-btn" id="tab-hangman" onclick="switchTab('hangman')">🎯 Šibenice</button>
+                <button class="nav-btn" id="tab-tree" onclick="switchTab('tree')">🎄 Ozdob stromeček (Écoute)</button>
+                <button class="nav-btn" id="tab-portrait" onclick="switchTab('portrait')">🎅 Décris le personnage</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main>
+        <div id="speech-alert" class="hidden" style="background:#fef3c7; border-left:4px solid #d97706; padding:12px 16px; border-radius:12px; margin-bottom:16px; font-size:0.9rem; color:#78350f;">
+            Tvůj prohlížeč nepodporuje hlasové předčítání francouzštiny (Web Speech API). Doporučujeme Google Chrome nebo Microsoft Edge.
+        </div>
+
+        <!-- =========================================================
+             1. REŽIM: DIKTÁT (DICTÉE) - VÝCHOZÍ AKTIVNÍ KARTA
+             ========================================================= -->
+        <section id="sec-dictee" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>🎧 Diktát (Dictée en images)</h2>
+                    <p>Poslechni si francouzský výraz, prohlédni si obrázek a napiš slovíčko <strong>včetně členu</strong> (<em>le, la, l', les</em>).</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-green" onclick="startDictee(25, true)">📋 Všech 25 slov (pořadí 1–25)</button>
+                    <button class="btn btn-soft" onclick="startDictee(10, false)">🎲 Rychlý mix (10 slov)</button>
+                </div>
+            </div>
+
+            <div class="dictee-status-bar">
+                <span>Karta <strong id="dictee-pos">1</strong> z <strong id="dictee-total">25</strong></span>
+                <span>Úspěšnost: <strong id="dictee-ok-count" style="color:var(--green);">0</strong> správně z <strong id="dictee-done-count">0</strong> zkontrolovaných</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="dictee-progress" style="width: 4%;"></div>
+            </div>
+
+            <!-- Rychlý přehled a přeskakování mezi čísly 1–25 -->
+            <div class="jump-grid" id="dictee-jump-grid" title="Kliknutím přejdeš na libovolné číslo"></div>
+
+            <div id="dictee-workspace" class="dictee-stage">
+                <div class="dictee-card">
+                    <span class="card-number-pill" id="dictee-num-badge">#1</span>
+                    <!-- Čistá ilustrace BEZ jakéhokoliv francouzského nebo českého textu -->
+                    <div class="dictee-illustration svg-wrap" id="dictee-svg-box"></div>
+
+                    <div class="audio-controls">
+                        <button class="btn btn-red" onclick="playDicteeAudio(0.95)">🔊 Přehrát výslovnost</button>
+                        <button class="btn btn-gold" onclick="playDicteeAudio(0.62)">🐢 Pomalu</button>
+                    </div>
+                </div>
+
+                <div class="dictee-input-zone">
+                    <label for="dictee-input">Zapiš francouzský výraz se členem (např. <em>le sapin</em>):</label>
+                    <div class="input-row">
+                        <input type="text" id="dictee-input" class="dictee-input" placeholder="Napiš slovíčko..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                        <button class="btn btn-green" id="dictee-check-btn" onclick="checkDictee()">✔️ Zkontrolovat</button>
+                    </div>
+
+                    <!-- Klikací lišta francouzských znaků -->
+                    <div class="accent-bar" aria-label="Francouzské znaky">
+                        <button type="button" class="accent-btn" onclick="insertAccent('é')">é</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('è')">è</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('ê')">ê</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('ë')">ë</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('à')">à</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('â')">â</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('ç')">ç</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('î')">î</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('ï')">ï</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('ô')">ô</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('û')">û</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('ù')">ù</button>
+                        <button type="button" class="accent-btn" onclick="insertAccent('\'')">'</button>
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <button type="button" id="dictee-hint-btn" onclick="showDicteeHint()" style="background:none; border:none; color:var(--muted); font-size:0.82rem; font-weight:700; text-decoration:underline; cursor:pointer;">
+                            💡 Zobrazit nápovědu / řešení
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dictee-feedback" class="feedback-banner hidden"></div>
+
+                <div style="margin-top:16px; display:flex; gap:10px;">
+                    <button class="btn btn-soft" id="dictee-prev-btn" onclick="stepDictee(-1)">⬅️ Předchozí</button>
+                    <button class="btn btn-navy" id="dictee-next-btn" onclick="stepDictee(1)">Další slovíčko ➡️</button>
+                </div>
+            </div>
+
+            <!-- Závěrečné vyhodnocení -->
+            <div id="dictee-summary" class="hidden" style="margin-top:24px; text-align:center; background:#f0fdf4; border:2px solid var(--green); border-radius:22px; padding:28px;">
+                <div style="font-size:3rem;">🎉</div>
+                <h3 style="margin:8px 0; font-size:1.5rem; color:#14532d;">Diktát dokončen!</h3>
+                <p style="font-size:1.05rem; color:var(--navy);">Správně jsi napsal(a) <strong id="summary-score" style="color:var(--green);">0 / 25</strong> slovíček.</p>
+                <div id="summary-mistakes" style="max-width:520px; margin:16px auto; text-align:left;"></div>
+                <div style="margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                    <button class="btn btn-green" onclick="startDictee(25, true)">🔄 Opakovat všech 25 slov</button>
+                    <button class="btn btn-red" onclick="startDictee(10, false)">🎲 Nový mix (10 slov)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. REŽIM: SLOVNÍČEK
+             ========================================================= -->
+        <section id="sec-vocab" class="panel hidden">
+            <div class="panel-header">
+                <div>
+                    <h2>📖 Slovníček (25 vánočních výrazů)</h2>
+                    <p>Klikni na libovolnou kartu pro přehrání francouzské výslovnosti.</p>
+                </div>
+                <button class="btn btn-gold" id="btn-vocab-mask" onclick="toggleVocabMask()">🙈 Skrýt francouzská slovíčka (zkoušení)</button>
+            </div>
+            <div class="vocab-grid" id="vocab-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             3. REŽIM: KVÍZ
+             ========================================================= -->
+        <section id="sec-quiz" class="panel hidden">
+            <div class="quiz-box">
+                <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.9rem; color:var(--muted);">
+                    <span>Otázka <strong id="quiz-num" style="color:var(--red);">1</strong> / 10</span>
+                    <span>Body v kvízu: <strong id="quiz-pts" style="color:var(--green);">0</strong></span>
+                </div>
+                <div class="quiz-svg svg-wrap" id="quiz-svg-box"></div>
+                <button class="btn btn-gold" onclick="playQuizAudio()">🔊 Přehrát výslovnost</button>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div id="quiz-fb" style="margin-top:16px; font-weight:800; min-height:24px;"></div>
+                <button class="btn btn-red hidden" id="quiz-next" onclick="nextQuiz()" style="margin-top:14px;">Další otázka ➡️</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. REŽIM: PEXESO (10 DVOJIC = 20 KARET)
+             ========================================================= -->
+        <section id="sec-memory" class="panel hidden">
+            <div class="panel-header">
+                <div>
+                    <h2>🃏 Vánoční Pexeso (10 dvojic = 20 karet)</h2>
+                    <p>Spoj ilustraci s odpovídajícím francouzským názvem.</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <span style="font-weight:800; color:var(--navy);">Tahy: <span id="mem-moves" style="color:var(--red);">0</span></span>
+                    <button class="btn btn-green" onclick="initMemory()">🔄 Nová hra</button>
+                </div>
+            </div>
+            <div class="memory-grid" id="memory-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             5. REŽIM: ŠIBENICE
+             ========================================================= -->
+        <section id="sec-hangman" class="panel hidden">
+            <div style="max-width:650px; margin:0 auto; text-align:center;">
+                <h2 style="margin:0; color:var(--navy);">🎯 Le Pendu (Šibenice)</h2>
+                <p style="margin:4px 0 0 0; color:var(--muted); font-size:0.9rem;">Týmy se střídají po každém tipnutém písmenu. Kdo dokončí slovo, bere <strong>+1 bod</strong> – nebo můžeš risknout celou tajenku!</p>
+
+                <!-- TÝMOVÝ REŽIM (2 TÝMY - AUTOMATICKÉ POČÍTÁNÍ BODŮ) -->
+                <div class="team-panel">
+                    <div class="team-toolbar">
+                        <label style="display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:0.9rem; color:var(--navy); cursor:pointer;">
+                            <input type="checkbox" id="hang-team-mode" checked onchange="toggleHangTeamMode(this.checked)" style="width:18px; height:18px; accent-color:var(--navy); cursor:pointer;">
+                            🏆 Soutěž 2 týmů (střídání po každém písmenu)
+                        </label>
+                        <button type="button" class="btn btn-soft" style="padding:6px 12px; font-size:0.8rem;" onclick="resetTeamScores()">🗑️ Resetovat skóre</button>
+                    </div>
+
+                    <div class="team-cards-grid" id="hang-team-cards">
+                        <div class="team-card team-1 active-turn" id="team-card-0" onclick="selectActiveTeam(0)">
+                            <div class="team-turn-pill" id="team-pill-0">🎯 Na tahu</div>
+                            <input type="text" id="team-name-0" class="team-name-input" value="Équipe Rouge" onclick="event.stopPropagation()" oninput="updateTeamScoreboard()" aria-label="Název prvního týmu">
+                            <div class="team-score-row">
+                                <button type="button" class="team-adj-btn" onclick="event.stopPropagation(); adjustTeamScore(0, -1)" title="Odečíst 1 bod">−1</button>
+                                <span class="team-score-val" id="team-score-0">0</span>
+                                <button type="button" class="team-adj-btn" onclick="event.stopPropagation(); adjustTeamScore(0, 1)" title="Přičíst 1 bod">+1</button>
+                            </div>
+                        </div>
+
+                        <div class="team-card team-2" id="team-card-1" onclick="selectActiveTeam(1)">
+                            <div class="team-turn-pill" id="team-pill-1" style="opacity:0.45;">Čeká na tah</div>
+                            <input type="text" id="team-name-1" class="team-name-input" value="Équipe Verte" onclick="event.stopPropagation()" oninput="updateTeamScoreboard()" aria-label="Název druhého týmu">
+                            <div class="team-score-row">
+                                <button type="button" class="team-adj-btn" onclick="event.stopPropagation(); adjustTeamScore(1, -1)" title="Odečíst 1 bod">−1</button>
+                                <span class="team-score-val" id="team-score-1">0</span>
+                                <button type="button" class="team-adj-btn" onclick="event.stopPropagation(); adjustTeamScore(1, 1)" title="Přičíst 1 bod">+1</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hangman-top">
+                    <div id="hang-gallows-box" style="width:130px; height:125px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:16px; border:1.5px solid #fde68a; padding:6px;"></div>
+                    <div style="text-align:left; display:flex; flex-direction:column; gap:6px;">
+                        <div style="font-size:1rem; font-weight:800; color:var(--red);">Zbývající pokusy: <span id="hang-lives">7</span></div>
+                        <div style="font-size:0.84rem; color:var(--muted);">• Dokončení slova po písmenech: <strong>+1 bod</strong></div>
+                        <div style="font-size:0.84rem; color:var(--muted);">• Uhodnutí celé tajenky najednou: <strong>+3 / −2 body</strong></div>
+                    </div>
+                </div>
+
+                <div class="word-slots" id="hang-slots"></div>
+                <div class="kb-grid" id="hang-kb"></div>
+
+                <!-- TLAČÍTKO A FORMULÁŘ PRO RISK CELÉ TAJENKY -->
+                <div style="margin-top:16px;">
+                    <button type="button" class="btn btn-gold" id="btn-hang-risk" onclick="toggleHangRiskBox()">⚡ Risknout celou tajenku (+3 / −2 body)</button>
+                </div>
+
+                <div id="hang-risk-box" class="risk-box hidden">
+                    <div style="font-size:0.85rem; font-weight:800; color:var(--navy); margin-bottom:8px;">
+                        ⚡ Tipuje: <span id="hang-risk-team-name" style="color:var(--red);">Équipe Rouge</span> (zapiš celý výraz včetně členu):
+                    </div>
+                    <div class="input-row">
+                        <input type="text" id="hang-risk-input" class="dictee-input" style="font-size:1rem; padding:10px 14px;" placeholder="Např. le sapin..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-red" onclick="submitHangRisk()">✔️ Potvrdit tip</button>
+                        <button type="button" class="btn btn-soft" onclick="toggleHangRiskBox(false)">Zrušit</button>
+                    </div>
+                    <div class="accent-bar" style="margin-top:8px;">
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('é')">é</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('è')">è</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('ê')">ê</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('ë')">ë</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('à')">à</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('â')">â</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('ç')">ç</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('î')">î</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('ï')">ï</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('ô')">ô</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('û')">û</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('ù')">ù</button>
+                        <button type="button" class="accent-btn" onclick="insertHangRiskAccent('\'')">'</button>
+                    </div>
+                </div>
+
+                <div id="hang-msg" style="margin-top:18px; font-weight:800; font-size:1.05rem;"></div>
+                <button class="btn btn-navy" onclick="nextHangmanRound()" style="margin-top:14px;">🔄 Další slovo</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. REŽIM: OZDOB STROMEČEK (ÉCOUTE - HOLÝ STROMEČEK)
+             ========================================================= -->
+        <section id="sec-tree" class="panel hidden">
+            <div class="panel-header">
+                <div>
+                    <h2>🎄 Ozdob stromeček (Écoute)</h2>
+                    <p>Uprostřed stojí <strong>zcela holý vánoční stromeček</strong>. Poslechni si francouzský pokyn a vyber ze 3 obrázků správnou ozdobu, která se na stromeček zavěsí!</p>
+                </div>
+                <button class="btn btn-soft" onclick="initTree()">🔄 Odstrojit a začít znovu</button>
+            </div>
+
+            <div class="tree-layout">
+                <!-- LEVÁ ČÁST: INTERAKTIVNÍ HOLÝ STROMEČEK S VRSTVAMI OZDOB -->
+                <div class="tree-canvas-box">
+                    <div style="font-size:0.82rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:1px;">
+                        Nazdobeno: <span id="tree-done">0</span> / 6
+                    </div>
+
+                    <div class="tree-stage-svg svg-wrap">
+                        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sněhové vločky na pozadí -->
+                            <g fill="#ffffff" opacity="0.35">
+                                <circle cx="34" cy="36" r="2.5"/><circle cx="222" cy="48" r="3"/><circle cx="48" cy="110" r="2"/>
+                                <circle cx="215" cy="130" r="2.5"/><circle cx="28" cy="185" r="3"/><circle cx="235" cy="200" r="2"/>
+                                <circle cx="84" cy="28" r="2"/><circle cx="182" cy="24" r="2.5"/>
+                            </g>
+                            <!-- Zasněžená podložka -->
+                            <ellipse cx="130" cy="254" rx="115" ry="18" fill="#e2e8f0"/>
+                            <ellipse cx="130" cy="252" rx="108" ry="14" fill="#ffffff"/>
+
+                            <!-- Dřevěný květináč -->
+                            <polygon points="104,218 156,218 150,250 110,250" fill="#92400e" stroke="#1d3557" stroke-width="2.5" stroke-linejoin="round"/>
+                            <rect x="100" y="212" width="60" height="8" rx="3" fill="#b45309" stroke="#1d3557" stroke-width="2.2"/>
+                            <line x1="118" y1="220" x2="120" y2="250" stroke="#78350f" stroke-width="1.8"/>
+                            <line x1="142" y1="220" x2="140" y2="250" stroke="#78350f" stroke-width="1.8"/>
+
+                            <!-- HOLÝ ZELENÝ STROMEČEK (BEZ OZDOB) -->
+                            <path d="M130,44 L76,112 C95,117 112,118 130,118 C148,118 165,117 184,112 Z" fill="#2b9348" stroke="#1d3557" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M130,86 L60,164 C84,171 107,173 130,173 C153,173 176,171 200,164 Z" fill="#2b9348" stroke="#1d3557" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M130,132 L44,212 C74,220 102,222 130,222 C158,222 186,220 216,212 Z" fill="#2b9348" stroke="#1d3557" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M108,94 L116,102 M148,92 L140,101 M92,144 L102,152 M166,143 L156,152 M78,192 L89,200 M180,191 L169,200" stroke="#1e6b34" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <!-- VRSTVA 1: GIRLANDY (les guirlandes - #4) -->
+                            <g id="layer-4" class="ornament-layer">
+                                <path d="M88,96 Q130,115 172,96" fill="none" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M72,148 Q130,172 188,148" fill="none" stroke="#ffb703" stroke-width="5.5" stroke-linecap="round"/>
+                                <path d="M56,196 Q130,224 204,196" fill="none" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M88,96 Q130,115 172,96 M72,148 Q130,172 188,148 M56,196 Q130,224 204,196" fill="none" stroke="#c1121f" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- VRSTVA 2: BAŇKY (les boules - #3) -->
+                            <g id="layer-3" class="ornament-layer">
+                                <circle cx="114" cy="84" r="7" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="146" cy="86" r="7" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="96" cy="134" r="8" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="132" cy="130" r="8" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="164" cy="136" r="8" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="80" cy="184" r="8.5" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="116" cy="182" r="8.5" fill="#3b82f6" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="148" cy="184" r="8.5" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <circle cx="182" cy="182" r="8.5" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                            </g>
+
+                            <!-- VRSTVA 3: ZLATÝ ZVONEČEK (la cloche - #22) -->
+                            <g id="layer-22" class="ornament-layer">
+                                <path d="M121,158 C121,147 125,142 130,142 C135,142 139,147 139,158 L142,162 L118,162 Z" fill="#ffb703" stroke="#1d3557" stroke-width="1.8"/>
+                                <circle cx="130" cy="163" r="3" fill="#d97706"/>
+                                <polygon points="130,141 123,137 124,144" fill="#c1121f"/>
+                                <polygon points="130,141 137,137 136,144" fill="#c1121f"/>
+                            </g>
+
+                            <!-- VRSTVA 4: ZLATÁ HVĚZDA NA ŠPIČKU (l'étoile - #8) -->
+                            <g id="layer-8" class="ornament-layer">
+                                <polygon points="130,12 136,26 151,28 140,38 143,52 130,45 117,52 120,38 109,28 124,26" fill="#ffb703" stroke="#1d3557" stroke-width="2" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- VRSTVA 5: VÁNOČNÍ PUNČOCHY (les chaussettes de Noël - #7) -->
+                            <g id="layer-7" class="ornament-layer">
+                                <path d="M98,195 L108,195 L108,211 C108,217 102,220 96,219 C91,218 90,213 94,210 L98,207 Z" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <rect x="97" y="191" width="12" height="5" rx="2" fill="#ffffff" stroke="#1d3557" stroke-width="1.4"/>
+                                <path d="M154,195 L164,195 L164,207 L168,210 C172,213 171,218 166,219 C160,220 154,217 154,211 Z" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                                <rect x="153" y="191" width="12" height="5" rx="2" fill="#ffffff" stroke="#1d3557" stroke-width="1.4"/>
+                            </g>
+
+                            <!-- VRSTVA 6: DÁRKY POD STROMEČKEM (les cadeaux - #5) -->
+                            <g id="layer-5" class="ornament-layer">
+                                <rect x="52" y="226" width="32" height="26" rx="3" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                                <rect x="65" y="226" width="6" height="26" fill="#ffb703"/>
+                                <rect x="52" y="236" width="32" height="6" fill="#ffb703"/>
+                                <rect x="174" y="228" width="34" height="24" rx="3" fill="#2563eb" stroke="#1d3557" stroke-width="2"/>
+                                <rect x="188" y="228" width="6" height="24" fill="#ffb703"/>
+                                <rect x="174" y="237" width="34" height="6" fill="#ffb703"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div style="font-size:0.82rem; color:#cbd5e1;">
+                        Krok <strong id="tree-step-num" style="color:#ffffff;">1</strong> z 6
+                    </div>
+                </div>
+
+                <!-- PRAVÁ ČÁST: PŘEHRÁVAČ POKYNU + 3 OBRÁZKOVÉ MOŽNOSTI -->
+                <div>
+                    <div style="background:#fef2f2; border:2px solid #fecaca; border-radius:20px; padding:18px; text-align:center;">
+                        <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--red); letter-spacing:0.6px; margin-bottom:10px;">
+                            Poslechni si pokyn ve francouzštině:
+                        </div>
+                        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-red" id="btn-tree-play" onclick="playTreeTask(0.95)">🔊 Přehrát pokyn</button>
+                            <button class="btn btn-gold" id="btn-tree-slow" onclick="playTreeTask(0.65)">🐢 Pomalu</button>
+                        </div>
+                        <div id="tree-fb" style="margin-top:12px; font-weight:700; font-size:0.92rem; color:var(--navy); min-height:24px;">
+                            Klikni na „Přehrát pokyn“ a vyber správný obrázek ze 3 možností níže!
+                        </div>
+                    </div>
+
+                    <div style="margin-top:18px;">
+                        <div style="text-align:center; font-size:0.8rem; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:10px;">
+                            Vyber ze 3 obrázkových možností:
+                        </div>
+                        <div class="tree-choices-grid" id="tree-choices"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. REŽIM: POPIS POSTAVY A OBLEČENÍ (DÉCRIS LE PERSONNAGE - 100% FR)
+             ========================================================= -->
+        <section id="sec-portrait" class="panel hidden">
+            <div class="panel-header">
+                <div>
+                    <h2>🎅 Décris le personnage (Portrait et vêtements)</h2>
+                    <p>Observe l'image et décris le personnage en français en utilisant le vocabulaire ci-dessous (sans traduction).</p>
+                </div>
+            </div>
+
+            <!-- Výběr z 5 vánočních postav (čistě francouzsky) -->
+            <div class="char-selector" id="char-selector"></div>
+
+            <div class="portrait-workspace">
+                <!-- LEVÝ SLOUPEC: ILUSTRACE + POSLECH + BANKA FRANCOUZSKÉ SLOVNÍ ZÁSOBY -->
+                <div class="char-showcase">
+                    <div style="font-size:0.75rem; font-weight:800; color:var(--red); text-transform:uppercase; letter-spacing:0.6px;">
+                        Qui est-ce ?
+                    </div>
+                    <h3 id="char-title" style="margin:4px 0 8px 0; color:var(--navy); font-size:1.25rem;">Personnage n° 1</h3>
+                    <div class="char-big-svg svg-wrap" id="char-big-svg"></div>
+
+                    <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-red" style="padding:8px 14px; font-size:0.84rem;" onclick="playPortraitAudio(0.95)">
+                            🔊 Écouter la description
+                        </button>
+                        <button type="button" class="btn btn-gold" style="padding:8px 12px; font-size:0.84rem;" onclick="playPortraitAudio(0.68)">
+                            🐢 Lentement
+                        </button>
+                    </div>
+
+                    <!-- Čistě francouzská banka slovní zásoby (kliknutím vloží slovo do volného psaní nebo přečte) -->
+                    <div class="vocab-bank-box">
+                        <div class="vocab-bank-title">👕 Vêtements et accessoires (clique pour écouter)</div>
+                        <div class="vocab-pill-list" id="bank-clothes"></div>
+
+                        <div class="vocab-bank-title">🎨 Couleurs et adjectifs (accord !)</div>
+                        <div class="vocab-pill-list" id="bank-colors"></div>
+
+                        <div class="vocab-bank-title">💬 Verbes et structures utiles</div>
+                        <div class="vocab-pill-list" id="bank-verbs"></div>
+                    </div>
+                </div>
+
+                <!-- PRAVÝ SLOUPEC: DOPLŇOVÁNÍ VĚT (GRAMATIKA + SLOVNÍ ZÁSOBA) & VOLNÉ PSANÍ -->
+                <div class="char-exercise-box">
+                    <div style="font-weight:800; color:var(--navy); font-size:0.95rem; margin-bottom:10px;">
+                        1️⃣ Complète la description (choisis l'article, le mot ou l'accord correct) :
+                    </div>
+
+                    <div class="char-sentences" id="char-sentences-box"></div>
+
+                    <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                        <button type="button" class="btn btn-green" onclick="checkPortrait()">✔️ Vérifier mes réponses</button>
+                        <button type="button" class="btn btn-soft" onclick="renderCharacterExercise()">🔄 Réinitialiser</button>
+                    </div>
+
+                    <div id="portrait-fb" style="margin-top:12px; font-weight:800; font-size:0.94rem;"></div>
+
+                    <!-- Část 2: Vlastní popis postavy ve francouzštině + vzorová odpověď až po kliknutí -->
+                    <div class="free-write-box">
+                        <label for="char-free-text" style="font-weight:800; color:var(--navy); font-size:0.92rem; display:block;">
+                            2️⃣ Écris ta propre description en français (3–4 phrases) :
+                        </label>
+                        <textarea id="char-free-text" class="free-write-area" placeholder="Ex. : C'est... Il porte... Il a..."></textarea>
+
+                        <div class="accent-bar" style="justify-content:flex-start; margin-top:8px;">
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('é')">é</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('è')">è</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('ê')">ê</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('ë')">ë</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('à')">à</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('ç')">ç</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('î')">î</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('ô')">ô</button>
+                            <button type="button" class="accent-btn" onclick="insertPortraitAccent('\'')">'</button>
+                        </div>
+
+                        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                            <button type="button" class="btn btn-navy" style="padding:8px 14px; font-size:0.84rem;" onclick="togglePortraitExample()">
+                                👁️ Voir un exemple en français
+                            </button>
+                        </div>
+
+                        <div id="portrait-example-box" class="hidden" style="margin-top:12px; background:var(--gold-soft); border:1.5px solid var(--gold); border-radius:12px; padding:12px; font-size:0.9rem; color:var(--navy); line-height:1.55;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Joyeux Noël ! • Interaktivní výuková aplikace pro francouzštinu (7.–9. třída ZŠ)
+    </footer>
+
+    <script>
+        /* =====================================================================
+           ZVUKOVÉ EFEKTY PŘES WEB AUDIO API
+           ===================================================================== */
+        let audioCtx = null;
+        function playChime(type = 'success') {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                if (type === 'success') {
+                    const freqs = [587.33, 880, 1174.66];
+                    freqs.forEach((f, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.07 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.42);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.45);
+                    });
+                } else {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.25);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {}
+        }
+
+        /* =====================================================================
+           25 ČISTÝCH VEKTOROVÝCH (SVG) ILUSTRACÍ BEZ TEXTOVÝCH POPISKŮ
+           ===================================================================== */
+        function getItemSvg(num) {
+            switch (num) {
+                case 1: // le sapin
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="52" y="86" width="16" height="16" rx="2" fill="#78350f" stroke="#1d3557" stroke-width="2.2"/>
+                        <polygon points="60,20 26,56 94,56" fill="#2b9348" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <polygon points="60,38 20,74 100,74" fill="#2b9348" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <polygon points="60,55 15,90 105,90" fill="#2b9348" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M36,52 Q60,60 84,52 M28,70 Q60,79 92,70 M22,86 Q60,94 98,86" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>
+                        <polygon points="60,6 63.5,14 72,14.5 65.5,20 67.5,28 60,23.5 52.5,28 54.5,20 48,14.5 56.5,14" fill="#ffb703" stroke="#1d3557" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="48" cy="46" r="4" fill="#c1121f"/><circle cx="71" cy="48" r="4" fill="#3b82f6"/>
+                        <circle cx="40" cy="66" r="4.2" fill="#ffb703"/><circle cx="62" cy="64" r="4.2" fill="#c1121f"/><circle cx="80" cy="67" r="4.2" fill="#ffffff"/>
+                        <circle cx="34" cy="83" r="4.5" fill="#3b82f6"/><circle cx="56" cy="82" r="4.5" fill="#ffb703"/><circle cx="78" cy="83" r="4.5" fill="#c1121f"/>
+                    </svg>`;
+
+                case 2: // le Noël (čistý kalendář se stromečkem, zvonkem a cesmínou - bez textu)
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="24" y="22" width="54" height="62" rx="7" fill="#ffffff" stroke="#1d3557" stroke-width="2.4"/>
+                        <path d="M24,29 C24,25 27,22 31,22 L71,22 C75,22 78,25 78,29 L78,36 L24,36 Z" fill="#c1121f" stroke="#1d3557" stroke-width="2.2"/>
+                        <line x1="38" y1="16" x2="38" y2="26" stroke="#1d3557" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="64" y1="16" x2="64" y2="26" stroke="#1d3557" stroke-width="3" stroke-linecap="round"/>
+                        <polygon points="51,43 39,58 63,58" fill="#2b9348" stroke="#1d3557" stroke-width="1.6" stroke-linejoin="round"/>
+                        <polygon points="51,52 36,69 66,69" fill="#2b9348" stroke="#1d3557" stroke-width="1.6" stroke-linejoin="round"/>
+                        <rect x="48" y="69" width="6" height="6" fill="#78350f"/>
+                        <path d="M76,72 C76,58 82,50 91,50 C100,50 106,58 106,72 L110,77 L72,77 Z" fill="#ffb703" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <circle cx="91" cy="79" r="3.5" fill="#d97706" stroke="#1d3557" stroke-width="1.6"/>
+                        <path d="M62,84 C70,77 82,80 78,90 C85,93 80,101 70,96 C64,93 60,88 62,84 Z" fill="#2b9348" stroke="#1d3557" stroke-width="1.8"/>
+                        <circle cx="62" cy="92" r="3.2" fill="#c1121f"/><circle cx="67" cy="96" r="3.2" fill="#c1121f"/>
+                    </svg>`;
+
+                case 3: // les boules
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="30" y1="6" x2="30" y2="34" stroke="#1d3557" stroke-width="2"/>
+                        <line x1="60" y1="6" x2="60" y2="52" stroke="#1d3557" stroke-width="2"/>
+                        <line x1="90" y1="6" x2="90" y2="30" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="26" y="32" width="8" height="5" rx="1" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="30" cy="53" r="16" fill="#2b9348" stroke="#1d3557" stroke-width="2.2"/>
+                        <path d="M16,53 Q30,45 44,53 M16,58 Q30,66 44,58" fill="none" stroke="#ffb703" stroke-width="2"/>
+                        <rect x="56" y="50" width="8" height="5" rx="1" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="60" cy="73" r="18" fill="#c1121f" stroke="#1d3557" stroke-width="2.2"/>
+                        <circle cx="54" cy="69" r="2.2" fill="#ffffff"/><circle cx="66" cy="69" r="2.2" fill="#ffffff"/><circle cx="60" cy="77" r="2.5" fill="#ffb703"/>
+                        <rect x="86" y="28" width="8" height="5" rx="1" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="90" cy="49" r="16" fill="#2563eb" stroke="#1d3557" stroke-width="2.2"/>
+                        <path d="M84,49 L96,49 M90,43 L90,55" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>`;
+
+                case 4: // les guirlandes
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8,22 Q60,55 112,20" fill="none" stroke="#ffb703" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M8,22 Q60,55 112,20" fill="none" stroke="#1d3557" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <path d="M8,46 Q60,82 112,44" fill="none" stroke="#1d3557" stroke-width="2"/>
+                        <polygon points="20,51 32,56 24,69" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <polygon points="38,58 51,61 43,75" fill="#2b9348" stroke="#1d3557" stroke-width="1.8"/>
+                        <polygon points="57,62 70,61 63,76" fill="#ffb703" stroke="#1d3557" stroke-width="1.8"/>
+                        <polygon points="76,60 89,56 84,71" fill="#2563eb" stroke="#1d3557" stroke-width="1.8"/>
+                        <polygon points="94,54 105,49 102,63" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M12,84 Q60,104 108,82" fill="none" stroke="#2b9348" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="35" cy="91" r="3.5" fill="#c1121f"/><circle cx="60" cy="95" r="3.5" fill="#ffb703"/><circle cx="85" cy="90" r="3.5" fill="#c1121f"/>
+                    </svg>`;
+
+                case 5: // les cadeaux
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="16" y="54" width="42" height="40" rx="4" fill="#c1121f" stroke="#1d3557" stroke-width="2.2"/>
+                        <rect x="33" y="54" width="8" height="40" fill="#ffb703"/>
+                        <rect x="16" y="70" width="42" height="8" fill="#ffb703"/>
+                        <path d="M37,54 C28,44 22,50 35,54 C48,50 42,44 37,54 Z" fill="#ffb703" stroke="#1d3557" stroke-width="1.8"/>
+                        <rect x="62" y="60" width="42" height="34" rx="4" fill="#2b9348" stroke="#1d3557" stroke-width="2.2"/>
+                        <rect x="79" y="60" width="8" height="34" fill="#ffffff"/>
+                        <rect x="62" y="73" width="42" height="8" fill="#ffffff"/>
+                        <path d="M83,60 C74,50 68,56 81,60 C94,56 88,50 83,60 Z" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <rect x="40" y="24" width="38" height="30" rx="4" fill="#2563eb" stroke="#1d3557" stroke-width="2.2"/>
+                        <rect x="55" y="24" width="8" height="30" fill="#ffb703"/>
+                        <rect x="40" y="35" width="38" height="7" fill="#ffb703"/>
+                        <path d="M59,24 C50,14 44,20 57,24 C70,20 64,14 59,24 Z" fill="#ffb703" stroke="#1d3557" stroke-width="1.8"/>
+                    </svg>`;
+
+                case 6: // la couronne de gui / de houx (adventní věnec se 4 hořícími svíčkami)
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="68" rx="42" ry="26" fill="none" stroke="#1e6b34" stroke-width="18"/>
+                        <ellipse cx="60" cy="68" rx="42" ry="26" fill="none" stroke="#2b9348" stroke-width="12" stroke-dasharray="14 6"/>
+                        <ellipse cx="60" cy="68" rx="51" ry="35" fill="none" stroke="#1d3557" stroke-width="2"/>
+                        <ellipse cx="60" cy="68" rx="33" ry="17" fill="none" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="27" y="32" width="8" height="22" rx="2" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M31,21 Q35,26 31,30 Q27,26 31,21 Z" fill="#ffb703" stroke="#d97706" stroke-width="1"/>
+                        <rect x="46" y="23" width="8" height="22" rx="2" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M50,12 Q54,17 50,21 Q46,17 50,12 Z" fill="#ffb703" stroke="#d97706" stroke-width="1"/>
+                        <rect x="66" y="23" width="8" height="22" rx="2" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M70,12 Q74,17 70,21 Q66,17 70,12 Z" fill="#ffb703" stroke="#d97706" stroke-width="1"/>
+                        <rect x="85" y="32" width="8" height="22" rx="2" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M89,21 Q93,26 89,30 Q85,26 89,21 Z" fill="#ffb703" stroke="#d97706" stroke-width="1"/>
+                        <circle cx="24" cy="70" r="3" fill="#c1121f"/><circle cx="96" cy="70" r="3" fill="#c1121f"/>
+                        <polygon points="60,91 44,83 47,98" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <polygon points="60,91 76,83 73,98" fill="#c1121f" stroke="#1d3557" stroke-width="1.8"/>
+                        <circle cx="60" cy="91" r="4.5" fill="#9b0d17" stroke="#1d3557" stroke-width="1.8"/>
+                    </svg>`;
+
+                case 7: // les chaussettes de Noël
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="rotate(-8 40 55)">
+                            <rect x="26" y="18" width="24" height="12" rx="4" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                            <path d="M28,30 L48,30 L48,70 C48,84 36,92 22,90 C12,88 10,77 18,71 L28,64 Z" fill="#c1121f" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                            <circle cx="38" cy="48" r="4" fill="#ffb703"/>
+                        </g>
+                        <g transform="rotate(8 80 55)">
+                            <rect x="70" y="18" width="24" height="12" rx="4" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                            <path d="M72,30 L92,30 L92,64 L102,71 C110,77 108,88 98,90 C84,92 72,84 72,70 Z" fill="#2b9348" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                            <circle cx="82" cy="48" r="4" fill="#c1121f"/>
+                        </g>
+                    </svg>`;
+
+                case 8: // l'étoile
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="60,10 74,40 106,44 82,66 88,98 60,82 32,98 38,66 14,44 46,40" fill="#ffb703" stroke="#1d3557" stroke-width="2.6" stroke-linejoin="round"/>
+                        <polygon points="60,22 69,43 92,46 75,62 79,84 60,73" fill="#fde047" opacity="0.65"/>
+                    </svg>`;
+
+                case 9: // le réveillon de Noël
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="14,56 106,56 114,94 6,94" fill="#f8fafc" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <rect x="6" y="90" width="108" height="8" rx="2" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                        <polygon points="60,24 48,48 72,48" fill="#2b9348" stroke="#1d3557" stroke-width="1.8"/>
+                        <rect x="57" y="48" width="6" height="6" fill="#78350f"/>
+                        <rect x="28" y="34" width="5" height="18" fill="#c1121f" stroke="#1d3557" stroke-width="1.5"/>
+                        <circle cx="30.5" cy="29" r="3" fill="#ffb703"/>
+                        <rect x="87" y="34" width="5" height="18" fill="#c1121f" stroke="#1d3557" stroke-width="1.5"/>
+                        <circle cx="89.5" cy="29" r="3" fill="#ffb703"/>
+                        <ellipse cx="60" cy="68" rx="18" ry="8" fill="#ffffff" stroke="#1d3557" stroke-width="1.8"/>
+                        <ellipse cx="60" cy="66" rx="10" ry="5" fill="#d97706"/>
+                        <ellipse cx="28" cy="78" rx="11" ry="5" fill="#ffffff" stroke="#1d3557" stroke-width="1.6"/>
+                        <ellipse cx="92" cy="78" rx="11" ry="5" fill="#ffffff" stroke="#1d3557" stroke-width="1.6"/>
+                    </svg>`;
+
+                case 10: // les plats traditionnels
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="44" rx="34" ry="15" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                        <ellipse cx="60" cy="40" rx="20" ry="11" fill="#d97706" stroke="#1d3557" stroke-width="1.8"/>
+                        <circle cx="44" cy="45" r="3.5" fill="#2b9348"/><circle cx="76" cy="45" r="3.5" fill="#c1121f"/>
+                        <ellipse cx="32" cy="80" rx="22" ry="11" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+                        <circle cx="27" cy="79" r="4" fill="#2b9348"/><circle cx="36" cy="81" r="4.5" fill="#ffb703"/>
+                        <ellipse cx="88" cy="80" rx="22" ry="11" fill="#ffffff" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="76" y="74" width="24" height="10" rx="4" fill="#5c2c16" stroke="#1d3557" stroke-width="1.6"/>
+                    </svg>`;
+
+                case 11: // le repas en famille
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="28" cy="36" r="10" fill="#fed7aa" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M16,64 C16,50 40,50 40,64" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                        <circle cx="60" cy="32" r="11" fill="#fed7aa" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M46,64 C46,48 74,48 74,64" fill="#2b9348" stroke="#1d3557" stroke-width="2"/>
+                        <circle cx="92" cy="36" r="10" fill="#fed7aa" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M80,64 C80,50 104,50 104,64" fill="#2563eb" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="10" y="64" width="100" height="14" rx="4" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                        <rect x="18" y="78" width="8" height="20" fill="#78350f"/>
+                        <rect x="94" y="78" width="8" height="20" fill="#78350f"/>
+                        <ellipse cx="60" cy="61" rx="14" ry="5" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                    </svg>`;
+
+                case 12: // le champagne
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="rotate(-24 44 62)">
+                            <rect x="34" y="42" width="22" height="50" rx="5" fill="#1e6b34" stroke="#1d3557" stroke-width="2.2"/>
+                            <rect x="40" y="20" width="10" height="24" fill="#1e6b34" stroke="#1d3557" stroke-width="2"/>
+                            <rect x="39" y="18" width="12" height="7" fill="#ffb703" stroke="#1d3557" stroke-width="1.6"/>
+                            <rect x="36" y="56" width="18" height="16" rx="2" fill="#fef3c7" stroke="#1d3557" stroke-width="1.4"/>
+                        </g>
+                        <circle cx="30" cy="14" r="3" fill="#ffb703"/><circle cx="42" cy="10" r="2.5" fill="#ffb703"/>
+                        <path d="M72,44 L84,44 L82,64 C82,69 74,69 74,64 Z" fill="#fef08a" stroke="#1d3557" stroke-width="2"/>
+                        <line x1="78" y1="68" x2="78" y2="90" stroke="#1d3557" stroke-width="2.2"/>
+                        <line x1="71" y1="90" x2="85" y2="90" stroke="#1d3557" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M92,48 L104,48 L102,68 C102,73 94,73 94,68 Z" fill="#fef08a" stroke="#1d3557" stroke-width="2"/>
+                        <line x1="98" y1="72" x2="98" y2="92" stroke="#1d3557" stroke-width="2.2"/>
+                        <line x1="91" y1="92" x2="105" y2="92" stroke="#1d3557" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>`;
+
+                case 13: // le homard
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="64" rx="48" ry="26" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                        <ellipse cx="60" cy="64" rx="38" ry="18" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <ellipse cx="62" cy="62" rx="22" ry="10" fill="#dc2626" stroke="#1d3557" stroke-width="2"/>
+                        <polygon points="84,56 98,50 96,62 98,74 84,68" fill="#dc2626" stroke="#1d3557" stroke-width="2" stroke-linejoin="round"/>
+                        <ellipse cx="32" cy="48" rx="10" ry="6" transform="rotate(-25 32 48)" fill="#dc2626" stroke="#1d3557" stroke-width="2"/>
+                        <ellipse cx="32" cy="76" rx="10" ry="6" transform="rotate(25 32 76)" fill="#dc2626" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M40,56 Q22,38 14,38 M40,68 Q22,86 14,86" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="80" cy="76" r="6" fill="#fde047" stroke="#1d3557" stroke-width="1.6"/>
+                    </svg>`;
+
+                case 14: // la dinde
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="78" rx="46" ry="16" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                        <ellipse cx="60" cy="60" rx="30" ry="20" fill="#b45309" stroke="#1d3557" stroke-width="2.2"/>
+                        <ellipse cx="42" cy="66" rx="13" ry="8" transform="rotate(-20 42 66)" fill="#d97706" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="20" y="68" width="12" height="5" rx="2" transform="rotate(-20 20 68)" fill="#fef3c7" stroke="#1d3557" stroke-width="1.6"/>
+                        <ellipse cx="78" cy="66" rx="13" ry="8" transform="rotate(20 78 66)" fill="#d97706" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="88" y="64" width="12" height="5" rx="2" transform="rotate(20 88 64)" fill="#fef3c7" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="32" cy="80" r="4" fill="#2b9348"/><circle cx="88" cy="80" r="4" fill="#2b9348"/><circle cx="60" cy="83" r="3.5" fill="#c1121f"/>
+                    </svg>`;
+
+                case 15: // le pain d'épices
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="26" r="15" fill="#b45309" stroke="#1d3557" stroke-width="2.2"/>
+                        <path d="M44,41 L22,47 C16,49 17,58 24,58 L42,55 L38,90 C37,98 49,99 52,91 L60,72 L68,91 C71,99 83,98 82,90 L78,55 L96,58 C103,58 104,49 98,47 L76,41 Z" fill="#b45309" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <circle cx="55" cy="23" r="2.2" fill="#ffffff"/><circle cx="65" cy="23" r="2.2" fill="#ffffff"/>
+                        <path d="M54,30 Q60,36 66,30" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                        <polygon points="60,42 52,38 52,46" fill="#c1121f"/><polygon points="60,42 68,38 68,46" fill="#c1121f"/>
+                        <circle cx="60" cy="54" r="3" fill="#2b9348"/><circle cx="60" cy="64" r="3" fill="#c1121f"/>
+                    </svg>`;
+
+                case 16: // les marrons
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="34,44 96,62 66,98 20,76" fill="#e7d3b0" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <ellipse cx="48" cy="36" rx="12" ry="10" fill="#5c2c16" stroke="#1d3557" stroke-width="2"/>
+                        <ellipse cx="68" cy="34" rx="12" ry="10" fill="#78350f" stroke="#1d3557" stroke-width="2"/>
+                        <ellipse cx="84" cy="48" rx="12" ry="10" fill="#5c2c16" stroke="#1d3557" stroke-width="2"/>
+                        <ellipse cx="62" cy="50" rx="13" ry="11" fill="#78350f" stroke="#1d3557" stroke-width="2"/>
+                        <ellipse cx="42" cy="52" rx="11" ry="9" fill="#5c2c16" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M58,47 L66,53 M66,47 L58,53" stroke="#fef3c7" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>`;
+
+                case 17: // la bûche
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="84" rx="48" ry="12" fill="#f1f5f9" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M34,38 L92,38 C103,38 108,49 108,61 C108,73 103,82 92,82 L34,82 Z" fill="#5c2c16" stroke="#1d3557" stroke-width="2.2"/>
+                        <ellipse cx="34" cy="60" rx="17" ry="22" fill="#fef3c7" stroke="#1d3557" stroke-width="2.2"/>
+                        <path d="M34,60 C34,54 41,53 43,58 C45,65 37,71 30,68 C22,65 22,51 32,46 C42,41 49,50 47,62" fill="none" stroke="#5c2c16" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M54,50 L96,50 M60,62 L100,62 M54,73 L95,73" stroke="#3e1c0d" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="68" cy="36" r="4" fill="#c1121f"/><circle cx="76" cy="36" r="4" fill="#c1121f"/>
+                        <path d="M72,33 L62,28 M72,33 L82,28" stroke="#2b9348" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`;
+
+                case 18: // les huîtres (čisté ústřice s citronem - bez perly)
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="60" rx="48" ry="30" fill="#e2e8f0" stroke="#1d3557" stroke-width="2.2"/>
+                        <ellipse cx="60" cy="60" rx="39" ry="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                        <ellipse cx="38" cy="48" rx="13" ry="8" fill="#cbd5e1" stroke="#1d3557" stroke-width="1.8"/>
+                        <ellipse cx="38" cy="48" rx="8" ry="4.5" fill="#94a3b8"/>
+                        <ellipse cx="82" cy="48" rx="13" ry="8" fill="#cbd5e1" stroke="#1d3557" stroke-width="1.8"/>
+                        <ellipse cx="82" cy="48" rx="8" ry="4.5" fill="#94a3b8"/>
+                        <ellipse cx="38" cy="72" rx="13" ry="8" fill="#cbd5e1" stroke="#1d3557" stroke-width="1.8"/>
+                        <ellipse cx="38" cy="72" rx="8" ry="4.5" fill="#94a3b8"/>
+                        <ellipse cx="82" cy="72" rx="13" ry="8" fill="#cbd5e1" stroke="#1d3557" stroke-width="1.8"/>
+                        <ellipse cx="82" cy="72" rx="8" ry="4.5" fill="#94a3b8"/>
+                        <circle cx="60" cy="60" r="9" fill="#fde047" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M53,60 L67,60 M60,53 L60,67" stroke="#eab308" stroke-width="1.4"/>
+                    </svg>`;
+
+                case 19: // le Père Noël (čistá ilustrace bez jakéhokoli textu)
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M36,88 L36,54 C36,44 84,44 84,54 L84,88 Z" fill="#c1121f" stroke="#1d3557" stroke-width="2.2"/>
+                        <rect x="56" y="48" width="8" height="40" fill="#ffffff"/>
+                        <rect x="36" y="68" width="48" height="7" fill="#1e293b"/>
+                        <rect x="55" y="66" width="10" height="11" rx="2" fill="none" stroke="#ffb703" stroke-width="2.2"/>
+                        <rect x="42" y="88" width="12" height="12" rx="3" fill="#1e293b"/>
+                        <rect x="66" y="88" width="12" height="12" rx="3" fill="#1e293b"/>
+                        <path d="M84,54 L102,40" stroke="#c1121f" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="104" cy="38" r="5.5" fill="#ffffff" stroke="#1d3557" stroke-width="1.8"/>
+                        <circle cx="60" cy="30" r="13" fill="#fed7aa" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M46,32 C44,48 76,48 74,32 C68,36 52,36 46,32 Z" fill="#ffffff" stroke="#1d3557" stroke-width="1.8"/>
+                        <path d="M46,23 L60,7 L78,20 L74,24 L46,24 Z" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="45" y="21" width="30" height="6" rx="3" fill="#ffffff" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="79" cy="21" r="4" fill="#ffffff" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="56" cy="28" r="1.6" fill="#1d3557"/><circle cx="64" cy="28" r="1.6" fill="#1d3557"/>
+                    </svg>`;
+
+                case 20: // la cheminée
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="22" width="92" height="10" rx="3" fill="#78350f" stroke="#1d3557" stroke-width="2.2"/>
+                        <rect x="20" y="32" width="80" height="62" fill="#b91c1c" stroke="#1d3557" stroke-width="2.2"/>
+                        <path d="M40,94 L40,56 C40,44 80,44 80,56 L80,94 Z" fill="#1e293b" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M60,56 C69,68 72,78 67,88 C64,92 56,92 53,88 C48,78 51,68 60,56 Z" fill="#f97316"/>
+                        <path d="M60,68 C65,75 66,82 63,88 C61,90 59,90 57,88 C54,82 55,75 60,68 Z" fill="#facc15"/>
+                        <path d="M26,32 L34,32 L34,46 L24,49 Z" fill="#2b9348" stroke="#1d3557" stroke-width="1.5"/>
+                        <path d="M86,32 L94,32 L94,46 L84,49 Z" fill="#2b9348" stroke="#1d3557" stroke-width="1.5"/>
+                        <rect x="10" y="94" width="100" height="7" rx="2" fill="#64748b" stroke="#1d3557" stroke-width="2"/>
+                    </svg>`;
+
+                case 21: // le renne
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M36,26 L30,10 M33,18 L24,16 M48,26 L54,10 M51,18 L60,16" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="44" y="54" width="44" height="24" rx="11" fill="#a16207" stroke="#1d3557" stroke-width="2.2"/>
+                        <line x1="50" y1="76" x2="50" y2="96" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="60" y1="76" x2="60" y2="96" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="74" y1="76" x2="74" y2="96" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="83" y1="76" x2="83" y2="96" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                        <ellipse cx="42" cy="40" rx="14" ry="12" fill="#a16207" stroke="#1d3557" stroke-width="2.2"/>
+                        <circle cx="28" cy="42" r="4.5" fill="#c1121f"/>
+                        <circle cx="38" cy="37" r="2" fill="#1d3557"/>
+                        <path d="M38,52 L54,62" stroke="#c1121f" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="46" cy="59" r="3.5" fill="#ffb703" stroke="#1d3557" stroke-width="1.4"/>
+                    </svg>`;
+
+                case 22: // la cloche
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="84" r="8" fill="#d97706" stroke="#1d3557" stroke-width="2.2"/>
+                        <path d="M36,74 C36,42 44,28 60,28 C76,28 84,42 84,74 L92,82 L28,82 Z" fill="#ffb703" stroke="#1d3557" stroke-width="2.4" stroke-linejoin="round"/>
+                        <polygon points="60,25 42,15 45,32" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                        <polygon points="60,25 78,15 75,32" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                        <circle cx="60" cy="25" r="5" fill="#9b0d17" stroke="#1d3557" stroke-width="2"/>
+                    </svg>`;
+
+                case 23: // la hotte
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="38" y="16" width="22" height="22" rx="3" fill="#c1121f" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="62" y="18" width="20" height="20" rx="3" fill="#2b9348" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M32,36 L88,36 C98,54 98,84 86,96 C76,102 44,102 34,96 C22,84 22,54 32,36 Z" fill="#c29b61" stroke="#1d3557" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M30,42 L90,42" stroke="#c1121f" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M60,42 L50,54 M60,42 L70,54" stroke="#c1121f" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>`;
+
+                case 24: // le traîneau
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="34" y="28" width="22" height="22" rx="3" fill="#2b9348" stroke="#1d3557" stroke-width="2"/>
+                        <rect x="58" y="34" width="20" height="18" rx="3" fill="#2563eb" stroke="#1d3557" stroke-width="2"/>
+                        <path d="M22,42 L34,42 L40,56 L84,56 L94,44 L100,48 L88,74 L30,74 Z" fill="#c1121f" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M18,88 L98,88 C106,88 110,80 104,74" fill="none" stroke="#ffb703" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="42" y1="74" x2="42" y2="88" stroke="#ffb703" stroke-width="3.5"/>
+                        <line x1="76" y1="74" x2="76" y2="88" stroke="#ffb703" stroke-width="3.5"/>
+                    </svg>`;
+
+                case 25: // le lutin
+                    return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="44,54 76,54 82,82 38,82" fill="#2b9348" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <rect x="40" y="70" width="40" height="6" fill="#1e293b"/>
+                        <rect x="46" y="82" width="9" height="16" fill="#1e6b34" stroke="#1d3557" stroke-width="1.8"/>
+                        <rect x="65" y="82" width="9" height="16" fill="#1e6b34" stroke="#1d3557" stroke-width="1.8"/>
+                        <ellipse cx="48" cy="99" rx="7" ry="4" fill="#c1121f"/>
+                        <ellipse cx="72" cy="99" rx="7" ry="4" fill="#c1121f"/>
+                        <circle cx="60" cy="38" r="13" fill="#fed7aa" stroke="#1d3557" stroke-width="2"/>
+                        <circle cx="56" cy="36" r="1.6" fill="#1d3557"/><circle cx="64" cy="36" r="1.6" fill="#1d3557"/>
+                        <path d="M56,43 Q60,47 64,43" fill="none" stroke="#1d3557" stroke-width="1.8" stroke-linecap="round"/>
+                        <polygon points="45,29 60,7 75,29" fill="#2b9348" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                        <rect x="44" y="26" width="32" height="6" rx="3" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                        <circle cx="60" cy="6" r="4" fill="#ffb703" stroke="#1d3557" stroke-width="1.5"/>
+                    </svg>`;
+
+                default:
+                    return "";
+            }
+        }
+
+        /* =====================================================================
+           DATABÁZE 25 SLOVÍČEK PŘESNĚ DLE ZADÁNÍ
+           ===================================================================== */
+        const VOCABULARY = [
+            { num: 1,  fr: "le sapin", cs: "vánoční stromeček", accepted: ["le sapin", "le sapin de noel", "le sapin de noël"] },
+            { num: 2,  fr: "le Noël", cs: "Vánoce", accepted: ["le noel", "le noël", "noel", "noël"] },
+            { num: 3,  fr: "les boules", cs: "vánoční koule / ozdoby", accepted: ["les boules", "les boules de noel", "les boules de noël"] },
+            { num: 4,  fr: "les guirlandes", cs: "girlandy / řetězy", accepted: ["les guirlandes"] },
+            { num: 5,  fr: "les cadeaux", cs: "dárky", accepted: ["les cadeaux"] },
+            { num: 6,  fr: "la couronne de gui", cs: "adventní věnec / věnec ze jmelí", accepted: ["la couronne de gui", "la couronne de houx", "la couronne de gui / de houx", "la couronne de gui de houx", "la couronne", "la couronne de l'avent"] },
+            { num: 7,  fr: "les chaussettes de Noël", cs: "vánoční punčochy", accepted: ["les chaussettes de noel", "les chaussettes de noël", "les chaussettes"] },
+            { num: 8,  fr: "l'étoile", cs: "hvězda", accepted: ["l'etoile", "l'étoile"] },
+            { num: 9,  fr: "le réveillon de Noël", cs: "Štědrý večer / štědrovečerní hostina", accepted: ["le reveillon de noel", "le réveillon de noël", "le reveillon", "le réveillon"] },
+            { num: 10, fr: "les plats traditionnels", cs: "tradiční pokrmy", accepted: ["les plats traditionnels"] },
+            { num: 11, fr: "le repas en famille", cs: "rodinné jídlo / hostina", accepted: ["le repas en famille"] },
+            { num: 12, fr: "le champagne", cs: "šampaňské", accepted: ["le champagne"] },
+            { num: 13, fr: "le homard", cs: "humr", accepted: ["le homard", "l'homard"] },
+            { num: 14, fr: "la dinde", cs: "krocan / krůta", accepted: ["la dinde"] },
+            { num: 15, fr: "le pain d'épices", cs: "perník / perníček", accepted: ["le pain d'epices", "le pain d'épices"] },
+            { num: 16, fr: "les marrons", cs: "kaštany", accepted: ["les marrons"] },
+            { num: 17, fr: "la bûche", cs: "vánoční roláda / poleno", accepted: ["la buche", "la bûche", "la buche de noel", "la bûche de noël"] },
+            { num: 18, fr: "les huîtres", cs: "ústřice", accepted: ["les huitres", "les huîtres"] },
+            { num: 19, fr: "le Père Noël", cs: "Otec Vánoc / Santa", accepted: ["le pere noel", "le père noël"] },
+            { num: 20, fr: "la cheminée", cs: "krb", accepted: ["la cheminee", "la cheminée"] },
+            { num: 21, fr: "le renne", cs: "sob", accepted: ["le renne"] },
+            { num: 22, fr: "la cloche", cs: "zvonek", accepted: ["la cloche"] },
+            { num: 23, fr: "la hotte", cs: "pytel s dárky", accepted: ["la hotte"] },
+            { num: 24, fr: "le traîneau", cs: "sáně", accepted: ["le traineau", "le traîneau"] },
+            { num: 25, fr: "le lutin", cs: "skřítek", accepted: ["le lutin"] }
+        ];
+
+        /* =====================================================================
+           GLOBÁLNÍ SKÓRE A HLASOVÁ SYNTÉZA (FR-FR)
+           ===================================================================== */
+        let totalScore = 0;
+        function addScore(pts) {
+            totalScore += pts;
+            document.getElementById('global-score').textContent = totalScore;
+        }
+
+        function speakFrench(text, rate = 0.92) {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('speech-alert').classList.remove('hidden');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'fr-FR';
+            utter.rate = rate;
+            window.speechSynthesis.speak(utter);
+        }
+
+        /* =====================================================================
+           PŘEPÍNÁNÍ ZÁLOŽEK
+           ===================================================================== */
+        function switchTab(name) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`sec-${name}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${name}`).classList.add('active');
+
+            if (name === 'vocab') renderVocab();
+            if (name === 'quiz') initQuiz();
+            if (name === 'memory') initMemory();
+            if (name === 'hangman') initHangman();
+            if (name === 'tree') initTree();
+            if (name === 'portrait') initPortrait();
+        }
+
+        /* =====================================================================
+           1. REŽIM: DIKTÁT (DICTÉE)
+           ===================================================================== */
+        let dicteeList = [];
+        let dicteeIdx = 0;
+        let dicteeResults = {};
+
+        function startDictee(count, ordered) {
+            if (ordered) {
+                dicteeList = [...VOCABULARY];
+            } else {
+                dicteeList = [...VOCABULARY].sort(() => Math.random() - 0.5).slice(0, count);
+            }
+            dicteeIdx = 0;
+            dicteeResults = {};
+
+            document.getElementById('dictee-workspace').classList.remove('hidden');
+            document.getElementById('dictee-summary').classList.add('hidden');
+            document.getElementById('dictee-total').textContent = dicteeList.length;
+
+            renderJumpGrid();
+            loadDicteeCard(false);
+        }
+
+        function renderJumpGrid() {
+            const grid = document.getElementById('dictee-jump-grid');
+            grid.innerHTML = dicteeList.map((item, idx) => {
+                const res = dicteeResults[idx];
+                let cls = 'jump-btn';
+                if (idx === dicteeIdx) cls += ' current';
+                if (res && res.status === 'ok') cls += ' ok';
+                if (res && res.status === 'wrong') cls += ' wrong';
+                return `<button type="button" class="${cls}" onclick="jumpToDictee(${idx})">${item.num}</button>`;
+            }).join('');
+        }
+
+        function jumpToDictee(idx) {
+            dicteeIdx = idx;
+            loadDicteeCard(true);
+        }
+
+        function loadDicteeCard(autoSpeak = true) {
+            const item = dicteeList[dicteeIdx];
+            const res = dicteeResults[dicteeIdx];
+
+            document.getElementById('dictee-pos').textContent = dicteeIdx + 1;
+            document.getElementById('dictee-num-badge').textContent = `#${item.num}`;
+            document.getElementById('dictee-svg-box').innerHTML = getItemSvg(item.num);
+
+            const doneCount = Object.keys(dicteeResults).length;
+            const okCount = Object.values(dicteeResults).filter(r => r.status === 'ok').length;
+            document.getElementById('dictee-done-count').textContent = doneCount;
+            document.getElementById('dictee-ok-count').textContent = okCount;
+            document.getElementById('dictee-progress').style.width = `${((dicteeIdx + 1) / dicteeList.length) * 100}%`;
+
+            const input = document.getElementById('dictee-input');
+            const fb = document.getElementById('dictee-feedback');
+            const checkBtn = document.getElementById('dictee-check-btn');
+            const hintBtn = document.getElementById('dictee-hint-btn');
+
+            input.className = 'dictee-input';
+            fb.className = 'feedback-banner hidden';
+
+            if (res) {
+                input.value = res.user;
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+                if (res.status === 'ok') {
+                    input.classList.add('state-ok');
+                    fb.className = 'feedback-banner feedback-ok';
+                    fb.innerHTML = `✅ <strong>Výborně!</strong> Správně: <u>${item.fr}</u> (${item.cs})`;
+                } else {
+                    input.classList.add('state-wrong');
+                    fb.className = 'feedback-banner feedback-wrong';
+                    fb.innerHTML = `❌ <strong>Chyba v pravopisu.</strong><br>Tvůj zápis: <em>${escapeHtml(res.user)}</em> → Správně: <strong>${item.fr}</strong> (${item.cs})`;
+                }
+            } else {
+                input.value = '';
+                input.disabled = false;
+                checkBtn.disabled = false;
+                hintBtn.disabled = false;
+                input.focus();
+                if (autoSpeak) {
+                    setTimeout(() => playDicteeAudio(0.95), 180);
+                }
+            }
+
+            document.getElementById('dictee-prev-btn').disabled = dicteeIdx === 0;
+            document.getElementById('dictee-next-btn').textContent =
+                (dicteeIdx === dicteeList.length - 1) ? "Dokončit diktát 🏁" : "Další slovíčko ➡️";
+
+            renderJumpGrid();
+        }
+
+        function playDicteeAudio(rate = 0.95) {
+            const item = dicteeList[dicteeIdx];
+            if (item) speakFrench(item.fr, rate);
+        }
+
+        function insertAccent(ch) {
+            const input = document.getElementById('dictee-input');
+            if (input.disabled) return;
+            const s = input.selectionStart;
+            const e = input.selectionEnd;
+            input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+            input.selectionStart = input.selectionEnd = s + ch.length;
+            input.focus();
+        }
+
+        function normalizeFrench(str) {
+            return str
+                .trim()
+                .replace(/[’`´]/g, "'")
+                .replace(/\s+/g, " ")
+                .replace(/\s*'\s*/g, "'")
+                .toLowerCase();
+        }
+
+        function showDicteeHint() {
+            if (dicteeResults[dicteeIdx]) return;
+            const item = dicteeList[dicteeIdx];
+            const fb = document.getElementById('dictee-feedback');
+            fb.className = 'feedback-banner feedback-hint';
+            fb.innerHTML = `💡 <strong>Řešení:</strong> <u>${item.fr}</u> (${item.cs})`;
+        }
+
+        function checkDictee() {
+            if (dicteeResults[dicteeIdx]) return;
+            const input = document.getElementById('dictee-input');
+            const raw = input.value;
+            if (!raw.trim()) {
+                input.focus();
+                return;
+            }
+
+            const item = dicteeList[dicteeIdx];
+            const normUser = normalizeFrench(raw);
+            const validVariants = item.accepted.map(v => normalizeFrench(v));
+            const isOk = validVariants.includes(normUser);
+
+            dicteeResults[dicteeIdx] = {
+                status: isOk ? 'ok' : 'wrong',
+                user: raw.trim()
+            };
+
+            if (isOk) {
+                addScore(10);
+                playChime('success');
+            } else {
+                playChime('error');
+            }
+            loadDicteeCard(false);
+        }
+
+        function stepDictee(delta) {
+            if (delta === 1 && dicteeIdx === dicteeList.length - 1) {
+                finishDictee();
+                return;
+            }
+            const next = dicteeIdx + delta;
+            if (next >= 0 && next < dicteeList.length) {
+                dicteeIdx = next;
+                loadDicteeCard(true);
+            }
+        }
+
+        function finishDictee() {
+            document.getElementById('dictee-workspace').classList.add('hidden');
+            const sum = document.getElementById('dictee-summary');
+            sum.classList.remove('hidden');
+
+            const okCount = Object.values(dicteeResults).filter(r => r.status === 'ok').length;
+            document.getElementById('summary-score').textContent = `${okCount} / ${dicteeList.length}`;
+            playChime('success');
+
+            const mistakes = [];
+            dicteeList.forEach((item, idx) => {
+                const res = dicteeResults[idx];
+                if (!res || res.status === 'wrong') {
+                    mistakes.push({ item, user: res ? res.user : '(nevyplněno)' });
+                }
+            });
+
+            const box = document.getElementById('summary-mistakes');
+            if (mistakes.length === 0) {
+                box.innerHTML = `<p style="text-align:center; font-weight:800; color:var(--green);">Perfektní práce! Všechna slovíčka jsou bez chyby.</p>`;
+            } else {
+                box.innerHTML = `<div style="font-weight:800; color:var(--red); margin-bottom:8px;">Přehled slovíček k procvičení:</div>` +
+                    mistakes.map(m => `
+                        <div style="background:#ffffff; border:1.5px solid #fecaca; border-radius:12px; padding:8px 12px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <div>
+                                <strong>#${m.item.num} ${m.item.fr}</strong> <span style="color:var(--muted);">(${m.item.cs})</span>
+                                <div style="font-size:0.78rem; color:var(--red);">Tvůj zápis: ${escapeHtml(m.user)}</div>
+                            </div>
+                            <button class="btn btn-soft" style="padding:5px 10px; font-size:0.8rem;" onclick="speakFrench('${m.item.fr.replace(/'/g, "\\'")}')">🔊</button>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function escapeHtml(txt) {
+            const d = document.createElement('div');
+            d.textContent = txt;
+            return d.innerHTML;
+        }
+
+        document.getElementById('dictee-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!dicteeResults[dicteeIdx]) {
+                    checkDictee();
+                } else {
+                    stepDictee(1);
+                }
+            }
+        });
+
+        /* =====================================================================
+           2. REŽIM: SLOVNÍČEK
+           ===================================================================== */
+        let vocabMasked = false;
+
+        function renderVocab() {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = VOCABULARY.map(item => `
+                <div class="vocab-card" onclick="speakFrench('${item.fr.replace(/'/g, "\\'")}')">
+                    <div class="vocab-card-top">
+                        <span>#${item.num}</span>
+                        <span>🔊</span>
+                    </div>
+                    <div class="vocab-card-svg svg-wrap">${getItemSvg(item.num)}</div>
+                    <div>
+                        <div class="vocab-fr">${item.fr}</div>
+                        <div class="vocab-cs">${item.cs}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleVocabMask() {
+            vocabMasked = !vocabMasked;
+            const grid = document.getElementById('vocab-grid');
+            const btn = document.getElementById('btn-vocab-mask');
+            if (vocabMasked) {
+                grid.classList.add('vocab-masked');
+                btn.textContent = "👁️ Zobrazit francouzská slovíčka";
+            } else {
+                grid.classList.remove('vocab-masked');
+                btn.textContent = "🙈 Skrýt francouzská slovíčka (zkoušení)";
+            }
+        }
+
+        /* =====================================================================
+           3. REŽIM: KVÍZ
+           ===================================================================== */
+        let quizItems = [];
+        let quizIdx = 0;
+        let quizPts = 0;
+
+        function initQuiz() {
+            quizItems = [...VOCABULARY].sort(() => Math.random() - 0.5).slice(0, 10);
+            quizIdx = 0;
+            quizPts = 0;
+            document.getElementById('quiz-pts').textContent = '0';
+            loadQuiz();
+        }
+
+        function loadQuiz() {
+            const cur = quizItems[quizIdx];
+            document.getElementById('quiz-num').textContent = quizIdx + 1;
+            document.getElementById('quiz-svg-box').innerHTML = getItemSvg(cur.num);
+            document.getElementById('quiz-fb').textContent = '';
+            document.getElementById('quiz-next').classList.add('hidden');
+
+            const others = VOCABULARY.filter(v => v.num !== cur.num).sort(() => Math.random() - 0.5).slice(0, 3);
+            const opts = [cur, ...others].sort(() => Math.random() - 0.5);
+
+            document.getElementById('quiz-options').innerHTML = opts.map(o => `
+                <button class="quiz-opt" onclick="answerQuiz(${o.num}, this)">${o.fr}</button>
+            `).join('');
+        }
+
+        function playQuizAudio() {
+            if (quizItems[quizIdx]) speakFrench(quizItems[quizIdx].fr);
+        }
+
+        function answerQuiz(num, btn) {
+            const cur = quizItems[quizIdx];
+            document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+            const fb = document.getElementById('quiz-fb');
+
+            if (num === cur.num) {
+                quizPts++;
+                addScore(5);
+                playChime('success');
+                btn.classList.add('opt-ok');
+                fb.innerHTML = `<span style="color:var(--green);">✅ Správně! ${cur.fr} = ${cur.cs}</span>`;
+                speakFrench(cur.fr);
+            } else {
+                playChime('error');
+                btn.classList.add('opt-wrong');
+                fb.innerHTML = `<span style="color:var(--red);">❌ Chyba! Správně je: <u>${cur.fr}</u> (${cur.cs})</span>`;
+            }
+            document.getElementById('quiz-pts').textContent = quizPts;
+            const nextBtn = document.getElementById('quiz-next');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = (quizIdx < 9) ? "Další otázka ➡️" : "Hrát kvíz znovu 🔄";
+        }
+
+        function nextQuiz() {
+            if (quizIdx < 9) {
+                quizIdx++;
+                loadQuiz();
+            } else {
+                initQuiz();
+            }
+        }
+
+        /* =====================================================================
+           4. REŽIM: PEXESO (10 DVOJIC = 20 KARET)
+           ===================================================================== */
+        let memCards = [];
+        let memOpen = [];
+        let memMoves = 0;
+        let memLock = false;
+
+        function initMemory() {
+            const pick = [...VOCABULARY].sort(() => Math.random() - 0.5).slice(0, 10);
+            memCards = [];
+            pick.forEach(item => {
+                memCards.push({ pair: item.num, kind: 'svg', item });
+                memCards.push({ pair: item.num, kind: 'txt', item });
+            });
+            memCards.sort(() => Math.random() - 0.5);
+
+            memOpen = [];
+            memMoves = 0;
+            memLock = false;
+            document.getElementById('mem-moves').textContent = '0';
+
+            document.getElementById('memory-grid').innerHTML = memCards.map((_, i) => `
+                <button class="mem-card" id="mc-${i}" onclick="flipMem(${i})">🎄</button>
+            `).join('');
+        }
+
+        function flipMem(i) {
+            if (memLock) return;
+            const el = document.getElementById(`mc-${i}`);
+            if (el.classList.contains('open') || el.classList.contains('matched')) return;
+
+            const c = memCards[i];
+            el.classList.add('open');
+            if (c.kind === 'svg') {
+                el.innerHTML = `<div class="svg-wrap" style="width:82px; height:76px;">${getItemSvg(c.item.num)}</div>`;
+                speakFrench(c.item.fr);
+            } else {
+                el.innerHTML = `<span style="font-size:0.86rem; font-weight:800; color:var(--red); line-height:1.22;">${c.item.fr}</span>`;
+                speakFrench(c.item.fr);
+            }
+
+            memOpen.push({ i, c, el });
+
+            if (memOpen.length === 2) {
+                memMoves++;
+                document.getElementById('mem-moves').textContent = memMoves;
+                memLock = true;
+
+                const [a, b] = memOpen;
+                if (a.c.pair === b.c.pair) {
+                    a.el.classList.add('matched');
+                    b.el.classList.add('matched');
+                    playChime('success');
+                    addScore(10);
+                    memOpen = [];
+                    memLock = false;
+                } else {
+                    setTimeout(() => {
+                        [a, b].forEach(x => {
+                            x.el.classList.remove('open');
+                            x.el.innerHTML = '🎄';
+                        });
+                        memOpen = [];
+                        memLock = false;
+                    }, 900);
+                }
+            }
+        }
+
+        /* =====================================================================
+           5. REŽIM: ŠIBENICE
+           ===================================================================== */
+        let hangItem = null;
+        let hangGuessed = new Set();
+        let hangLives = 7;
+        let hangRoundOver = false;
+
+        // Centrální stavový objekt pro týmové bodování v Šibenici
+        const hangTeamState = {
+            teamMode: true,
+            teamScores: [0, 0],
+            activeTeam: 0,
+            nextStartingTeam: 0
+        };
+
+        function getTeamName(idx) {
+            const el = document.getElementById(`team-name-${idx}`);
+            return (el && el.value.trim()) ? el.value.trim() : `Tým ${idx + 1}`;
+        }
+
+        function toggleHangTeamMode(enabled) {
+            hangTeamState.teamMode = Boolean(enabled);
+            const cardsEl = document.getElementById('hang-team-cards');
+            if (cardsEl) {
+                cardsEl.classList.toggle('hidden', !hangTeamState.teamMode);
+            }
+            updateTeamScoreboard();
+        }
+
+        function selectActiveTeam(idx) {
+            if (!hangTeamState.teamMode) return;
+            hangTeamState.activeTeam = idx;
+            updateTeamScoreboard();
+        }
+
+        function adjustTeamScore(idx, delta) {
+            hangTeamState.teamScores[idx] += delta;
+            updateTeamScoreboard();
+        }
+
+        function switchActiveTeam() {
+            hangTeamState.activeTeam = 1 - hangTeamState.activeTeam;
+            updateTeamScoreboard();
+        }
+
+        function resetTeamScores() {
+            hangTeamState.teamScores = [0, 0];
+            hangTeamState.activeTeam = 0;
+            hangTeamState.nextStartingTeam = 0;
+            updateTeamScoreboard();
+        }
+
+        function updateTeamScoreboard() {
+            [0, 1].forEach(i => {
+                const scoreVal = hangTeamState.teamScores[i];
+                const scoreEl = document.getElementById(`team-score-${i}`);
+                if (scoreEl) {
+                    scoreEl.textContent = scoreVal;
+                    if (scoreVal > 0) {
+                        scoreEl.style.color = 'var(--green-dark)';
+                    } else if (scoreVal < 0) {
+                        scoreEl.style.color = 'var(--red)';
+                    } else {
+                        scoreEl.style.color = 'var(--navy)';
+                    }
+                }
+
+                const card = document.getElementById(`team-card-${i}`);
+                const pill = document.getElementById(`team-pill-${i}`);
+                if (card && pill) {
+                    if (i === hangTeamState.activeTeam) {
+                        card.classList.add('active-turn');
+                        pill.textContent = '🎯 Na tahu';
+                        pill.style.opacity = '1';
+                    } else {
+                        card.classList.remove('active-turn');
+                        pill.textContent = 'Čeká na tah';
+                        pill.style.opacity = '0.45';
+                    }
+                }
+            });
+
+            const riskTeamEl = document.getElementById('hang-risk-team-name');
+            if (riskTeamEl) {
+                riskTeamEl.textContent = hangTeamState.teamMode
+                    ? getTeamName(hangTeamState.activeTeam)
+                    : 'Hráč';
+            }
+        }
+
+        function nextHangmanRound() {
+            if (hangTeamState.teamMode) {
+                hangTeamState.activeTeam = hangTeamState.nextStartingTeam;
+            }
+            initHangman();
+        }
+
+        function playHangAudio() {
+            if (hangItem) speakFrench(hangItem.fr, 0.9);
+        }
+
+        function renderGallowsSvg(livesLeft) {
+            const wrong = 7 - livesLeft;
+            return `<svg viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+                <!-- Základna a šibenice -->
+                <line x1="14" y1="110" x2="74" y2="110" stroke="#1d3557" stroke-width="4" stroke-linecap="round"/>
+                <line x1="34" y1="110" x2="34" y2="14" stroke="#1d3557" stroke-width="4" stroke-linecap="round"/>
+                <line x1="34" y1="14" x2="88" y2="14" stroke="#1d3557" stroke-width="4" stroke-linecap="round"/>
+                <line x1="34" y1="30" x2="50" y2="14" stroke="#1d3557" stroke-width="3" stroke-linecap="round"/>
+                <!-- 1. Lano -->
+                ${wrong >= 1 ? `<line x1="88" y1="14" x2="88" y2="30" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>` : ''}
+                <!-- 2. Hlava -->
+                ${wrong >= 2 ? `<circle cx="88" cy="40" r="10" fill="#fed7aa" stroke="#1d3557" stroke-width="2.4"/>` : ''}
+                <!-- 3. Trup -->
+                ${wrong >= 3 ? `<line x1="88" y1="50" x2="88" y2="78" stroke="#c1121f" stroke-width="3" stroke-linecap="round"/>` : ''}
+                <!-- 4. Levá ruka -->
+                ${wrong >= 4 ? `<line x1="88" y1="56" x2="74" y2="69" stroke="#1d3557" stroke-width="2.6" stroke-linecap="round"/>` : ''}
+                <!-- 5. Pravá ruka -->
+                ${wrong >= 5 ? `<line x1="88" y1="56" x2="102" y2="69" stroke="#1d3557" stroke-width="2.6" stroke-linecap="round"/>` : ''}
+                <!-- 6. Levá noha -->
+                ${wrong >= 6 ? `<line x1="88" y1="78" x2="76" y2="96" stroke="#1d3557" stroke-width="2.6" stroke-linecap="round"/>` : ''}
+                <!-- 7. Pravá noha -->
+                ${wrong >= 7 ? `<line x1="88" y1="78" x2="100" y2="96" stroke="#1d3557" stroke-width="2.6" stroke-linecap="round"/>` : ''}
+            </svg>`;
+        }
+
+        function initHangman() {
+            hangItem = VOCABULARY[Math.floor(Math.random() * VOCABULARY.length)];
+            hangGuessed = new Set([" ", "'"]);
+            hangLives = 7;
+            hangRoundOver = false;
+
+            document.getElementById('hang-gallows-box').innerHTML = renderGallowsSvg(hangLives);
+            document.getElementById('hang-lives').textContent = hangLives;
+            document.getElementById('hang-msg').innerHTML = '';
+            document.getElementById('btn-hang-risk').disabled = false;
+            toggleHangRiskBox(false);
+            updateTeamScoreboard();
+
+            renderHangSlots();
+
+            const standardLetters = "abcdefghijklmnopqrstuvwxyz".split('');
+            document.getElementById('hang-kb').innerHTML = standardLetters.map(l => `
+                <button type="button" class="kb-key" onclick="guessHang('${l}', this)">${l.toUpperCase()}</button>
+            `).join('');
+        }
+
+        function stripAccents(ch) {
+            return ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function renderHangSlots() {
+            const word = hangItem.fr.toLowerCase();
+            document.getElementById('hang-slots').innerHTML = [...word].map(ch => {
+                if (ch === ' ') return `<span class="letter-space"></span>`;
+                if (ch === "'") return `<span class="letter-slot" style="border:none; min-width:14px;">'</span>`;
+                const base = stripAccents(ch);
+                const show = hangGuessed.has(base) || hangLives <= 0 || hangRoundOver;
+                return `<span class="letter-slot">${show ? ch : ''}</span>`;
+            }).join('');
+        }
+
+        function toggleHangRiskBox(forceState) {
+            if (hangRoundOver && forceState !== false) return;
+            const box = document.getElementById('hang-risk-box');
+            const input = document.getElementById('hang-risk-input');
+            const shouldShow = (typeof forceState === 'boolean') ? forceState : box.classList.contains('hidden');
+
+            if (shouldShow) {
+                document.getElementById('hang-risk-team-name').textContent = hangTeamState.teamMode
+                    ? getTeamName(hangTeamState.activeTeam)
+                    : 'Hráč';
+                box.classList.remove('hidden');
+                input.value = '';
+                input.focus();
+            } else {
+                box.classList.add('hidden');
+                input.value = '';
+            }
+        }
+
+        function insertHangRiskAccent(ch) {
+            const input = document.getElementById('hang-risk-input');
+            const s = input.selectionStart;
+            const e = input.selectionEnd;
+            input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+            input.selectionStart = input.selectionEnd = s + ch.length;
+            input.focus();
+        }
+
+        function finishHangWin(pointsAwarded, isRiskWin) {
+            hangRoundOver = true;
+            playChime('success');
+            addScore(isRiskWin ? 30 : 15);
+
+            const winningTeamIdx = hangTeamState.activeTeam;
+            const winnerName = getTeamName(winningTeamIdx);
+
+            // 1. Přičteme body aktuálnímu týmu PŘED jakýmkoli přepnutím tahu
+            if (hangTeamState.teamMode) {
+                hangTeamState.teamScores[winningTeamIdx] += pointsAwarded;
+                hangTeamState.nextStartingTeam = 1 - winningTeamIdx;
+                updateTeamScoreboard();
+            }
+
+            toggleHangRiskBox(false);
+            document.getElementById('btn-hang-risk').disabled = true;
+            document.querySelectorAll('.kb-key').forEach(b => b.disabled = true);
+            renderHangSlots();
+
+            const badgeText = hangTeamState.teamMode
+                ? (isRiskWin
+                    ? `⚡ Risk vyšel! <strong>${escapeHtml(winnerName)}</strong> získává <strong>+${pointsAwarded} body</strong>!`
+                    : `🏆 <strong>${escapeHtml(winnerName)}</strong> dokončil slovo a získává <strong>+${pointsAwarded} bod</strong>!`)
+                : (isRiskWin
+                    ? `⚡ Risk vyšel! Získáváš <strong>+${pointsAwarded} body</strong>!`
+                    : `🏆 Slovo dokončeno (<strong>+${pointsAwarded} bod</strong>)!`);
+
+            document.getElementById('hang-msg').innerHTML = `
+                <div style="display:inline-flex; flex-direction:column; align-items:center; gap:8px; background:#f0fdf4; border:2px solid var(--green); border-radius:18px; padding:14px 20px;">
+                    <div class="svg-wrap" style="width:96px; height:86px;">${getItemSvg(hangItem.num)}</div>
+                    <span style="color:var(--green);">🎉 Výborně! Tajenka: <u>${hangItem.fr}</u> (${hangItem.cs})</span>
+                    <div style="font-size:0.95rem; color:var(--navy);">${badgeText}</div>
+                    <button type="button" class="btn btn-gold" style="padding:7px 14px; font-size:0.85rem;" onclick="playHangAudio()">🔊 Přehrát výslovnost</button>
+                </div>`;
+            speakFrench(hangItem.fr);
+        }
+
+        function finishHangLoss(customPrefix) {
+            hangRoundOver = true;
+            hangLives = 0;
+            document.getElementById('hang-lives').textContent = 0;
+            document.getElementById('hang-gallows-box').innerHTML = renderGallowsSvg(0);
+            playChime('error');
+
+            if (hangTeamState.teamMode) {
+                hangTeamState.nextStartingTeam = 1 - hangTeamState.activeTeam;
+                updateTeamScoreboard();
+            }
+
+            toggleHangRiskBox(false);
+            document.getElementById('btn-hang-risk').disabled = true;
+            document.querySelectorAll('.kb-key').forEach(b => b.disabled = true);
+            renderHangSlots();
+
+            document.getElementById('hang-msg').innerHTML = `
+                <div style="display:inline-flex; flex-direction:column; align-items:center; gap:8px; background:#fef2f2; border:2px solid var(--red); border-radius:18px; padding:14px 20px;">
+                    ${customPrefix ? `<div style="font-size:0.9rem; color:var(--red-dark);">${customPrefix}</div>` : ''}
+                    <div class="svg-wrap" style="width:96px; height:86px;">${getItemSvg(hangItem.num)}</div>
+                    <span style="color:var(--red);">💀 Konec pokusů! Správně bylo: <u>${hangItem.fr}</u> (${hangItem.cs})</span>
+                    <button type="button" class="btn btn-gold" style="padding:7px 14px; font-size:0.85rem;" onclick="playHangAudio()">🔊 Přehrát výslovnost</button>
+                </div>`;
+        }
+
+        function submitHangRisk() {
+            if (hangRoundOver || hangLives <= 0) return;
+            const input = document.getElementById('hang-risk-input');
+            const raw = input.value;
+            if (!raw.trim()) {
+                input.focus();
+                return;
+            }
+
+            const normUser = stripAccents(normalizeFrench(raw));
+            const validNoAccents = hangItem.accepted.map(v => stripAccents(normalizeFrench(v)));
+            const isExact = validNoAccents.includes(normUser);
+
+            if (isExact) {
+                finishHangWin(3, true);
+            } else {
+                const loserIdx = hangTeamState.activeTeam;
+                const loserName = getTeamName(loserIdx);
+
+                if (hangTeamState.teamMode) {
+                    hangTeamState.teamScores[loserIdx] -= 2;
+                    updateTeamScoreboard();
+                }
+
+                hangLives--;
+                document.getElementById('hang-lives').textContent = hangLives;
+                document.getElementById('hang-gallows-box').innerHTML = renderGallowsSvg(hangLives);
+                toggleHangRiskBox(false);
+
+                if (hangLives <= 0) {
+                    finishHangLoss(hangTeamState.teamMode
+                        ? `⚠️ Špatný tip týmu <strong>${escapeHtml(loserName)}</strong> (−2 body)!`
+                        : `⚠️ Špatný tip (−2 body)!`);
+                } else {
+                    playChime('error');
+                    if (hangTeamState.teamMode) {
+                        switchActiveTeam();
+                        const nextName = getTeamName(hangTeamState.activeTeam);
+                        document.getElementById('hang-msg').innerHTML = `
+                            <div style="display:inline-block; background:#fef2f2; border:2px solid var(--red); color:#7f1d1d; border-radius:14px; padding:10px 16px; font-size:0.94rem;">
+                                ⚠️ Špatný tip! <strong>${escapeHtml(loserName)}</strong> ztrácí <strong>2 body</strong> a na tahu je <strong>${escapeHtml(nextName)}</strong>!
+                            </div>`;
+                    } else {
+                        document.getElementById('hang-msg').innerHTML = `
+                            <div style="display:inline-block; background:#fef2f2; border:2px solid var(--red); color:#7f1d1d; border-radius:14px; padding:10px 16px; font-size:0.94rem;">
+                                ⚠️ Špatný tip! Ztrácíš <strong>2 body</strong> a ubyl 1 pokus.
+                            </div>`;
+                    }
+                }
+            }
+        }
+
+        function guessHang(l, btn) {
+            if (hangRoundOver || hangLives <= 0) return;
+            btn.disabled = true;
+            hangGuessed.add(l);
+
+            const word = hangItem.fr.toLowerCase();
+            const hasMatch = [...word].some(ch => stripAccents(ch) === l);
+
+            if (hasMatch) {
+                btn.classList.add('key-hit');
+            } else {
+                btn.classList.add('key-miss');
+                hangLives--;
+                document.getElementById('hang-lives').textContent = hangLives;
+                document.getElementById('hang-gallows-box').innerHTML = renderGallowsSvg(hangLives);
+            }
+            renderHangSlots();
+
+            const won = [...word].every(ch => hangGuessed.has(stripAccents(ch)));
+            if (won) {
+                finishHangWin(1, false);
+            } else if (hangLives <= 0) {
+                finishHangLoss('');
+            } else if (hangTeamState.teamMode) {
+                // Pokud slovo ještě není celé odhalené, přepneme tah na druhý tým
+                switchActiveTeam();
+            }
+        }
+
+        document.getElementById('hang-risk-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitHangRisk();
+            }
+        });
+
+        /* =====================================================================
+           7. REŽIM: POPIS POSTAVY A OBLEČENÍ (DÉCRIS LE PERSONNAGE - 100% FR)
+           ===================================================================== */
+        function getExtraCharacterSvg(id) {
+            if (id === 'snowman') {
+                // le bonhomme de neige (čisté SVG bez textu)
+                return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="60" cy="98" rx="44" ry="8" fill="#e2e8f0"/>
+                    <circle cx="60" cy="76" r="22" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                    <circle cx="60" cy="46" r="15" fill="#ffffff" stroke="#1d3557" stroke-width="2.2"/>
+                    <!-- Knoflíky -->
+                    <circle cx="60" cy="69" r="2.3" fill="#1d3557"/>
+                    <circle cx="60" cy="77" r="2.3" fill="#1d3557"/>
+                    <circle cx="60" cy="85" r="2.3" fill="#1d3557"/>
+                    <!-- Větvičky místo rukou -->
+                    <path d="M45,52 L24,42 M30,45 L25,36" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M75,52 L96,42 M90,45 L95,36" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+                    <!-- Červená šála -->
+                    <path d="M46,56 Q60,62 74,56 L72,62 Q60,67 48,62 Z" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                    <path d="M65,61 L71,78 L63,79 L59,62 Z" fill="#c1121f" stroke="#1d3557" stroke-width="1.6"/>
+                    <!-- Obličej a mrkev -->
+                    <circle cx="55" cy="42" r="1.8" fill="#1d3557"/>
+                    <circle cx="65" cy="42" r="1.8" fill="#1d3557"/>
+                    <polygon points="60,45 76,48 60,50" fill="#f97316" stroke="#1d3557" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Černý cylindr -->
+                    <rect x="44" y="29" width="32" height="4" rx="2" fill="#1e293b" stroke="#1d3557" stroke-width="1.6"/>
+                    <rect x="49" y="13" width="22" height="16" rx="2" fill="#1e293b" stroke="#1d3557" stroke-width="1.6"/>
+                    <rect x="49" y="25" width="22" height="3.5" fill="#c1121f"/>
+                </svg>`;
+            }
+            if (id === 'angel') {
+                // l'ange (čisté SVG bez textu)
+                return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Křídla -->
+                    <path d="M46,52 C24,38 14,54 24,70 C31,80 42,76 48,68 Z" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+                    <path d="M74,52 C96,38 106,54 96,70 C89,80 78,76 72,68 Z" fill="#f8fafc" stroke="#1d3557" stroke-width="2"/>
+                    <!-- Bílé šaty -->
+                    <polygon points="48,48 72,48 82,92 38,92" fill="#ffffff" stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M43,72 L77,72" stroke="#ffb703" stroke-width="3.5"/>
+                    <!-- Hlava a vlasy -->
+                    <circle cx="60" cy="34" r="12" fill="#fed7aa" stroke="#1d3557" stroke-width="2"/>
+                    <path d="M48,32 C48,20 72,20 72,32 C68,26 52,26 48,32 Z" fill="#facc15" stroke="#1d3557" stroke-width="1.6"/>
+                    <circle cx="56" cy="34" r="1.5" fill="#1d3557"/>
+                    <circle cx="64" cy="34" r="1.5" fill="#1d3557"/>
+                    <path d="M57,39 Q60,42 63,39" fill="none" stroke="#1d3557" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Svatozář -->
+                    <ellipse cx="60" cy="15" rx="12" ry="4" fill="none" stroke="#ffb703" stroke-width="3"/>
+                </svg>`;
+            }
+            return '';
+        }
+
+        const PORTRAIT_CHARACTERS = [
+            {
+                id: 'santa',
+                label: 'Personnage 1',
+                title: 'Personnage n° 1',
+                getSvg: () => getItemSvg(19),
+                audio: "C'est le Père Noël. Il a une longue barbe blanche. Sur la tête, il porte un bonnet rouge avec un pompon blanc. Il porte un gros manteau rouge, une ceinture noire et des bottes noires.",
+                example: "C'est le Père Noël. Il est vieux et souriant, et il a une longue barbe blanche. Sur la tête, il porte un bonnet rouge et blanc. Il porte aussi un gros manteau rouge avec une ceinture noire et des bottes noires.",
+                lines: [
+                    {
+                        prefix: "1. C'est",
+                        options: ["le Père Noël", "le lutin", "le bonhomme de neige"],
+                        answer: "le Père Noël",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "2. Il a une longue",
+                        options: ["barbe blanche", "barbe blanc", "cheveux blanches"],
+                        answer: "barbe blanche",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "3. Sur la tête, il porte",
+                        options: ["un bonnet rouge", "une bonnet rouge", "des bonnets rouges"],
+                        answer: "un bonnet rouge",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "4. Il porte un gros",
+                        options: ["manteau rouge", "jupe rouge", "manteau verte"],
+                        answer: "manteau rouge",
+                        suffix: " avec une ceinture"
+                    },
+                    {
+                        prefix: "5.",
+                        options: ["noire", "noir", "noirs"],
+                        answer: "noire",
+                        suffix: " et des bottes"
+                    },
+                    {
+                        prefix: "6.",
+                        options: ["noires", "noirs", "noire"],
+                        answer: "noires",
+                        suffix: "."
+                    }
+                ]
+            },
+            {
+                id: 'lutin',
+                label: 'Personnage 2',
+                title: 'Personnage n° 2',
+                getSvg: () => getItemSvg(25),
+                audio: "C'est le lutin, le petit assistant du Père Noël. Sur la tête, il porte un bonnet pointu vert et rouge avec un grelot jaune. Il porte une tunique verte, une ceinture noire, un pantalon vert et des chaussures rouges.",
+                example: "C'est le lutin du Père Noël. Il est petit et joyeux. Il porte un bonnet pointu vert et rouge avec un grelot jaune, une tunique verte avec une ceinture noire, un pantalon vert et des chaussures rouges.",
+                lines: [
+                    {
+                        prefix: "1. C'est le petit assistant du Père Noël : c'est",
+                        options: ["le lutin", "le renne", "l'ange"],
+                        answer: "le lutin",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "2. Sur la tête, il a un bonnet pointu",
+                        options: ["vert et rouge", "verte et rouge", "verts et rouges"],
+                        answer: "vert et rouge",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "3. Il porte une tunique",
+                        options: ["verte", "vert", "verts"],
+                        answer: "verte",
+                        suffix: " avec une ceinture noire."
+                    },
+                    {
+                        prefix: "4. Il porte aussi",
+                        options: ["un pantalon vert", "une pantalon verte", "des pantalons vertes"],
+                        answer: "un pantalon vert",
+                        suffix: " et des chaussures"
+                    },
+                    {
+                        prefix: "5.",
+                        options: ["rouges", "rouge", "vert"],
+                        answer: "rouges",
+                        suffix: "."
+                    }
+                ]
+            },
+            {
+                id: 'snowman',
+                label: 'Personnage 3',
+                title: 'Personnage n° 3',
+                getSvg: () => getExtraCharacterSvg('snowman'),
+                audio: "C'est le bonhomme de neige. Il est tout blanc. Sur la tête, il porte un chapeau noir avec un ruban rouge. Autour du cou, il a une écharpe rouge. Il a une carotte orange à la place du nez.",
+                example: "C'est le bonhomme de neige. Il est gros et tout blanc. Sur la tête, il porte un chapeau noir. Autour du cou, il a une écharpe rouge, et son nez est une carotte orange.",
+                lines: [
+                    {
+                        prefix: "1. C'est",
+                        options: ["le bonhomme de neige", "le Père Noël", "le lutin"],
+                        answer: "le bonhomme de neige",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "2. Sur la tête, il porte",
+                        options: ["un chapeau noir", "une chapeau noire", "des chapeaux noires"],
+                        answer: "un chapeau noir",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "3. Autour du cou, il a une écharpe",
+                        options: ["rouge", "verts", "noirs"],
+                        answer: "rouge",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "4. À la place du nez, il a",
+                        options: ["une carotte orange", "un carotte orange", "des carottes noirs"],
+                        answer: "une carotte orange",
+                        suffix: "."
+                    }
+                ]
+            },
+            {
+                id: 'renne',
+                label: 'Personnage 4',
+                title: 'Personnage n° 4',
+                getSvg: () => getItemSvg(21),
+                audio: "C'est le renne du Père Noël. Il est marron et il a deux grands bois sur la tête. Il a un nez rouge et il porte un collier rouge avec un grelot jaune.",
+                example: "C'est le renne du Père Noël. Il a le pelage marron, quatre pattes et deux grands bois sur la tête. Il a un petit nez rouge et porte un collier rouge avec un grelot doré.",
+                lines: [
+                    {
+                        prefix: "1. C'est l'animal qui tire le traîneau : c'est",
+                        options: ["le renne", "le lutin", "le sapin"],
+                        answer: "le renne",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "2. Il a le pelage",
+                        options: ["marron", "blanche", "vertes"],
+                        answer: "marron",
+                        suffix: " et deux grands bois sur la tête."
+                    },
+                    {
+                        prefix: "3. Il a un nez",
+                        options: ["rouge", "rouges", "noire"],
+                        answer: "rouge",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "4. Autour du cou, il porte",
+                        options: ["un collier rouge", "une collier rouge", "des colliers blanche"],
+                        answer: "un collier rouge",
+                        suffix: " avec un grelot jaune."
+                    }
+                ]
+            },
+            {
+                id: 'angel',
+                label: 'Personnage 5',
+                title: 'Personnage n° 5',
+                getSvg: () => getExtraCharacterSvg('angel'),
+                audio: "C'est l'ange de Noël. Il a les cheveux blonds et une auréole jaune au-dessus de la tête. Il porte une longue robe blanche avec une ceinture jaune et il a deux grandes ailes blanches dans le dos.",
+                example: "C'est l'ange de Noël. Il a les cheveux blonds et une auréole dorée sur la tête. Il porte une longue robe blanche avec une ceinture jaune et il a deux grandes ailes blanches.",
+                lines: [
+                    {
+                        prefix: "1. C'est",
+                        options: ["l'ange", "le renne", "le lutin"],
+                        answer: "l'ange",
+                        suffix: " de Noël."
+                    },
+                    {
+                        prefix: "2. Il a les cheveux",
+                        options: ["blonds", "blonde", "blanches"],
+                        answer: "blonds",
+                        suffix: " et une auréole jaune."
+                    },
+                    {
+                        prefix: "3. Il porte une longue robe",
+                        options: ["blanche", "blanc", "blancs"],
+                        answer: "blanche",
+                        suffix: "."
+                    },
+                    {
+                        prefix: "4. Dans le dos, il a deux grandes ailes",
+                        options: ["blanches", "blanc", "blanche"],
+                        answer: "blanches",
+                        suffix: "."
+                    }
+                ]
+            }
+        ];
+
+        const PORTRAIT_VOCAB_BANK = {
+            clothes: [
+                "un bonnet", "un chapeau", "une écharpe", "un manteau",
+                "une tunique", "un pantalon", "une robe", "une ceinture",
+                "des bottes", "des chaussures", "un collier", "un grelot",
+                "des ailes", "une barbe", "les cheveux"
+            ],
+            colors: [
+                "rouge / rouges", "vert / verte / verts", "noir / noire / noirs",
+                "blanc / blanche / blanches", "jaune / jaunes", "orange",
+                "marron", "blond / blonds", "grand / grande / grands",
+                "petit / petite", "long / longue", "pointu"
+            ],
+            verbs: [
+                "C'est...", "Il / Elle a...", "Il / Elle porte...",
+                "Il / Elle est...", "Sur la tête...", "Autour du cou...",
+                "Dans le dos...", "avec..."
+            ]
+        };
+
+        let activePortraitIdx = 0;
+
+        function initPortrait() {
+            renderPortraitVocabBank();
+            renderCharSelector();
+            selectPortraitChar(activePortraitIdx);
+        }
+
+        function renderPortraitVocabBank() {
+            const renderList = (items) => items.map(w => `
+                <span class="vocab-pill" onclick="speakFrench('${w.split('/')[0].trim().replace(/'/g, "\\'")}')">${w}</span>
+            `).join('');
+
+            document.getElementById('bank-clothes').innerHTML = renderList(PORTRAIT_VOCAB_BANK.clothes);
+            document.getElementById('bank-colors').innerHTML = renderList(PORTRAIT_VOCAB_BANK.colors);
+            document.getElementById('bank-verbs').innerHTML = renderList(PORTRAIT_VOCAB_BANK.verbs);
+        }
+
+        function renderCharSelector() {
+            const container = document.getElementById('char-selector');
+            container.innerHTML = PORTRAIT_CHARACTERS.map((ch, idx) => `
+                <button type="button" class="char-sel-btn ${idx === activePortraitIdx ? 'active' : ''}" onclick="selectPortraitChar(${idx})">
+                    <span class="svg-wrap" style="width:28px; height:28px; background:#fff; border-radius:8px; padding:2px;">${ch.getSvg()}</span>
+                    <span>${ch.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectPortraitChar(idx) {
+            activePortraitIdx = idx;
+            renderCharSelector();
+            renderCharacterExercise();
+        }
+
+        function renderCharacterExercise() {
+            const ch = PORTRAIT_CHARACTERS[activePortraitIdx];
+            document.getElementById('char-title').textContent = ch.title;
+            document.getElementById('char-big-svg').innerHTML = ch.getSvg();
+            document.getElementById('portrait-fb').innerHTML = '';
+
+            const exBox = document.getElementById('portrait-example-box');
+            exBox.classList.add('hidden');
+            exBox.innerHTML = `<strong>Exemple de description :</strong><br>${ch.example}`;
+
+            document.getElementById('char-free-text').value = '';
+
+            const sentencesHtml = ch.lines.map((line, lIdx) => {
+                const shuffled = [...line.options].sort(() => Math.random() - 0.5);
+                const optsHtml = `<option value="">-- choisis --</option>` +
+                    shuffled.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+                return `<div>${line.prefix} <select id="char-sel-${lIdx}" onchange="this.className=''">${optsHtml}</select> ${line.suffix}</div>`;
+            }).join('');
+
+            document.getElementById('char-sentences-box').innerHTML = sentencesHtml;
+        }
+
+        function playPortraitAudio(rate = 0.95) {
+            const ch = PORTRAIT_CHARACTERS[activePortraitIdx];
+            if (ch) speakFrench(ch.audio, rate);
+        }
+
+        function insertPortraitAccent(ch) {
+            const area = document.getElementById('char-free-text');
+            const s = area.selectionStart;
+            const e = area.selectionEnd;
+            area.value = area.value.slice(0, s) + ch + area.value.slice(e);
+            area.selectionStart = area.selectionEnd = s + ch.length;
+            area.focus();
+        }
+
+        function togglePortraitExample() {
+            const box = document.getElementById('portrait-example-box');
+            box.classList.toggle('hidden');
+        }
+
+        function checkPortrait() {
+            const ch = PORTRAIT_CHARACTERS[activePortraitIdx];
+            let allOk = true;
+            let allFilled = true;
+
+            ch.lines.forEach((line, lIdx) => {
+                const sel = document.getElementById(`char-sel-${lIdx}`);
+                if (!sel.value) {
+                    allFilled = false;
+                    allOk = false;
+                    sel.className = 'sel-wrong';
+                } else if (sel.value === line.answer) {
+                    sel.className = 'sel-ok';
+                } else {
+                    allOk = false;
+                    sel.className = 'sel-wrong';
+                }
+            });
+
+            const fb = document.getElementById('portrait-fb');
+            if (!allFilled) {
+                playChime('error');
+                fb.innerHTML = `<span style="color:var(--red);">⚠️ Complète toutes les phrases avant de vérifier !</span>`;
+                return;
+            }
+
+            if (allOk) {
+                playChime('success');
+                addScore(20);
+                fb.innerHTML = `<span style="color:var(--green);">🎉 Bravo ! Toutes tes réponses sont correctes (+20 points) !</span>`;
+                speakFrench(ch.audio, 0.95);
+            } else {
+                playChime('error');
+                fb.innerHTML = `<span style="color:var(--red);">❌ Il y a encore des erreurs (vérifie le genre : masculin / féminin et le pluriel).</span>`;
+            }
+        }
+
+        /* =====================================================================
+           INICIALIZACE PO NAČTENÍ STRÁNKY
+           ===================================================================== */
+        window.onload = function() {
+            document.getElementById('header-logo-svg').innerHTML = getItemSvg(1);
+            startDictee(25, true);
+        };
+    </script>
+</body>
+</html>
