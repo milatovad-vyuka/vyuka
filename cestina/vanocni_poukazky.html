@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vánoční kolo štěstí & Poukázky – 7.D (Čj)</title>
+    <!-- Načtení Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Načtení svátečních a čitelných písem -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 45%, #fef2f2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-christmas {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Jemné padající vločky na pozadí */
+        .snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -24px;
+            color: rgba(148, 163, 184, 0.55);
+            user-select: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-24px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.85; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Styly pro tiskové stránky A4 (náhled i reálný tisk) */
+        .a4-page {
+            width: 210mm;
+            height: 297mm;
+            padding: 7mm;
+            margin: 0 auto 24px auto;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(4, minmax(0, 1fr));
+            gap: 2.5mm;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .voucher-card {
+            border: 1px dashed #cbd5e1;
+            padding: 1.5mm;
+            background: #ffffff;
+            display: flex;
+            box-sizing: border-box;
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .voucher-inner {
+            flex: 1;
+            border: 2px solid #166534;
+            border-radius: 8px;
+            padding: 2mm 2mm;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            background: #ffffff;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .voucher-inner.red-theme {
+            border-color: #991b1b;
+        }
+        .voucher-inner::after {
+            content: '';
+            position: absolute;
+            inset: 1.5px;
+            border: 1px solid #d97706;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .voucher-medallion {
+            width: 94%;
+            padding: 2mm 2mm;
+            border: 1.5px solid #d97706;
+            border-radius: 9999px;
+            background: #fffbeb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            max-height: 32mm;
+            box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.25);
+        }
+
+        /* Reálný tisk */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            html, body {
+                width: 210mm;
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print, .snow-container, header, #tab-wheel, #winModal, #toast {
+                display: none !important;
+            }
+            #tab-print {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            main {
+                max-width: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #printContainer {
+                overflow: visible !important;
+                padding-bottom: 0 !important;
+            }
+            .a4-page {
+                width: 210mm !important;
+                height: 296mm !important;
+                padding: 7mm !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .a4-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .voucher-card {
+                border-color: #94a3b8 !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col">
+
+    <!-- Padající sníh -->
+    <div id="snowContainer" class="snow-container no-print"></div>
+
+    <!-- Hlavička s přepínáním záložek -->
+    <header class="bg-white/95 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🎄</span>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-emerald-900 leading-tight">
+                        Vánoční kolo štěstí & Poukázky
+                    </h1>
+                    <p class="text-xs text-slate-600 font-medium">
+                        Třída 7.D • Český jazyk • 21 žáků
+                    </p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                <button id="nav-wheel" type="button" onclick="switchTab('wheel')" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-emerald-800 shadow-sm transition-all">
+                    🎡 Kolo štěstí
+                </button>
+                <button id="nav-print" type="button" onclick="switchTab('print')" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                    🖨️ Tisk poukázek (A4)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 relative z-10">
+        <!-- ZÁLOŽKA 1: KOLO ŠTĚSTÍ -->
+        <section id="tab-wheel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Levý panel s kolem -->
+            <div class="lg:col-span-8 bg-white/95 rounded-3xl border border-emerald-100 shadow-lg p-5 sm:p-8 flex flex-col items-center">
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold">
+                        <span>🎁 Zbývá:</span>
+                        <span id="remainingCount">21 / 21</span>
+                    </div>
+                    <button type="button" onclick="resetWheel()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                        ↻ Resetovat kolo (21 ks)
+                    </button>
+                </div>
+
+                <!-- Plátno kola se šipkou -->
+                <div class="relative w-full max-w-[440px] aspect-square flex items-center justify-center my-2">
+                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <path d="M18 34L4 6h28L18 34z" fill="#b45309" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <div class="w-full flex flex-wrap items-center justify-center gap-3 mt-5">
+                    <button id="spinBtn" type="button" onclick="spinWheel()" class="flex-1 sm:flex-none px-10 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-extrabold text-base sm:text-lg shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed tracking-wide">
+                        ROZTOČIT KOLO
+                    </button>
+
+                    <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-4 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all flex items-center gap-2" title="Zapnout / vypnout zvuk">
+                        <span id="soundIcon" class="text-lg">🔊</span>
+                        <span id="soundText" class="hidden sm:inline">Zvuk</span>
+                    </button>
+
+                    <button id="snowToggleBtn" type="button" onclick="toggleSnow()" class="px-4 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all flex items-center gap-2" title="Zapnout / vypnout padající sníh">
+                        <span id="snowIcon" class="text-lg">❄️</span>
+                        <span id="snowText" class="hidden sm:inline">Sníh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pravý panel s historií -->
+            <aside class="lg:col-span-4 bg-white/95 rounded-3xl border border-emerald-100 shadow-lg p-5 sm:p-6">
+                <h2 class="text-base font-extrabold text-slate-900 mb-3 flex items-center justify-between">
+                    <span>📜 Vylosované poukázky</span>
+                    <span id="historyCount" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+                </h2>
+                <div id="historyList" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+                    <p class="text-sm text-slate-500 italic text-center py-6">
+                        Zatím nebyla vylosována žádná poukázka.
+                    </p>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ZÁLOŽKA 2: TISK POUKÁZEK (A4) -->
+        <section id="tab-print" class="hidden space-y-6">
+            <div class="no-print bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                <div>
+                    <h2 class="text-base font-extrabold text-slate-900">Tisková sada pro 7.D (21 poukázek)</h2>
+                    <p class="text-sm text-slate-600">
+                        4 stránky A4 (12 + 9 předních stran a 12 + 9 zadních stran s pravidly). Doporučený tisk oboustranně.
+                    </p>
+                    <p id="printStatusMsg" class="text-xs font-semibold text-amber-800 mt-1 hidden"></p>
+                </div>
+                <div class="w-full sm:w-auto flex flex-col sm:flex-row gap-2">
+                    <button type="button" onclick="downloadPrintHtml()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+                        <span>⬇️</span>
+                        <span>Stáhnout k tisku (.html)</span>
+                    </button>
+                    <button type="button" onclick="triggerPrint()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+                        <span>🖨️</span>
+                        <span>Vytisknout poukázky</span>
+                    </button>
+                </div>
+            </div>
+            <div id="printContainer" class="overflow-x-auto pb-6"></div>
+        </section>
+    </main>
+
+    <!-- MODÁLNÍ OKNO S VÝHROU -->
+    <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-2 shadow-2xl border-2 border-amber-500">
+            <div class="rounded-2xl border-2 border-emerald-700 p-6 text-center bg-gradient-to-b from-amber-50/50 to-white">
+                <div class="text-3xl mb-1">🎄✨</div>
+                <p class="font-christmas text-4xl text-red-800 leading-none mb-2">Veselé Vánoce</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-emerald-800 mb-4">Vylosovaná poukázka</p>
+
+                <div class="py-4 px-5 rounded-2xl border-2 border-amber-400 bg-amber-50 mb-5 shadow-inner">
+                    <p id="winText" class="font-serif-elegant text-xl font-bold text-slate-900 leading-snug"></p>
+                </div>
+
+                <p class="text-xs text-slate-500 mb-5">Poukázka byla automaticky odebrána z kola a uložena do historie.</p>
+                <button type="button" onclick="closeWinModal()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base shadow-md transition-colors">
+                    Skvělé, zavřít
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKACE -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold shadow-lg no-print"></div>
+
+    <script>
+        // Sada přesně 21 poukázek pro 7.D (Čj)
+        const ALL_21_VOUCHERS = [
+            "Během testu použij sešit (2 min)",
+            "Během testu použij sešit (2 min)",
+            "Během testu použij mobil (2 min)",
+            "Během testu použij mobil (2 min)",
+            "Během testu použij tahák (ručně psaný A6)",
+            "Během testu použij tahák (ručně psaný A6)",
+            "Nápověda učitelky (porada u 2 otázek)",
+            "Nápověda učitelky (porada u 2 otázek)",
+            "Spolupráce se spolužákem (1× porada v testu)",
+            "Spolupráce se spolužákem (1× porada v testu)",
+            "Oprava 1 pravopisné chyby v testu / slohovce",
+            "Oprava 1 pravopisné chyby v testu / slohovce",
+            "3 body v testu navíc",
+            "3 body v testu navíc",
+            "Imunita na vyvolání (1 hodina, mimo test)",
+            "Imunita na vyvolání (1 hodina, mimo test)",
+            "Žolík na domácí úkol (1× bez postihu)",
+            "Žolík na domácí úkol (1× bez postihu)",
+            "Kahoot / Blooket pro celou třídu",
+            "5 min mobilu na konci hodiny pro celou třídu",
+            "Sezení 1 hodinu s kýmkoli"
+        ];
+
+        const SLICE_COLORS = [
+            '#166534', '#991b1b', '#b45309', '#15803d',
+            '#7f1d1d', '#0f766e', '#a16207'
+        ];
+
+        let remainingItems = ALL_21_VOUCHERS.map((text, i) => ({ id: i + 1, text }));
+        let historyItems = [];
+        let currentRotation = 0;
+        let isSpinning = false;
+        let soundEnabled = true;
+        let snowEnabled = true;
+        let audioCtx = null;
+        let lastSegmentIndex = -1;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTickSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(620, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.035);
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.045);
+            } catch (e) {}
+        }
+
+        function playWinSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const t = ctx.currentTime + idx * 0.1;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.08, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            showToast(soundEnabled ? 'Zvuk zapnut' : 'Zvuk vypnut');
+        }
+
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            const snowEl = document.getElementById('snowContainer');
+            if (snowEl) snowEl.style.display = snowEnabled ? 'block' : 'none';
+            showToast(snowEnabled ? 'Sníh zapnut' : 'Sníh vypnut');
+        }
+
+        function initSnowflakes() {
+            const container = document.getElementById('snowContainer');
+            if (!container) return;
+            let html = '';
+            for (let i = 0; i < 24; i++) {
+                const left = (Math.random() * 100).toFixed(1);
+                const size = (10 + Math.random() * 12).toFixed(0);
+                const dur = (9 + Math.random() * 10).toFixed(1);
+                const delay = (Math.random() * 8).toFixed(1);
+                html += `<span class="snowflake" style="left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s;">❄</span>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function switchTab(tab) {
+            const wheelSec = document.getElementById('tab-wheel');
+            const printSec = document.getElementById('tab-print');
+            const navWheel = document.getElementById('nav-wheel');
+            const navPrint = document.getElementById('nav-print');
+
+            if (tab === 'wheel') {
+                wheelSec.classList.remove('hidden');
+                printSec.classList.add('hidden');
+                navWheel.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-emerald-800 shadow-sm transition-all';
+                navPrint.className = 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+                drawWheel();
+            } else {
+                wheelSec.classList.add('hidden');
+                printSec.classList.remove('hidden');
+                navPrint.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-emerald-800 shadow-sm transition-all';
+                navWheel.className = 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+                renderPrintPages();
+            }
+        }
+
+        function updateUI() {
+            const remEl = document.getElementById('remainingCount');
+            if (remEl) remEl.textContent = `${remainingItems.length} / ${ALL_21_VOUCHERS.length}`;
+            const spinBtn = document.getElementById('spinBtn');
+            if (spinBtn) spinBtn.disabled = isSpinning || remainingItems.length === 0;
+            drawWheel();
+            renderHistory();
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            const size = Math.min(rect.width, rect.height) || 400;
+
+            if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+                canvas.width = Math.round(size * dpr);
+                canvas.height = Math.round(size * dpr);
+            }
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, size, size);
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 10;
+
+            if (remainingItems.length === 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fill();
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 18px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Vše vylosováno!', cx, cy);
+                return;
+            }
+
+            const count = remainingItems.length;
+            const sliceAngle = (Math.PI * 2) / count;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(currentRotation);
+
+            remainingItems.forEach((item, i) => {
+                const start = i * sliceAngle;
+                const end = start + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.rotate(start + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#ffffff';
+                const fontSize = Math.max(9, Math.min(13, Math.floor(radius * 0.062)));
+                ctx.font = `600 ${fontSize}px Inter, sans-serif`;
+                const label = item.text.length > 23 ? item.text.slice(0, 22) + '…' : item.text;
+                ctx.fillText(label, radius - 14, 0);
+                ctx.restore();
+            });
+
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = '#166534';
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('7.D', cx, cy);
+        }
+
+        function spinWheel() {
+            if (isSpinning || remainingItems.length === 0) return;
+            isSpinning = true;
+            updateUI();
+
+            const count = remainingItems.length;
+            const sliceAngle = (Math.PI * 2) / count;
+            const targetIndex = Math.floor(Math.random() * count);
+
+            const pointerAngle = -Math.PI / 2;
+            const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+            const targetSliceCenter = (targetIndex + 0.5) * sliceAngle;
+            const currentMod = currentRotation % (Math.PI * 2);
+            let targetRotation = pointerAngle - targetSliceCenter;
+            while (targetRotation < currentMod) {
+                targetRotation += Math.PI * 2;
+            }
+            const totalRotation = extraSpins + (targetRotation - currentMod);
+            const startRotation = currentRotation;
+            const duration = 4200;
+            const startTime = performance.now();
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - t, 3);
+                currentRotation = startRotation + totalRotation * ease;
+
+                // Zvuk při přechodu přes výseč
+                const norm = ((-Math.PI / 2 - currentRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+                const segIdx = Math.floor(norm / sliceAngle) % count;
+                if (segIdx !== lastSegmentIndex) {
+                    lastSegmentIndex = segIdx;
+                    playTickSound();
+                }
+
+                drawWheel();
+
+                if (t < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    const won = remainingItems.splice(targetIndex, 1)[0];
+                    historyItems.unshift(won);
+                    currentRotation = currentRotation % (Math.PI * 2);
+                    playWinSound();
+                    updateUI();
+                    showWinModal(won.text);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const badge = document.getElementById('historyCount');
+            if (badge) badge.textContent = historyItems.length;
+            if (!list) return;
+
+            if (historyItems.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-500 italic text-center py-6">Zatím nebyla vylosována žádná poukázka.</p>`;
+                return;
+            }
+
+            list.innerHTML = historyItems.map((item, idx) => `
+                <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 flex items-start justify-between gap-2">
+                    <div class="text-xs sm:text-sm font-semibold text-slate-800">${item.text}</div>
+                    <span class="text-[11px] font-bold text-emerald-800 bg-white px-2 py-0.5 rounded-full border border-emerald-200 shrink-0">#${historyItems.length - idx}</span>
+                </div>
+            `).join('');
+        }
+
+        function resetWheel() {
+            if (isSpinning) return;
+            remainingItems = ALL_21_VOUCHERS.map((text, i) => ({ id: i + 1, text }));
+            historyItems = [];
+            currentRotation = 0;
+            lastSegmentIndex = -1;
+            updateUI();
+            showToast('Kolo bylo resetováno (21/21)');
+        }
+
+        function showWinModal(text) {
+            const modal = document.getElementById('winModal');
+            const winText = document.getElementById('winText');
+            if (winText) winText.textContent = text;
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeWinModal() {
+            const modal = document.getElementById('winModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function setPrintStatus(msg) {
+            const el = document.getElementById('printStatusMsg');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function buildStandalonePrintDocument() {
+            renderPrintPages();
+            const container = document.getElementById('printContainer');
+            const styleEl = document.querySelector('head style');
+            const baseStyle = styleEl ? styleEl.textContent : '';
+
+            return `<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tisk poukázek – 7.D (Čj)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        ${baseStyle}
+        body { background: #f1f5f9; padding: 16px; }
+        .toolbar { max-width: 210mm; margin: 0 auto 16px auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; padding: 12px 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .toolbar button { background: #15803d; color: #fff; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        @media print {
+            .toolbar { display: none !important; }
+            body { background: #fff !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div><strong>Poukázky 7.D (Čj) – 21 ks</strong> • Pro tisk použijte Ctrl+P / Cmd+P</div>
+        <button type="button" onclick="window.print()">🖨️ Tisknout</button>
+    </div>
+    ${container ? container.innerHTML : ''}
+</body>
+</html>`;
+        }
+
+        function downloadPrintHtml() {
+            try {
+                const html = buildStandalonePrintDocument();
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'poukazky_7D_tisk.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                setPrintStatus('Soubor poukazky_7D_tisk.html byl stažen. Otevřete ho dvojklikem v prohlížeči a dejte Ctrl+P (Cmd+P).');
+                showToast('Stažen soubor poukazky_7D_tisk.html');
+            } catch (e) {
+                setPrintStatus('Stažení se nepodařilo. Zkuste Ctrl+P / Cmd+P přímo na stránce.');
+                showToast('Stažení se nepodařilo');
+            }
+        }
+
+        function triggerPrint() {
+            renderPrintPages();
+            const container = document.getElementById('printContainer');
+
+            try {
+                window.print();
+                setPrintStatus('Pokud se dialog tisku neotevřel, klikněte na „Stáhnout k tisku (.html)“ a vytiskněte soubor přímo v prohlížeči.');
+                return;
+            } catch (e) {}
+
+            // Záložní řešení pro prostředí (např. sandbox iframe), kde je window.print() blokováno
+            if (!container) {
+                setPrintStatus('Tisk se nepodařilo spustit. Použijte „Stáhnout k tisku (.html)“.');
+                showToast('Tisk se nepodařilo spustit.');
+                return;
+            }
+
+            const printWindow = window.open('', '_blank', 'width=900,height=700');
+            if (!printWindow) {
+                setPrintStatus('Prohlížeč zablokoval nové okno. Klikněte na „Stáhnout k tisku (.html)“ nebo použijte Ctrl+P / Cmd+P.');
+                showToast('Povolte vyskakovací okna nebo použijte Ctrl+P / Cmd+P.');
+                return;
+            }
+
+            printWindow.document.open();
+            printWindow.document.write(buildStandalonePrintDocument());
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => {
+                try {
+                    printWindow.print();
+                } catch (err) {
+                    setPrintStatus('Otevřen náhled pro tisk – použijte Ctrl+P / Cmd+P.');
+                    showToast('Otevřen náhled pro tisk – použijte Ctrl+P / Cmd+P.');
+                }
+            }, 350);
+        }
+
+        // Vánoční SVG dekorace pro tiskové poukázky
+        function buildFrontCard(text, index) {
+            const isRed = index % 2 === 1;
+            return `
+            <div class="voucher-card">
+                <div class="voucher-inner ${isRed ? 'red-theme' : ''}">
+                    <!-- Horní rohové dekorace -->
+                    <div class="w-full flex items-center justify-between text-xs px-1">
+                        <span style="color:#166534;">❄</span>
+                        <span class="font-christmas text-xl leading-none" style="color:${isRed ? '#991b1b' : '#166534'};">Veselé Vánoce</span>
+                        <span style="color:#b45309;">✦</span>
+                    </div>
+
+                    <!-- Středový elipsový medailon -->
+                    <div class="voucher-medallion">
+                        <p class="font-serif-elegant font-bold text-slate-900 leading-tight" style="font-size:10.5pt;">
+                            ${text}
+                        </p>
+                    </div>
+
+                    <!-- Dolní minimalistické stromečky -->
+                    <div class="w-full flex items-center justify-between px-2 pt-1">
+                        <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+                            <path d="M12 2L4 14h16L12 2z" stroke="#166534" stroke-width="1.5" fill="#dcfce7"/>
+                            <path d="M12 7L6 17h12L12 7z" stroke="#166534" stroke-width="1.2" fill="#bbf7d0"/>
+                            <rect x="10.5" y="17" width="3" height="3" fill="#78350f"/>
+                        </svg>
+                        <span class="text-[7.5pt] font-bold uppercase tracking-wider text-slate-500">7.D • Čj</span>
+                        <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+                            <path d="M12 2L4 14h16L12 2z" stroke="#991b1b" stroke-width="1.5" fill="#fee2e2"/>
+                            <path d="M12 7L6 17h12L12 7z" stroke="#991b1b" stroke-width="1.2" fill="#fecaca"/>
+                            <rect x="10.5" y="17" width="3" height="3" fill="#78350f"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function buildBackCard(index) {
+            const isRed = index % 2 === 1;
+            return `
+            <div class="voucher-card">
+                <div class="voucher-inner ${isRed ? 'red-theme' : ''}" style="justify-content:center; gap:2mm;">
+                    <div class="text-xs font-extrabold uppercase tracking-wider" style="color:${isRed ? '#991b1b' : '#166534'};">
+                        ❄ Pravidla využití ❄
+                    </div>
+                    <div class="text-[7.8pt] leading-snug text-slate-700 font-medium text-left px-1 space-y-1">
+                        <p>• Platí pouze na hodiny <strong>Čj (7.D)</strong> – v 1 hodině lze využít 1 poukaz.</p>
+                        <p>• Můžeš vyměnit se spolužákem (pokud oba souhlasíte).</p>
+                        <p>• Při využití se poukaz odevzdává.</p>
+                        <p>• Při ztrátě nelze výhody uplatnit.</p>
+                        <p>• Lze využít <strong>1×</strong> do konce školního roku <strong>2026/2027</strong>.</p>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderPrintPages() {
+            const container = document.getElementById('printContainer');
+            if (!container) return;
+
+            const page1Front = ALL_21_VOUCHERS.slice(0, 12).map((t, i) => buildFrontCard(t, i)).join('');
+            const page2Front = ALL_21_VOUCHERS.slice(12, 21).map((t, i) => buildFrontCard(t, i + 12)).join('');
+            const page1Back = Array.from({ length: 12 }, (_, i) => buildBackCard(i)).join('');
+            const page2Back = Array.from({ length: 9 }, (_, i) => buildBackCard(i + 12)).join('');
+
+            container.innerHTML = `
+                <div class="a4-page">${page1Front}</div>
+                <div class="a4-page">${page2Front}</div>
+                <div class="a4-page">${page1Back}</div>
+                <div class="a4-page">${page2Back}</div>
+            `;
+        }
+
+        window.addEventListener('resize', () => {
+            drawWheel();
+        });
+
+        window.addEventListener('load', () => {
+            initSnowflakes();
+            updateUI();
+            renderPrintPages();
+        });
+    </script>
+</body>
+</html>
