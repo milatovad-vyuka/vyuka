@@ -1,0 +1,906 @@
+!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přechodníky pro 9. třídu – příprava na přijímačky</title>
+    <!-- Tailwind CSS pro moderní responzivní design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Jemné animace pro přechody mezi záložkami a zpětnou vazbu */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .token-btn {
+            transition: all 0.15s ease;
+        }
+        .token-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Horní hlavička a navigace -->
+    <header class="bg-gradient-to-r from-indigo-900 via-blue-800 to-teal-700 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-teal-400/20 text-teal-200 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-teal-300/30">
+                            Čeština · 9. třída
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                        Přechodníky <span class="text-teal-300 font-semibold">na přijímačky</span>
+                    </h1>
+                </div>
+
+                <!-- 3 záložky -->
+                <nav class="flex bg-white/10 backdrop-blur-sm p-1 rounded-xl border border-white/15 w-full md:w-auto" role="tablist">
+                    <button onclick="switchTab('tahak')" id="tab-tahak" class="tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-indigo-900 shadow-sm">
+                        1. Tahák
+                    </button>
+                    <button onclick="switchTab('poznavacka')" id="tab-poznavacka" class="tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:bg-white/15">
+                        2. Najdi ve větě
+                    </button>
+                    <button onclick="switchTab('kviz')" id="tab-kviz" class="tab-btn flex-1 md:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white hover:bg-white/15">
+                        3. Kvíz
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hlavní obsah -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ========================================== -->
+        <!-- ZÁLOŽKA 1: TAHÁK (SEZNÁMENÍ)               -->
+        <!-- ========================================== -->
+        <section id="section-tahak" class="fade-in space-y-6">
+            
+            <!-- Úvodní karta: Co je přechodník -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-start gap-4">
+                    <div class="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="space-y-3 w-full">
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Co je přechodník?</h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                            Přechodník je neurčitý slovesný tvar, který vyjadřuje <strong class="text-indigo-700">vedlejší děj</strong> (buď současný, nebo předčasný). V textu vlastně <strong class="text-indigo-700">nahrazuje vedlejší větu</strong> a dělá ho stručnějším a knižnějším.
+                        </p>
+                        <div class="mt-4 bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-center gap-3 text-base sm:text-lg">
+                            <span class="bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 text-slate-700 text-center">
+                                „<strong class="text-slate-900">Když seděl</strong> u okna, četl si.“
+                            </span>
+                            <span class="text-indigo-600 font-bold text-center text-xl">➔</span>
+                            <span class="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow-sm text-center font-medium">
+                                „<span class="underline decoration-teal-300 decoration-2 underline-offset-4 font-bold">Sedě</span> u okna, četl si.“
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-500 pt-1">
+                            💡 Dobrá zpráva: U přijímaček je nemusíte sami tvořit – stačí je <strong>bezpečně poznat</strong> a nezmýlit si je!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dvě srovnávací karty: Přítomný vs. Minulý -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Karta A: Přechodník PŘÍTOMNÝ -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-blue-200 overflow-hidden flex flex-col">
+                    <div class="bg-blue-600 text-white px-6 py-4">
+                        <span class="text-xs font-bold uppercase tracking-wider bg-blue-500 px-2.5 py-1 rounded-full">Současný děj</span>
+                        <h3 class="text-2xl font-extrabold mt-2">Přechodník PŘÍTOMNÝ</h3>
+                        <p class="text-blue-100 text-sm mt-1">Vedlejší děj probíhá <strong>ve stejnou chvíli</strong> jako hlavní děj.</p>
+                    </div>
+                    <div class="p-6 space-y-5 flex-grow">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Typické koncovky (podle podmětu)</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-center justify-between bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+                                    <span class="font-semibold text-slate-700">Mužský rod (on)</span>
+                                    <span class="font-mono font-bold text-lg text-blue-700 bg-white px-3 py-1 rounded-lg border border-blue-200">-a, -e, -ě</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+                                    <span class="font-semibold text-slate-700">Ženský / střední rod (ona, ono)</span>
+                                    <span class="font-mono font-bold text-lg text-blue-700 bg-white px-3 py-1 rounded-lg border border-blue-200">-ouc, -íc</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+                                    <span class="font-semibold text-slate-700">Množné číslo (oni, ony, ona)</span>
+                                    <span class="font-mono font-bold text-lg text-blue-700 bg-white px-3 py-1 rounded-lg border border-blue-200">-ouce, -íce</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Příklady k zapamatování</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">nes<strong class="text-blue-700">a</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">nes<strong class="text-blue-700">ouc</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">nes<strong class="text-blue-700">ouce</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">dělaj<strong class="text-blue-700">e</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">dělaj<strong class="text-blue-700">íc</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">dělaj<strong class="text-blue-700">íce</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">sed<strong class="text-blue-700">ě</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">píš<strong class="text-blue-700">íc</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">píš<strong class="text-blue-700">íce</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">kráčej<strong class="text-blue-700">íc</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">mluv<strong class="text-blue-700">ě</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karta B: Přechodník MINULÝ -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-teal-200 overflow-hidden flex flex-col">
+                    <div class="bg-teal-600 text-white px-6 py-4">
+                        <span class="text-xs font-bold uppercase tracking-wider bg-teal-500 px-2.5 py-1 rounded-full">Předčasný děj</span>
+                        <h3 class="text-2xl font-extrabold mt-2">Přechodník MINULÝ</h3>
+                        <p class="text-teal-100 text-sm mt-1">Vedlejší děj proběhl <strong>dříve</strong> než hlavní děj.</p>
+                    </div>
+                    <div class="p-6 space-y-5 flex-grow">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Typické koncovky (podle podmětu)</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-center justify-between bg-teal-50/70 p-3 rounded-xl border border-teal-100">
+                                    <span class="font-semibold text-slate-700">Mužský rod (on)</span>
+                                    <span class="font-mono font-bold text-lg text-teal-700 bg-white px-3 py-1 rounded-lg border border-teal-200">-v, -d, -š (bez koncovky)</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-teal-50/70 p-3 rounded-xl border border-teal-100">
+                                    <span class="font-semibold text-slate-700">Ženský / střední rod (ona, ono)</span>
+                                    <span class="font-mono font-bold text-lg text-teal-700 bg-white px-3 py-1 rounded-lg border border-teal-200">-vši, -ši</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-teal-50/70 p-3 rounded-xl border border-teal-100">
+                                    <span class="font-semibold text-slate-700">Množné číslo (oni, ony, ona)</span>
+                                    <span class="font-mono font-bold text-lg text-teal-700 bg-white px-3 py-1 rounded-lg border border-teal-200">-vše, -še</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Příklady k zapamatování</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">uděla<strong class="text-teal-700">v</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">uděla<strong class="text-teal-700">vši</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">uděla<strong class="text-teal-700">vše</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">přiše<strong class="text-teal-700">d</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">přišed<strong class="text-teal-700">ši</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">přišed<strong class="text-teal-700">še</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">vyše<strong class="text-teal-700">d</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">odloži<strong class="text-teal-700">vši</strong></span>
+                                <span class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-medium">vráti<strong class="text-teal-700">vše</strong> se</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Karta: Pozor na chytáky z přijímaček -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl">⚠️</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-900">Pozor na chytáky z přijímaček!</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white/90 rounded-xl p-5 border border-amber-200">
+                        <h4 class="font-bold text-slate-900 text-lg mb-2">1. Nezaměňuj s přídavným jménem dějovým!</h4>
+                        <p class="text-slate-600 text-sm mb-3">
+                            Přídavné jméno stojí u podstatného jména a skloňuje se (píšíc<strong>í</strong>, sedíc<strong>í</strong>, kráčejíc<strong>í</strong>). Přechodník se <strong>neskloňuje</strong> a nekončí na dlouhé -í.
+                        </p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center justify-between bg-rose-50 text-rose-800 px-3 py-2 rounded-lg border border-rose-200">
+                                <span>píšíc<strong>í</strong> dívka</span>
+                                <span class="font-bold text-xs uppercase">přídavné jméno</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-emerald-50 text-emerald-800 px-3 py-2 rounded-lg border border-emerald-200">
+                                <span>dívka píš<strong>íc</strong> dopis</span>
+                                <span class="font-bold text-xs uppercase">přechodník</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 rounded-xl p-5 border border-amber-200">
+                        <h4 class="font-bold text-slate-900 text-lg mb-2">2. Shoda s podmětem věty!</h4>
+                        <p class="text-slate-600 text-sm mb-3">
+                            Přechodník se musí vždy shodovat v rodě a čísle s <strong>podmětem</strong> věty, která následuje (nebo předchází):
+                        </p>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                                <span class="font-semibold text-slate-700">👩 Žena (ona)</span>
+                                <span class="font-mono font-bold text-indigo-700">-íc / -ouc / -vši</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                                <span class="font-semibold text-slate-700">👨 Muž (on)</span>
+                                <span class="font-mono font-bold text-indigo-700">-a / -e / -ě / -v</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                                <span class="font-semibold text-slate-700">👥 Více osob (oni/ony)</span>
+                                <span class="font-mono font-bold text-indigo-700">-íce / -ouce / -vše</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white/90 rounded-xl p-5 border border-amber-200 md:col-span-2">
+                        <h4 class="font-bold text-slate-900 text-lg mb-2">3. Ustrnulé tvary – dnes už to NEJSOU přechodníky!</h4>
+                        <p class="text-slate-600 text-sm mb-3">
+                            Některá slova dříve bývala přechodníky, ale dnes už fungují jako <strong>předložky nebo příslovce</strong> (zkameněla a nevážou se na podmět). Na přijímačkách se často dávají jako chyták:
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-sm">
+                            <span class="px-3 py-1.5 bg-amber-100 text-amber-900 font-semibold rounded-lg border border-amber-200">nehledě na</span>
+                            <span class="px-3 py-1.5 bg-amber-100 text-amber-900 font-semibold rounded-lg border border-amber-200">počínaje</span>
+                            <span class="px-3 py-1.5 bg-amber-100 text-amber-900 font-semibold rounded-lg border border-amber-200">konče</span>
+                            <span class="px-3 py-1.5 bg-amber-100 text-amber-900 font-semibold rounded-lg border border-amber-200">chtě nechtě</span>
+                            <span class="px-3 py-1.5 bg-amber-100 text-amber-900 font-semibold rounded-lg border border-amber-200">vyjma</span>
+                            <span class="px-3 py-1.5 bg-amber-100 text-amber-900 font-semibold rounded-lg border border-amber-200">soudě podle</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 rounded-xl p-5 border border-amber-200 md:col-span-2">
+                        <h4 class="font-bold text-slate-900 text-lg mb-2">4. Čárky u přechodníků</h4>
+                        <p class="text-slate-600 text-sm mb-3">
+                            <strong>Rozvitý přechodník</strong> (má u sebe další slova) se odděluje čárkou – uprostřed věty <strong>z obou stran</strong>, na začátku či konci z jedné. <strong>Holý přechodník</strong> (stojí sám) se čárkou neodděluje.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <div class="flex items-center justify-between bg-emerald-50 text-emerald-800 px-3 py-2 rounded-lg border border-emerald-200">
+                                <span>Děti<strong>,</strong> běhajíce po hřišti<strong>,</strong> se smály.</span>
+                                <span class="font-bold text-xs uppercase ml-2 shrink-0">rozvitý</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-slate-50 text-slate-800 px-3 py-2 rounded-lg border border-slate-200">
+                                <span>Seděla u okna mlčíc.</span>
+                                <span class="font-bold text-xs uppercase ml-2 shrink-0">holý</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Karta: Přechodník jako doplněk -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-indigo-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-indigo-100 text-indigo-700 font-extrabold text-sm px-3 py-1 rounded-lg border border-indigo-200">D / Do</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Přechodník jako doplněk</h3>
+                </div>
+                <div class="space-y-4 text-slate-700 text-sm sm:text-base">
+                    <p>
+                        Pokud je ve větě <strong>přechodník</strong>, je ve větném rozboru <strong>vždy doplňkem</strong> (značí se zkratkou <strong>D / Do</strong>).
+                    </p>
+                    <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
+                        <p>
+                            <strong>Na čem závisí:</strong> Závisí současně na <strong>podmětu</strong> i <strong>přísudku</strong>.
+                        </p>
+                        <p class="mt-1">
+                            <strong>Jak se ptáme:</strong> <em>Jak? Jaký? / kterak?</em>
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <h4 class="font-bold text-slate-900 mb-1">Holý přechodník (bez čárky)</h4>
+                            <p class="text-slate-600">„Utekla <strong class="text-indigo-700">plačíc</strong>.“</p>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                            <h4 class="font-bold text-emerald-900 mb-1">Rozvitá přechodníková vazba (s čárkami)</h4>
+                            <p class="text-slate-700">„Vešel<strong>,</strong> <strong class="text-emerald-800">opíraje se o hůl</strong>.“</p>
+                            <p class="text-slate-700 mt-1">„Jana<strong>,</strong> <strong class="text-emerald-800">čtouc knihu</strong><strong>,</strong> zapomněla na čas.“</p>
+                        </div>
+                    </div>
+
+                    <!-- Poznámka: nejde o vedlejší větu -->
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-slate-800">
+                        <p class="font-bold text-amber-900 mb-1">💡 Pozor: Není to vedlejší věta!</p>
+                        <p>
+                            Přechodník je <strong>neurčitý slovesný tvar</strong> (neurčujeme u něj osobu). Proto přechodníková vazba <strong>NENÍ vedlejší věta</strong> – celá věta je <strong>věta jednoduchá</strong>, nikoliv souvětí.
+                        </p>
+                    </div>
+
+                    <!-- Přesný rozbor příkladové věty -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-2">
+                        <h4 class="font-bold text-slate-900">Rozbor věty „Vešel, opíraje se o hůl.“</h4>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-700">
+                            <li>
+                                <strong class="text-indigo-700">opíraje se</strong> = <strong>doplněk</strong> (závisí na nevyjádřeném podmětu <em>on</em> a na přísudku <em>vešel</em>)
+                            </li>
+                            <li>
+                                <strong class="text-teal-700">o hůl</strong> = <strong>předmět</strong> (4. pád: <em>opírat se o koho/co?</em> – rozvíjí přímo přechodník <em>opíraje se</em>)
+                            </li>
+                        </ul>
+                        <p class="text-slate-600 pt-1">
+                            Dohromady <strong class="text-slate-900">„opíraje se o hůl“</strong> tvoří <strong>rozvitý doplněk</strong> (rozvitou přechodníkovou konstrukci), a právě proto se odděluje čárkou.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tlačítko pro přechod na procvičování -->
+            <div class="flex justify-center pt-2">
+                <button onclick="switchTab('poznavacka')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-lg">
+                    Jdu si to vyzkoušet ve větách
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- ZÁLOŽKA 2: NAJDI VE VĚTĚ (POZNÁVAČKA)      -->
+        <!-- ========================================== -->
+        <section id="section-poznavacka" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                
+                <!-- Horní lišta s postupem a skóre -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Najdi přechodník ve větě</h2>
+                        <p class="text-slate-500 text-sm sm:text-base mt-1">Klikni na to jedno slovo, které je ve větě přechodníkem.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-slate-100 text-slate-700 font-semibold px-3.5 py-2 rounded-xl text-sm">
+                            Věta <span id="poz-current" class="font-bold text-indigo-700">1</span> / <span id="poz-total">12</span>
+                        </span>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold px-3.5 py-2 rounded-xl text-sm">
+                            Skóre: <span id="poz-score" class="font-bold">0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Oblast pro interaktivní větu -->
+                <div id="poz-game-area" class="py-8 sm:py-12">
+                    <div id="poz-tokens" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 text-lg sm:text-2xl font-medium">
+                        <!-- Slova se vygenerují přes JS -->
+                    </div>
+
+                    <!-- Tlačítko pro větu bez přechodníku -->
+                    <div class="mt-7 flex justify-center">
+                        <button id="poz-none-btn" onclick="checkPoznavacka(-1, this)" class="px-5 py-2.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-dashed border-slate-300 hover:border-amber-400 text-slate-600 hover:text-amber-800 font-semibold text-sm sm:text-base transition-all cursor-pointer">
+                            🚫 Ve větě přechodník není
+                        </button>
+                    </div>
+
+                    <!-- Zpětná vazba -->
+                    <div id="poz-feedback" class="hidden mt-8 p-5 rounded-xl border text-base sm:text-lg fade-in max-w-2xl mx-auto">
+                        <div class="flex items-start gap-3">
+                            <span id="poz-feedback-icon" class="text-2xl leading-none mt-0.5"></span>
+                            <div>
+                                <p id="poz-feedback-title" class="font-bold"></p>
+                                <p id="poz-feedback-text" class="mt-1 text-slate-700"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ovládací tlačítko -->
+                    <div class="mt-8 flex justify-center">
+                        <button id="poz-next-btn" onclick="nextPoznavacka()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-3 rounded-xl shadow-md transition-all flex items-center gap-2">
+                            Další věta
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Závěrečná obrazovka poznávačky -->
+                <div id="poz-end" class="hidden py-10 text-center space-y-5 fade-in">
+                    <div class="text-5xl">🎉</div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Poznávačka dokončena!</h3>
+                    <p class="text-lg text-slate-600">
+                        Získal(a) jsi <strong id="poz-final-score" class="text-indigo-700 text-2xl">0</strong> z <strong id="poz-final-total">12</strong> bodů.
+                    </p>
+                    <p id="poz-final-msg" class="text-slate-500 max-w-md mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-4">
+                        <button onclick="resetPoznavacka()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3 rounded-xl transition-all">
+                            Zkusit znovu
+                        </button>
+                        <button onclick="switchTab('kviz')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all">
+                            Přejít na Kvíz
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- ZÁLOŽKA 3: KVÍZ (PŘIJÍMAČKOVÝ STYL)        -->
+        <!-- ========================================== -->
+        <section id="section-kviz" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                
+                <!-- Horní lišta s progress barem -->
+                <div class="space-y-4 pb-6 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Přijímačkový kvíz</h2>
+                            <p class="text-slate-500 text-sm sm:text-base mt-1">10 otázek na rozlišení druhů, chytáků a správné shody.</p>
+                        </div>
+                        <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold px-3.5 py-2 rounded-xl text-sm">
+                            Otázka <span id="quiz-current" class="font-bold">1</span> / 10
+                        </span>
+                    </div>
+                    <!-- Progress bar -->
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-indigo-500 to-teal-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Oblast otázky -->
+                <div id="quiz-area" class="py-6 sm:py-8">
+                    <h3 id="quiz-question" class="text-lg sm:text-2xl font-bold text-slate-900 mb-6 leading-snug">
+                        <!-- Text otázky -->
+                    </h3>
+
+                    <!-- Možnosti A-D -->
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                        <!-- Možnosti se vygenerují přes JS -->
+                    </div>
+
+                    <!-- Zpětná vazba -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-5 rounded-xl border text-base fade-in">
+                        <div class="flex items-start gap-3">
+                            <span id="quiz-feedback-icon" class="text-2xl leading-none mt-0.5"></span>
+                            <div>
+                                <p id="quiz-feedback-title" class="font-bold"></p>
+                                <p id="quiz-feedback-text" class="mt-1 text-slate-700"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tlačítko další otázka -->
+                    <div class="mt-8 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-3 rounded-xl shadow-md transition-all flex items-center gap-2">
+                            Další otázka
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Závěrečné vyhodnocení kvízu -->
+                <div id="quiz-end" class="hidden py-10 text-center space-y-5 fade-in">
+                    <div id="quiz-end-emoji" class="text-6xl">🏆</div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Výsledek kvízu</h3>
+                    <div class="inline-flex items-baseline gap-2 bg-indigo-50 border border-indigo-200 px-6 py-4 rounded-2xl">
+                        <span id="quiz-final-score" class="text-4xl font-extrabold text-indigo-700">0</span>
+                        <span class="text-xl font-semibold text-slate-500">/ 10 bodů</span>
+                    </div>
+                    <p id="quiz-final-msg" class="text-slate-600 text-lg max-w-lg mx-auto"></p>
+                    <div class="pt-4">
+                        <button onclick="resetQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-lg">
+                            Spustit kvíz znovu
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="text-center py-6 text-sm text-slate-400 border-t border-slate-200 bg-white mt-auto">
+        Interaktivní pomůcka pro 9. třídu ZŠ · Příprava na přijímací zkoušky z českého jazyka
+    </footer>
+
+    <!-- JAVASCRIPT LOGIKA -->
+    <script>
+        // ==========================================
+        // 1. PŘEPÍNÁNÍ ZÁLOŽEK
+        // ==========================================
+        function switchTab(tabName) {
+            const tabs = ['tahak', 'poznavacka', 'kviz'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    btn.classList.add('bg-white', 'text-indigo-900', 'shadow-sm');
+                    btn.classList.remove('text-white', 'hover:bg-white/15');
+                } else {
+                    section.classList.add('hidden');
+                    btn.classList.remove('bg-white', 'text-indigo-900', 'shadow-sm');
+                    btn.classList.add('text-white', 'hover:bg-white/15');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 2. DATA A LOGIKA PRO POZNÁVAČKU (10 VĚT)
+        // ==========================================
+        const poznavackaData = [
+            {
+                tokens: ["Dívka,", "sedíc", "u", "okna,", "si", "četla", "krásnou", "knihu."],
+                correctIndex: 1,
+                explanation: "Správně! „sedíc“ je přechodník přítomný ženského rodu, odkazuje na dívku.",
+                trapNote: { 6: "Pozor, „krásnou“ je přídavné jméno, ne přechodník." }
+            },
+            {
+                tokens: ["Kráčející", "turista", "se", "zastavil,", "pohleděv", "do", "hlubokého", "údolí."],
+                correctIndex: 4,
+                explanation: "Správně! „pohleděv“ je přechodník minulý mužského rodu (koncovka -v), odkazuje na turistu.",
+                trapNote: { 0: "Pozor! „Kráčející“ je přídavné jméno dějové (má dlouhé -í a stojí u podstatného jména), ne přechodník!" }
+            },
+            {
+                tokens: ["Děti", "se", "smály,", "běhajíce", "po", "sluncem", "zalité", "louce."],
+                correctIndex: 3,
+                explanation: "Správně! „běhajíce“ je přechodník přítomný množného čísla (koncovka -íce), shoduje se s podmětem děti.",
+                trapNote: { 6: "Pozor, „zalité“ je přídavné jméno, nikoli přechodník." }
+            },
+            {
+                tokens: ["Nesa", "těžký", "kufr,", "kluk", "sotva", "popadal", "dech."],
+                correctIndex: 0,
+                explanation: "Správně! „Nesa“ je přechodník přítomný mužského rodu (koncovka -a), vyjadřuje současný děj."
+            },
+            {
+                tokens: ["Žena,", "odloživši", "tašku", "na", "stůl,", "si", "uvařila", "horký", "čaj."],
+                correctIndex: 1,
+                explanation: "Správně! „odloživši“ je přechodník minulý ženského rodu (koncovka -vši) – nejprve tašku odložila, pak si uvařila čaj."
+            },
+            {
+                tokens: ["Chlapec,", "přišed", "domů,", "okamžitě", "pustil", "počítačovou", "hru."],
+                correctIndex: 1,
+                explanation: "Správně! „přišed“ je přechodník minulý mužského rodu (koncovka -d), odkazuje na chlapce."
+            },
+            {
+                tokens: ["Spěchající", "cestující", "vyskočili", "z", "vlaku,", "nesouce", "velká", "zavazadla."],
+                correctIndex: 5,
+                explanation: "Správně! „nesouce“ je přechodník přítomný množného čísla (koncovka -ouce).",
+                trapNote: {
+                    0: "Pozor, „Spěchající“ je přídavné jméno (končí na -í).",
+                    1: "Pozor, „cestující“ je zde zpodstatnělé přídavné jméno (kdo? cestující)."
+                }
+            },
+            {
+                tokens: ["Babička", "se", "usmívala,", "píšíc", "pohled", "své", "vnučce."],
+                correctIndex: 3,
+                explanation: "Správně! „píšíc“ je přechodník přítomný ženského rodu (koncovka -íc), děj probíhá současně s usmíváním."
+            },
+            {
+                tokens: ["Hosté,", "vrátivše", "se", "z", "výletu,", "vyprávěli", "o", "svých", "zážitcích."],
+                correctIndex: 1,
+                explanation: "Správně! „vrátivše“ je přechodník minulý množného čísla (koncovka -vše), odkazuje na hosty."
+            },
+            {
+                tokens: ["Petr", "stál", "před", "tabulí", "a,", "mluvě", "tiše,", "vysvětloval", "úkol."],
+                correctIndex: 5,
+                explanation: "Správně! „mluvě“ je přechodník přítomný mužského rodu (koncovka -ě), odkazuje na Petra."
+            },
+            {
+                tokens: ["Chtě", "nechtě", "jsme", "museli", "na", "autobus", "počkat", "v", "dešti."],
+                correctIndex: -1,
+                explanation: "Správně! V této větě přechodník není. „Chtě nechtě“ je ustálené příslovce (ustrnulý tvar), které už nefunguje jako přechodník.",
+                trapNote: {
+                    0: "Pozor, chyták! „Chtě nechtě“ je ustrnulý tvar – dnes se řadí mezi příslovce, ne mezi přechodníky.",
+                    1: "Pozor, chyták! „Chtě nechtě“ je ustrnulý tvar – dnes se řadí mezi příslovce, ne mezi přechodníky."
+                }
+            },
+            {
+                tokens: ["Běžící", "kluk", "mával", "na", "své", "kamarády", "čekající", "u", "brány."],
+                correctIndex: -1,
+                explanation: "Správně! V této větě žádný přechodník není. Slova „běžící“ i „čekající“ jsou přídavná jména dějová (mají dlouhé -í a skloňují se).",
+                trapNote: {
+                    0: "Pozor! „Běžící“ je přídavné jméno (končí na dlouhé -í), ne přechodník.",
+                    6: "Pozor! „čekající“ je přídavné jméno (končí na dlouhé -í), ne přechodník."
+                }
+            }
+        ];
+
+        let pozIndex = 0;
+        let pozScore = 0;
+        let pozAnswered = false;
+
+        function renderPoznavacka() {
+            const data = poznavackaData[pozIndex];
+            document.getElementById('poz-current').textContent = pozIndex + 1;
+            document.getElementById('poz-total').textContent = poznavackaData.length;
+            document.getElementById('poz-score').textContent = pozScore;
+
+            const tokensContainer = document.getElementById('poz-tokens');
+            tokensContainer.innerHTML = '';
+
+            data.tokens.forEach((word, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = word;
+                btn.className = "token-btn px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 border-2 border-slate-200 hover:border-indigo-300 text-slate-800 font-semibold shadow-sm cursor-pointer";
+                btn.onclick = () => checkPoznavacka(idx, btn);
+                tokensContainer.appendChild(btn);
+            });
+
+            const noneBtn = document.getElementById('poz-none-btn');
+            noneBtn.disabled = false;
+            noneBtn.className = "px-5 py-2.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-dashed border-slate-300 hover:border-amber-400 text-slate-600 hover:text-amber-800 font-semibold text-sm sm:text-base transition-all cursor-pointer";
+
+            document.getElementById('poz-feedback').classList.add('hidden');
+            document.getElementById('poz-next-btn').classList.add('hidden');
+            pozAnswered = false;
+        }
+
+        function checkPoznavacka(clickedIdx, clickedBtn) {
+            if (pozAnswered) return;
+            pozAnswered = true;
+
+            const data = poznavackaData[pozIndex];
+            const buttons = document.getElementById('poz-tokens').querySelectorAll('button');
+            const noneBtn = document.getElementById('poz-none-btn');
+            const feedback = document.getElementById('poz-feedback');
+            const fIcon = document.getElementById('poz-feedback-icon');
+            const fTitle = document.getElementById('poz-feedback-title');
+            const fText = document.getElementById('poz-feedback-text');
+
+            buttons.forEach(b => b.disabled = true);
+            noneBtn.disabled = true;
+
+            if (clickedIdx === data.correctIndex) {
+                pozScore++;
+                document.getElementById('poz-score').textContent = pozScore;
+                if (clickedIdx === -1) {
+                    noneBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-500 text-white border-2 border-emerald-600 font-bold text-sm sm:text-base shadow-md";
+                } else {
+                    clickedBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-500 text-white border-2 border-emerald-600 font-bold shadow-md";
+                }
+                feedback.className = "mt-8 p-5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-base sm:text-lg fade-in max-w-2xl mx-auto";
+                fIcon.textContent = "✅";
+                fTitle.textContent = "Výborně, to je správně!";
+                fText.textContent = data.explanation;
+            } else {
+                if (clickedIdx === -1) {
+                    noneBtn.className = "px-5 py-2.5 rounded-xl bg-rose-500 text-white border-2 border-rose-600 font-bold text-sm sm:text-base shadow-md";
+                } else {
+                    clickedBtn.className = "px-4 py-2.5 rounded-xl bg-rose-500 text-white border-2 border-rose-600 font-bold shadow-md";
+                }
+
+                if (data.correctIndex === -1) {
+                    noneBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-100 text-emerald-900 border-2 border-emerald-500 font-bold text-sm sm:text-base ring-2 ring-emerald-300";
+                } else {
+                    buttons[data.correctIndex].className = "px-4 py-2.5 rounded-xl bg-emerald-100 text-emerald-900 border-2 border-emerald-500 font-bold ring-2 ring-emerald-300";
+                }
+
+                feedback.className = "mt-8 p-5 rounded-xl border bg-rose-50 border-rose-200 text-rose-900 text-base sm:text-lg fade-in max-w-2xl mx-auto";
+                fIcon.textContent = "❌";
+                fTitle.textContent = data.correctIndex === -1 ? "Pozor, ve větě přechodník není." : "To není správně.";
+                if (data.trapNote && data.trapNote[clickedIdx]) {
+                    fText.textContent = data.trapNote[clickedIdx] + " " + data.explanation;
+                } else if (data.correctIndex === -1) {
+                    fText.textContent = data.explanation;
+                } else {
+                    fText.textContent = `Správnou odpovědí je slovo „${data.tokens[data.correctIndex]}“. ` + data.explanation;
+                }
+            }
+
+            const nextBtn = document.getElementById('poz-next-btn');
+            nextBtn.textContent = pozIndex === poznavackaData.length - 1 ? "Zobrazit výsledek" : "Další věta";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextPoznavacka() {
+            if (pozIndex < poznavackaData.length - 1) {
+                pozIndex++;
+                renderPoznavacka();
+            } else {
+                document.getElementById('poz-game-area').classList.add('hidden');
+                document.getElementById('poz-end').classList.remove('hidden');
+                document.getElementById('poz-final-score').textContent = pozScore;
+                document.getElementById('poz-final-total').textContent = poznavackaData.length;
+                const msg = document.getElementById('poz-final-msg');
+                if (pozScore >= 10) msg.textContent = "Skvělá práce! Přechodníky máš v malíčku a chytáky tě jen tak nepřekvapí.";
+                else if (pozScore >= 7) msg.textContent = "Dobrá práce! Ještě si projdi chyby a na přijímačkách to zvládneš na jedničku.";
+                else msg.textContent = "Nevadí, mrkni ještě jednou na Tahák a zkus poznávačku znovu. Bude to lepší!";
+            }
+        }
+
+        function resetPoznavacka() {
+            pozIndex = 0;
+            pozScore = 0;
+            document.getElementById('poz-game-area').classList.remove('hidden');
+            document.getElementById('poz-end').classList.add('hidden');
+            renderPoznavacka();
+        }
+
+        // ==========================================
+        // 3. DATA A LOGIKA PRO KVÍZ (10 OTÁZEK)
+        // ==========================================
+        const quizData = [
+            {
+                q: "Jak bychom přepsali větu „**Když napsal** dopis, odešel na poštu.“ pomocí přechodníku?",
+                options: [
+                    "A) Píše dopis, odešel na poštu.",
+                    "B) Napsav dopis, odešel na poštu.",
+                    "C) Napsavši dopis, odešel na poštu.",
+                    "D) Napsavše dopis, odešel na poštu."
+                ],
+                correct: 1,
+                explanation: "Děj je předčasný (nejprve napsal, pak odešel) a podmět je mužského rodu (on), proto je správný tvar „Napsav“ (minulý přechodník mužského rodu)."
+            },
+            {
+                q: "Která z následujících vět obsahuje SKUTEČNÝ přechodník?",
+                options: [
+                    "A) Běžící pes přeskočil plot.",
+                    "B) V zahradě rostou kvetoucí stromy.",
+                    "C) Pes, běžíc po zahradě, hlasitě štěkal.",
+                    "D) Ten člověk vypadal velmi unaveně."
+                ],
+                correct: 2,
+                explanation: "Věta C obsahuje tvar „běžíc“ (koncovka -íc, neskloňuje se). Věty A a B mají přídavná jména končící na -í."
+            },
+            {
+                q: "Vyber větu se SPRÁVNOU shodou podmětu a přechodníku:",
+                options: [
+                    "A) Děti, běhajíc po hřišti, se smály.",
+                    "B) Děti, běhajíce po hřišti, se smály.",
+                    "C) Děti, běhaje po hřišti, se smály.",
+                    "D) Dítě, běhajíce po hřišti, se smálo."
+                ],
+                correct: 1,
+                explanation: "Podmět „děti“ je v množném čísle, proto musí mít přechodník koncovku množného čísla -íce (běhajíce)."
+            },
+            {
+                q: "Jaký přechodník je zvýrazněn ve větě: „Dívka si prozpěvovala, **kráčejíc** domů.“?",
+                options: [
+                    "A) Přechodník přítomný mužského rodu",
+                    "B) Přechodník minulý ženského rodu",
+                    "C) Přechodník přítomný ženského rodu",
+                    "D) Přechodník přítomný množného čísla"
+                ],
+                correct: 2,
+                explanation: "„kráčejíc“ má koncovku -íc (ženský/střední rod, současný děj). Dívka si prozpěvovala ve stejnou chvíli, kdy kráčela."
+            },
+            {
+                q: "Která věta NEOBSAHUJE přechodník?",
+                options: [
+                    "A) Petr, vyšed z domu, zamkl dveře.",
+                    "B) Maminka, vaříc oběd, poslouchala rádio.",
+                    "C) Chlapec čtoucí komiks neslyšel zvonek.",
+                    "D) Turisté, sedíce u ohně, vyprávěli vtipy."
+                ],
+                correct: 2,
+                explanation: "Ve větě C je slovo „čtoucí“, což je přídavné jméno (má dlouhé -í a lze ho skloňovat: čtoucího, čtoucímu)."
+            },
+            {
+                q: "Jak bychom přepsali větu „**Když přišel** domů, odložil batoh.“ pomocí přechodníku?",
+                options: [
+                    "A) Přicházeje domů, odložil batoh.",
+                    "B) Přišed domů, odložil batoh.",
+                    "C) Přišedši domů, odložil batoh.",
+                    "D) Přišel domů a odložil batoh."
+                ],
+                correct: 1,
+                explanation: "Děj je předčasný (nejprve přišel, pak odložil) a podmět je mužského rodu (on), proto je tvar „Přišed“ (minulý přechodník mužského rodu)."
+            },
+            {
+                q: "Která z následujících vět je pravopisně a mluvnicky bezchybná?",
+                options: [
+                    "A) Muž, sedíc na lavičce, krmil holuby.",
+                    "B) Muž, sedě na lavičce, krmil holuby.",
+                    "C) Muž, sedíce na lavičce, krmil holuby.",
+                    "D) Muž, sedící na lavičce, krmil holuby."
+                ],
+                correct: 1,
+                explanation: "Protože je podmět „muž“ (jednotné číslo, mužský rod), musí mít přechodník přítomný tvar „sedě“. (D je gramaticky s přídavným jménem, ale úkol cílí na přechodník.)"
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuiz() {
+            const data = quizData[quizIndex];
+            document.getElementById('quiz-current').textContent = quizIndex + 1;
+            document.getElementById('quiz-progress').style.width = `${((quizIndex + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = data.q.replace(/\*\*(.*?)\*\*/g, '$1');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 font-medium text-slate-800 transition-all cursor-pointer text-base sm:text-lg";
+                btn.onclick = () => checkQuiz(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            quizAnswered = false;
+        }
+
+        function checkQuiz(selectedIdx, selectedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const data = quizData[quizIndex];
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+            const feedback = document.getElementById('quiz-feedback');
+            const fIcon = document.getElementById('quiz-feedback-icon');
+            const fTitle = document.getElementById('quiz-feedback-title');
+            const fText = document.getElementById('quiz-feedback-text');
+
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIdx === data.correct) {
+                quizScore++;
+                selectedBtn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-base sm:text-lg shadow-sm";
+                feedback.className = "mt-6 p-5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-base fade-in";
+                fIcon.textContent = "✅";
+                fTitle.textContent = "Správná odpověď!";
+                fText.textContent = data.explanation;
+            } else {
+                selectedBtn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-semibold text-base sm:text-lg";
+                buttons[data.correct].className = "w-full text-left px-5 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-base sm:text-lg ring-2 ring-emerald-200";
+                feedback.className = "mt-6 p-5 rounded-xl border bg-rose-50 border-rose-200 text-rose-900 text-base fade-in";
+                fIcon.textContent = "❌";
+                fTitle.textContent = "Špatná odpověď.";
+                fText.textContent = data.explanation;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = quizIndex === quizData.length - 1 ? "Zobrazit výsledek" : "Další otázka";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizData.length - 1) {
+                quizIndex++;
+                renderQuiz();
+            } else {
+                document.getElementById('quiz-area').classList.add('hidden');
+                document.getElementById('quiz-end').classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = quizScore;
+                const emoji = document.getElementById('quiz-end-emoji');
+                const msg = document.getElementById('quiz-final-msg');
+
+                if (quizScore >= 9) {
+                    emoji.textContent = "🏆";
+                    msg.textContent = "Parádní výsledek! Na přijímačkách tě přechodníky rozhodně nezaskočí.";
+                } else if (quizScore >= 6) {
+                    emoji.textContent = "👍";
+                    msg.textContent = "Dobrá práce! Základy umíš skvěle, zkus si jen pohlídat shodu s podmětem.";
+                } else {
+                    emoji.textContent = "📚";
+                    msg.textContent = "Doporučujeme projít si ještě jednou Tahák a dát si kvíz znovu. Půjde to!";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('quiz-end').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // Inicializace po načtení stránky
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPoznavacka();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
