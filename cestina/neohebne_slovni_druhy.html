@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neohebné slovní druhy – příprava na přijímačky (9. třída)</title>
+    <!-- Tailwind CSS pro moderní responzivní design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Jemné animace pro přechody mezi záložkami a zpětnou vazbu */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .choice-btn {
+            transition: all 0.15s ease;
+        }
+        .choice-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Horní hlavička a navigace -->
+    <header class="bg-gradient-to-r from-indigo-900 via-blue-800 to-teal-700 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-teal-400/20 text-teal-200 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-teal-300/30">
+                            Čeština · 9. třída · Cermat
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                        Neohebné slovní druhy <span class="text-teal-300 font-semibold">na přijímačky</span>
+                    </h1>
+                </div>
+
+                <!-- 3 přehledné záložky -->
+                <nav class="flex bg-white/10 backdrop-blur-sm p-1 rounded-xl border border-white/15 w-full md:w-auto" role="tablist">
+                    <button onclick="switchTab('tahak')" id="tab-tahak" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-indigo-900 shadow-sm">
+                        1. Tahák a chytáky
+                    </button>
+                    <button onclick="switchTab('poznavacka')" id="tab-poznavacka" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-white hover:bg-white/15">
+                        2. Poznávačka
+                    </button>
+                    <button onclick="switchTab('kviz')" id="tab-kviz" class="tab-btn flex-1 md:flex-none px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-white hover:bg-white/15">
+                        3. Kvíz (Cermat)
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hlavní obsah -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ========================================== -->
+        <!-- ZÁLOŽKA 1: TAHÁK A CHYTÁKY                 -->
+        <!-- ========================================== -->
+        <section id="section-tahak" class="fade-in space-y-6">
+
+            <!-- Přehled všech 5 neohebných slovních druhů -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="flex h-10 px-2.5 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 font-extrabold text-sm">
+                        6.–10.
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Přehled neohebných slovních druhů (6.–10.)</h2>
+                        <p class="text-slate-500 text-sm sm:text-base">Neskloňují se ani se nečasují – jejich tvar se ve větě nemění (výjimkou je stupňování příslovcí).</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex flex-col">
+                        <span class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider">6. druh</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Příslovce</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-grow">Vyjadřují bližší okolnosti dějů, vlastností i jiných příslovcí.</p>
+                        <p class="text-xs font-semibold text-indigo-800 mt-3 pt-2 border-t border-indigo-200/70">doma, včera, rychle, velmi, proto</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex flex-col">
+                        <span class="text-xs font-extrabold text-blue-700 uppercase tracking-wider">7. druh</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Předložky</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-grow">Pojí se s podstatným jménem či zájmenem v určitém pádě.</p>
+                        <p class="text-xs font-semibold text-blue-800 mt-3 pt-2 border-t border-blue-200/70">v, na, do, u, kolem, během, díky</p>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 flex flex-col">
+                        <span class="text-xs font-extrabold text-teal-700 uppercase tracking-wider">8. druh</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Spojky</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-grow">Spojují větné členy nebo věty v souvětí.</p>
+                        <p class="text-xs font-semibold text-teal-800 mt-3 pt-2 border-t border-teal-200/70">a, i, ale, protože, že, aby, když</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col">
+                        <span class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">9. druh</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Částice</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-grow">Uvozují přací/rozkazovací věty nebo vyjadřují postoj mluvčího.</p>
+                        <p class="text-xs font-semibold text-amber-800 mt-3 pt-2 border-t border-amber-200/70">ať, kéž, asi, jistě, prý, bohužel</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-col">
+                        <span class="text-xs font-extrabold text-rose-700 uppercase tracking-wider">10. druh</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Citoslovce</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-grow">Vyjadřují pocity, nálady nebo napodobují zvuky.</p>
+                        <p class="text-xs font-semibold text-rose-800 mt-3 pt-2 border-t border-rose-200/70">au, hurá, haf, žbluňk, bác, fuj</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Karta: Vše důležité o příslovcích -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-indigo-200 p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-indigo-100 text-indigo-800 font-extrabold text-xs uppercase px-3 py-1.5 rounded-lg border border-indigo-200">6. slovní druh</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Vše důležité o příslovcích</h2>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-400">Kompletní přehled</span>
+                </div>
+
+                <!-- Co vyjadřují + Funkce a závislost ve větě -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4 space-y-2">
+                        <h3 class="font-bold text-indigo-950">Co vyjadřují?</h3>
+                        <p class="text-sm text-slate-700">Bližší okolnosti:</p>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                            <li><strong>dějů</strong> – běžel <span class="text-indigo-700 font-semibold">rychle</span></li>
+                            <li><strong>vlastností</strong> – <span class="text-indigo-700 font-semibold">velmi</span> hezký</li>
+                            <li><strong>jiných příslovcí</strong> – <span class="text-indigo-700 font-semibold">moc</span> často</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <h3 class="font-bold text-slate-900">Funkce a závislost ve větě</h3>
+                        <p class="text-sm text-slate-700">
+                            Ve větě tvoří <strong class="text-indigo-700">příslovečné určení (PU)</strong>.
+                        </p>
+                        <p class="text-sm text-slate-700">
+                            <strong>Závisí na:</strong> slovese (<em>čte nahlas</em>), přídavném jménu (<em>velmi milý</em>) nebo na jiném příslovci (<em>příliš brzy</em>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 6 druhů příslovcí -->
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">6 druhů příslovcí</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <span class="font-bold text-indigo-700">1. Místa</span>
+                            <p class="text-xs text-slate-500 mt-0.5">kde? kam? kudy? odkud?</p>
+                            <p class="font-medium text-slate-800 mt-1.5">doma, venku, sem, tudy, zezadu</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <span class="font-bold text-indigo-700">2. Času</span>
+                            <p class="text-xs text-slate-500 mt-0.5">kdy? odkdy? dokdy? jak dlouho?</p>
+                            <p class="font-medium text-slate-800 mt-1.5">včera, zítra, brzy, stále, navždy</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <span class="font-bold text-indigo-700">3. Způsobu</span>
+                            <p class="text-xs text-slate-500 mt-0.5">jak? jakým způsobem?</p>
+                            <p class="font-medium text-slate-800 mt-1.5">rychle, dobře, tiše, česky, pěšky</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <span class="font-bold text-indigo-700">4. Míry</span>
+                            <p class="text-xs text-slate-500 mt-0.5">jak moc? do jaké míry? kolik?</p>
+                            <p class="font-medium text-slate-800 mt-1.5">velmi, hodně, málo, zcela, úplně</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <span class="font-bold text-indigo-700">5. Příčiny</span>
+                            <p class="text-xs text-slate-500 mt-0.5">proč? z jaké příčiny?</p>
+                            <p class="font-medium text-slate-800 mt-1.5">proto, omylem, hlady, bezděčně</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <span class="font-bold text-indigo-700">6. Účelu</span>
+                            <p class="text-xs text-slate-500 mt-0.5">za jakým účelem? proč?</p>
+                            <p class="font-medium text-slate-800 mt-1.5">naschvál, schválně, nadarmo, marně</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stupňování příslovcí -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-3">
+                    <h3 class="font-bold text-amber-950 text-base sm:text-lg">Stupňování příslovcí (způsobu a míry)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white rounded-xl p-4 border border-amber-200">
+                            <p class="font-bold text-slate-900 mb-1">Pravidelné stupňování</p>
+                            <p class="text-slate-600">Přípony <strong>-eji / -ěji</strong> nebo <strong>-ji</strong> (3. stupeň má předponu <strong>nej-</strong>):</p>
+                            <ul class="mt-2 space-y-1 text-slate-700">
+                                <li>rychle – <strong>rychleji</strong> – <strong>nejrychleji</strong></li>
+                                <li>snadno – <strong>snadněji</strong> – <strong>nejsnadněji</strong></li>
+                                <li>tiše – <strong>tišeji</strong> – <strong>nejtišeji</strong></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 border border-amber-200">
+                            <p class="font-bold text-slate-900 mb-1">Nepravidelné stupňování (znát nazpaměť!)</p>
+                            <ul class="mt-2 space-y-1 text-slate-700 font-medium">
+                                <li>dobře – <strong class="text-indigo-700">lépe</strong> – <strong class="text-indigo-700">nejlépe</strong></li>
+                                <li>špatně / zle – <strong class="text-indigo-700">hůře</strong> – <strong class="text-indigo-700">nejhůře</strong></li>
+                                <li>málo – <strong class="text-indigo-700">méně</strong> – <strong class="text-indigo-700">nejméně</strong></li>
+                                <li>mnoho – <strong class="text-indigo-700">více</strong> – <strong class="text-indigo-700">nejvíce</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-amber-900">
+                        <strong>💡 Pravopis -e / -ě:</strong> po <em>d, t, n</em> píšeme <strong>-ě</strong> (<em>skromně, pěkně, snadněji</em>), po <em>b, p, v, f</em> píšeme <strong>-ě</strong> (<em>hloupě, zdravě, mileji</em>), po <em>m</em> píšeme <strong>-ě</strong> (<em>-mně: rozumně, příjemně</em>), po obojetných a ostatních píšeme <strong>-e</strong> (<em>rychle, tiše, vesele</em>).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dvě srovnávací karty: Předložky + Spojka vs. spojovací výraz -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- Karta: Vlastní vs. nevlastní předložky -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-blue-200 p-6 flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold uppercase px-2.5 py-1 rounded-full">7. slovní druh</span>
+                        <span class="text-xs font-semibold text-slate-400">Předložky</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Vlastní vs. nevlastní předložky</h3>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4">
+                            <p class="font-bold text-blue-900 mb-1">Vlastní (původní)</p>
+                            <p>Fungují <strong>pouze jako předložky</strong>, nemohou být jiným slovním druhem.</p>
+                            <p class="font-mono text-blue-800 font-semibold mt-2">na, do, v, s, z, od, přes, pro, u, nad, pod, bez</p>
+                        </div>
+                        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
+                            <p class="font-bold text-indigo-900 mb-1">Nevlastní (původně jiný slovní druh)</p>
+                            <ul class="space-y-1.5 mt-1.5">
+                                <li>• <strong>Z podstatných jmen:</strong> <span class="font-mono font-semibold text-indigo-800">během, díky, vlivem, vinou, následkem</span></li>
+                                <li>• <strong>Z příslovcí:</strong> <span class="font-mono font-semibold text-indigo-800">kolem, vedle, mimo, blízko, uprostřed, naproti</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karta: Spojka vs. spojovací výraz -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-teal-200 p-6 flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="bg-teal-100 text-teal-800 text-xs font-bold uppercase px-2.5 py-1 rounded-full">8. slovní druh</span>
+                        <span class="text-xs font-semibold text-slate-400">Častý chyták</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Spojka vs. spojovací výraz</h3>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <div class="bg-teal-50/70 border border-teal-100 rounded-xl p-4 space-y-3">
+                            <div>
+                                <p class="font-bold text-teal-900 mb-1">1. Spojky souřadicí</p>
+                                <p class="text-slate-600 mb-2">Spojují <strong>rovnocenné věty</strong> nebo větné členy. Podle významu rozlišujeme <strong>6 poměrů</strong>:</p>
+                                <ul class="space-y-1.5 text-xs sm:text-sm bg-white/80 rounded-lg p-3 border border-teal-100">
+                                    <li>• <strong>slučovací:</strong> <em>a, i, ani, nebo, jak – tak</em></li>
+                                    <li>• <strong>stupňovací:</strong> <em>ba, dokonce, nejen – ale i</em></li>
+                                    <li>• <strong>odporovací:</strong> <em>ale, avšak, však, jenže, nýbrž</em></li>
+                                    <li>• <strong>vylučovací:</strong> <em>nebo, buď – nebo, či</em></li>
+                                    <li>• <strong>příčinný:</strong> <em>neboť, vždyť, totiž</em></li>
+                                    <li>• <strong>důsledkový:</strong> <em>proto, tedy, tudíž, a tak</em></li>
+                                </ul>
+                            </div>
+                            <div class="pt-2 border-t border-teal-200/60">
+                                <p class="font-bold text-teal-900 mb-1">2. Spojky podřadicí</p>
+                                <p class="text-slate-600">Připojují <strong>vedlejší větu</strong> k řídící, např. <em>že, aby, když, protože, pokud, jestliže, ačkoliv</em>.</p>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                            <p class="font-bold text-emerald-900 mb-1">Spojovací výraz (širší pojem!)</p>
+                            <p>Zahrnuje vše, co může spojovat věty v souvětí:</p>
+                            <ol class="list-decimal list-inside mt-1.5 space-y-1">
+                                <li><strong>Spojky</strong> (<em>a, ale, že, protože…</em>)</li>
+                                <li><strong>Vztažná zájmena</strong> (<em>který, jenž, kdo, co</em>)</li>
+                                <li><strong>Vztažná příslovce</strong> (<em>kde, kdy, kam, jak, proč</em>)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Karta: Největší přijímačkové chytáky -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">⚠️</span>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-amber-950">Největší přijímačkové chytáky</h3>
+                        <p class="text-sm text-amber-900/80">Stejné slovo může být pokaždé jiným slovním druhem – rozhoduje <strong>význam ve větě</strong>!</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <!-- Příslovce vs. předložka -->
+                    <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2.5">
+                        <h4 class="font-bold text-slate-900">Příslovce × Předložka</h4>
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-2.5">
+                            <p>„Prošel <strong class="underline decoration-indigo-500">kolem</strong>.“</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-indigo-700 uppercase">Příslovce (stojí samo)</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-2.5">
+                            <p>„Prošel <strong class="underline decoration-blue-500">kolem</strong> <em>domu</em>.“</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-blue-700 uppercase">Předložka (+ 2. pád)</span>
+                        </div>
+                    </div>
+
+                    <!-- Příslovce vs. částice -->
+                    <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2.5">
+                        <h4 class="font-bold text-slate-900">Příslovce × Částice</h4>
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-2.5">
+                            <p>„Mluvil <strong class="underline decoration-indigo-500">jistě</strong>.“</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-indigo-700 uppercase">Příslovce (jak?)</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                            <p>„<strong class="underline decoration-amber-500">Jistě</strong> přijde.“</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-amber-800 uppercase">Částice (postoj, jistota)</span>
+                        </div>
+                    </div>
+
+                    <!-- Spojka vs. částice -->
+                    <div class="bg-white rounded-xl p-4 border border-amber-200 space-y-2.5">
+                        <h4 class="font-bold text-slate-900">Spojka × Částice</h4>
+                        <div class="bg-teal-50 border border-teal-100 rounded-lg p-2.5">
+                            <p>„Chtěl, <strong class="underline decoration-teal-500">ať</strong> přijdeš.“</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-teal-700 uppercase">Spojka (v souvětí)</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                            <p>„<strong class="underline decoration-amber-500">Ať</strong> už je léto!“</p>
+                            <span class="inline-block mt-1 text-xs font-bold text-amber-800 uppercase">Částice (začátek věty)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Karta: Citoslovce -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-rose-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-rose-100 text-rose-800 text-xs font-bold uppercase px-2.5 py-1 rounded-full">10. slovní druh</span>
+                        <h3 class="text-xl font-bold text-slate-900">Citoslovce</h3>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600">
+                        Dělí se na <strong>zvukomalebná</strong> (<em>bác, žbluňk, haf</em>) a <strong>náladová / citová</strong> (<em>ach, fuj, hurá</em>).
+                    </p>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-sm shrink-0 md:max-w-sm">
+                    <p class="font-bold text-rose-900 mb-1">Pozor u větného rozboru!</p>
+                    <p class="text-slate-700">Citoslovce může ve větě zastupovat <strong>přísudek</strong>:</p>
+                    <p class="mt-2 font-semibold text-slate-900 bg-white px-3 py-2 rounded-lg border border-rose-200">
+                        „Žába <strong class="text-rose-600 underline decoration-rose-400 decoration-2">žbluňk</strong> do vody.“
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tlačítko pro přechod na procvičování -->
+            <div class="flex justify-center pt-2">
+                <button onclick="switchTab('poznavacka')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-lg">
+                    Jdu na poznávačku ve větách
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- ZÁLOŽKA 2: POZNÁVAČKA VE VĚTÁCH            -->
+        <!-- ========================================== -->
+        <section id="section-poznavacka" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+
+                <!-- Horní lišta s postupem a skóre -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Poznávačka ve větách</h2>
+                        <p class="text-slate-500 text-sm sm:text-base mt-1">Urči správný slovní druh pro zvýrazněné slovo ve větě.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-slate-100 text-slate-700 font-semibold px-3.5 py-2 rounded-xl text-sm">
+                            Věta <span id="poz-current" class="font-bold text-indigo-700">1</span> / <span id="poz-total">12</span>
+                        </span>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold px-3.5 py-2 rounded-xl text-sm">
+                            Skóre: <span id="poz-score" class="font-bold">0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Herní plocha -->
+                <div id="poz-game-area" class="py-8 sm:py-10 space-y-8">
+                    <!-- Karta s větou -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 sm:p-8 text-center">
+                        <p id="poz-sentence" class="text-xl sm:text-3xl font-semibold text-slate-800 leading-relaxed">
+                            <!-- Věta se vloží přes JS -->
+                        </p>
+                    </div>
+
+                    <!-- 5 tlačítek slovních druhů -->
+                    <div id="poz-buttons" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <button onclick="checkPoznavacka('Příslovce', this)" class="choice-btn px-4 py-3.5 rounded-xl bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 font-bold text-slate-800 shadow-sm cursor-pointer">
+                            Příslovce
+                        </button>
+                        <button onclick="checkPoznavacka('Předložka', this)" class="choice-btn px-4 py-3.5 rounded-xl bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 font-bold text-slate-800 shadow-sm cursor-pointer">
+                            Předložka
+                        </button>
+                        <button onclick="checkPoznavacka('Spojka', this)" class="choice-btn px-4 py-3.5 rounded-xl bg-white hover:bg-teal-50 border-2 border-slate-200 hover:border-teal-400 font-bold text-slate-800 shadow-sm cursor-pointer">
+                            Spojka
+                        </button>
+                        <button onclick="checkPoznavacka('Částice', this)" class="choice-btn px-4 py-3.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 font-bold text-slate-800 shadow-sm cursor-pointer">
+                            Částice
+                        </button>
+                        <button onclick="checkPoznavacka('Citoslovce', this)" class="choice-btn col-span-2 sm:col-span-1 px-4 py-3.5 rounded-xl bg-white hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-400 font-bold text-slate-800 shadow-sm cursor-pointer">
+                            Citoslovce
+                        </button>
+                    </div>
+
+                    <!-- Zpětná vazba -->
+                    <div id="poz-feedback" class="hidden p-5 rounded-xl border text-base fade-in max-w-2xl mx-auto">
+                        <div class="flex items-start gap-3">
+                            <span id="poz-feedback-icon" class="text-2xl leading-none mt-0.5"></span>
+                            <div>
+                                <p id="poz-feedback-title" class="font-bold"></p>
+                                <p id="poz-feedback-text" class="mt-1 text-slate-700"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tlačítko další věta -->
+                    <div class="flex justify-center">
+                        <button id="poz-next-btn" onclick="nextPoznavacka()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-3 rounded-xl shadow-md transition-all flex items-center gap-2">
+                            Další věta
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Závěrečná obrazovka poznávačky -->
+                <div id="poz-end" class="hidden py-10 text-center space-y-5 fade-in">
+                    <div class="text-5xl">🎉</div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Poznávačka dokončena!</h3>
+                    <p class="text-lg text-slate-600">
+                        Získal(a) jsi <strong id="poz-final-score" class="text-indigo-700 text-2xl">0</strong> z <strong id="poz-final-total">12</strong> bodů.
+                    </p>
+                    <p id="poz-final-msg" class="text-slate-500 max-w-md mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-4">
+                        <button onclick="resetPoznavacka()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3 rounded-xl transition-all">
+                            Zkusit znovu
+                        </button>
+                        <button onclick="switchTab('kviz')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all">
+                            Přejít na Kvíz (Cermat)
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- ZÁLOŽKA 3: PŘIJÍMAČKOVÝ KVÍZ (CERMAT STYL) -->
+        <!-- ========================================== -->
+        <section id="section-kviz" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+
+                <!-- Horní lišta s progress barem -->
+                <div class="space-y-4 pb-6 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Přijímačkový kvíz (Cermat styl)</h2>
+                            <p class="text-slate-500 text-sm sm:text-base mt-1">10 testových otázek zaměřených na nejčastější chytáky z přijímaček.</p>
+                        </div>
+                        <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold px-3.5 py-2 rounded-xl text-sm">
+                            Otázka <span id="quiz-current" class="font-bold">1</span> / 10
+                        </span>
+                    </div>
+                    <!-- Progress bar -->
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-indigo-500 to-teal-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Oblast otázky -->
+                <div id="quiz-area" class="py-6 sm:py-8">
+                    <h3 id="quiz-question" class="text-lg sm:text-2xl font-bold text-slate-900 mb-6 leading-snug">
+                        <!-- Text otázky -->
+                    </h3>
+
+                    <!-- Možnosti A-D -->
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                        <!-- Možnosti se vygenerují přes JS -->
+                    </div>
+
+                    <!-- Zpětná vazba -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-5 rounded-xl border text-base fade-in">
+                        <div class="flex items-start gap-3">
+                            <span id="quiz-feedback-icon" class="text-2xl leading-none mt-0.5"></span>
+                            <div>
+                                <p id="quiz-feedback-title" class="font-bold"></p>
+                                <p id="quiz-feedback-text" class="mt-1 text-slate-700"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tlačítko další otázka -->
+                    <div class="mt-8 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-7 py-3 rounded-xl shadow-md transition-all flex items-center gap-2">
+                            Další otázka
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Závěrečné vyhodnocení kvízu -->
+                <div id="quiz-end" class="hidden py-10 text-center space-y-5 fade-in">
+                    <div id="quiz-end-emoji" class="text-6xl">🏆</div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Výsledek kvízu</h3>
+                    <div class="inline-flex items-baseline gap-2 bg-indigo-50 border border-indigo-200 px-6 py-4 rounded-2xl">
+                        <span id="quiz-final-score" class="text-4xl font-extrabold text-indigo-700">0</span>
+                        <span class="text-xl font-semibold text-slate-500">/ 10 bodů</span>
+                    </div>
+                    <p id="quiz-final-msg" class="text-slate-600 text-lg max-w-lg mx-auto"></p>
+                    <div class="pt-4">
+                        <button onclick="resetQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-lg">
+                            Zkusit znovu
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="text-center py-6 text-sm text-slate-400 border-t border-slate-200 bg-white mt-auto">
+        Interaktivní pomůcka pro 9. třídu ZŠ · Neohebné slovní druhy k přijímacím zkouškám (Cermat)
+    </footer>
+
+    <!-- JAVASCRIPT LOGIKA -->
+    <script>
+        // ==========================================
+        // 1. PŘEPÍNÁNÍ ZÁLOŽEK
+        // ==========================================
+        function switchTab(tabName) {
+            const tabs = ['tahak', 'poznavacka', 'kviz'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    btn.classList.add('bg-white', 'text-indigo-900', 'shadow-sm');
+                    btn.classList.remove('text-white', 'hover:bg-white/15');
+                } else {
+                    section.classList.add('hidden');
+                    btn.classList.remove('bg-white', 'text-indigo-900', 'shadow-sm');
+                    btn.classList.add('text-white', 'hover:bg-white/15');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 2. DATA A LOGIKA PRO POZNÁVAČKU (12 VĚT)
+        // ==========================================
+        const poznavackaData = [
+            {
+                before: "Auto rychle projelo ",
+                target: "kolem",
+                after: ".",
+                answer: "Příslovce",
+                explanation: "Za slovem „kolem“ nestojí žádné podstatné jméno ani zájmeno v určitém pádě – určuje sloveso (kde/kudy projelo? kolem)."
+            },
+            {
+                before: "Každé ráno běhám ",
+                target: "kolem",
+                after: " místního parku.",
+                answer: "Předložka",
+                explanation: "Slovo „kolem“ se pojí s 2. pádem (kolem koho/čeho? parku). Je to nevlastní předložka."
+            },
+            {
+                before: "Zápas jsme vyhráli ",
+                target: "díky",
+                after: " skvělému výkonu brankáře.",
+                answer: "Předložka",
+                explanation: "„díky“ zde funguje jako nevlastní předložka vzniklá z podstatného jména a pojí se s 3. pádem."
+            },
+            {
+                before: "Míč proletěl těsně ",
+                target: "mimo",
+                after: ".",
+                answer: "Příslovce",
+                explanation: "Za slovem „mimo“ nestojí pádová vazba (kam proletěl? mimo), proto je to příslovce."
+            },
+            {
+                before: "Bydlí ",
+                target: "vedle",
+                after: " našeho nového domu.",
+                answer: "Předložka",
+                explanation: "„vedle“ se pojí s 2. pádem (vedle koho/čeho? domu) – jde o nevlastní předložku."
+            },
+            {
+                before: "Všichni se dívali na bratra, který seděl ",
+                target: "vedle",
+                after: ".",
+                answer: "Příslovce",
+                explanation: "Slovo „vedle“ stojí samostatně a určuje místo děje (kde seděl? vedle)."
+            },
+            {
+                before: "Ředitel před celou třídou mluvil ",
+                target: "jistě",
+                after: " a klidně.",
+                answer: "Příslovce",
+                explanation: "Rozvíjí sloveso „mluvil“ (jak mluvil? jistě), proto je to příslovce způsobu."
+            },
+            {
+                before: "",
+                target: "Jistě",
+                after: " dneska ještě stihneme vlak.",
+                answer: "Částice",
+                explanation: "Slovo „Jistě“ vyjadřuje postoj mluvčího (jeho přesvědčení, jistotu) – je to částice."
+            },
+            {
+                before: "Maminka nám připomněla, ",
+                target: "že",
+                after: " máme večer uklidit stůl.",
+                answer: "Spojka",
+                explanation: "„že“ spojuje větu hlavní a vedlejší v souvětí – jde o podřadicí spojku."
+            },
+            {
+                before: "",
+                target: "Že",
+                after: " jsme si to ale užili!",
+                answer: "Částice",
+                explanation: "„Že“ stojí na začátku samostatné zvolací věty a nic nespojuje – je to částice."
+            },
+            {
+                before: "",
+                target: "Ať",
+                after: " už konečně začne léto!",
+                answer: "Částice",
+                explanation: "„Ať“ uvozuje samostatnou přací větu, proto je to částice."
+            },
+            {
+                before: "Vylekaná žába ",
+                target: "žbluňk",
+                after: " rovnou do rybníka.",
+                answer: "Citoslovce",
+                explanation: "„žbluňk“ je zvukomalebné citoslovce, které zde navíc zastupuje přísudek (místo slovesa skočila)."
+            }
+        ];
+
+        let pozIndex = 0;
+        let pozScore = 0;
+        let pozAnswered = false;
+
+        function renderPoznavacka() {
+            const data = poznavackaData[pozIndex];
+            document.getElementById('poz-current').textContent = pozIndex + 1;
+            document.getElementById('poz-total').textContent = poznavackaData.length;
+            document.getElementById('poz-score').textContent = pozScore;
+
+            const sentenceEl = document.getElementById('poz-sentence');
+            sentenceEl.innerHTML = `${data.before}<span class="inline-block bg-indigo-100 text-indigo-800 font-extrabold px-2.5 py-0.5 rounded-lg border-2 border-indigo-300 mx-0.5">${data.target}</span>${data.after}`;
+
+            const buttons = document.getElementById('poz-buttons').querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                const isLast = btn.textContent.trim() === 'Citoslovce';
+                btn.className = `choice-btn ${isLast ? 'col-span-2 sm:col-span-1 ' : ''}px-4 py-3.5 rounded-xl bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 font-bold text-slate-800 shadow-sm cursor-pointer`;
+            });
+
+            document.getElementById('poz-feedback').classList.add('hidden');
+            document.getElementById('poz-next-btn').classList.add('hidden');
+            pozAnswered = false;
+        }
+
+        function checkPoznavacka(selectedType, clickedBtn) {
+            if (pozAnswered) return;
+            pozAnswered = true;
+
+            const data = poznavackaData[pozIndex];
+            const buttons = document.getElementById('poz-buttons').querySelectorAll('button');
+            const feedback = document.getElementById('poz-feedback');
+            const fIcon = document.getElementById('poz-feedback-icon');
+            const fTitle = document.getElementById('poz-feedback-title');
+            const fText = document.getElementById('poz-feedback-text');
+
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedType === data.answer;
+            if (isCorrect) {
+                pozScore++;
+                document.getElementById('poz-score').textContent = pozScore;
+                clickedBtn.className = clickedBtn.className.replace('bg-white', 'bg-emerald-500').replace('text-slate-800', 'text-white').replace('border-slate-200', 'border-emerald-600');
+                feedback.className = "p-5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-base fade-in max-w-2xl mx-auto";
+                fIcon.textContent = "✅";
+                fTitle.textContent = `Výborně! Je to ${data.answer.toLowerCase()}.`;
+                fText.textContent = data.explanation;
+            } else {
+                clickedBtn.className = clickedBtn.className.replace('bg-white', 'bg-rose-500').replace('text-slate-800', 'text-white').replace('border-slate-200', 'border-rose-600');
+                buttons.forEach(b => {
+                    if (b.textContent.trim() === data.answer) {
+                        b.className = b.className.replace('bg-white', 'bg-emerald-100').replace('text-slate-800', 'text-emerald-900').replace('border-slate-200', 'border-emerald-500') + ' ring-2 ring-emerald-300';
+                    }
+                });
+                feedback.className = "p-5 rounded-xl border bg-rose-50 border-rose-200 text-rose-900 text-base fade-in max-w-2xl mx-auto";
+                fIcon.textContent = "❌";
+                fTitle.textContent = `Škoda, správně je: ${data.answer}.`;
+                fText.textContent = data.explanation;
+            }
+
+            const nextBtn = document.getElementById('poz-next-btn');
+            nextBtn.textContent = pozIndex === poznavackaData.length - 1 ? "Zobrazit výsledek" : "Další věta";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextPoznavacka() {
+            if (pozIndex < poznavackaData.length - 1) {
+                pozIndex++;
+                renderPoznavacka();
+            } else {
+                document.getElementById('poz-game-area').classList.add('hidden');
+                document.getElementById('poz-end').classList.remove('hidden');
+                document.getElementById('poz-final-score').textContent = pozScore;
+                document.getElementById('poz-final-total').textContent = poznavackaData.length;
+                const msg = document.getElementById('poz-final-msg');
+                if (pozScore >= 10) msg.textContent = "Skvělá práce! Přechody mezi neohebnými slovními druhy zvládáš naprosto s přehledem.";
+                else if (pozScore >= 7) msg.textContent = "Dobrá práce! Ještě si projdi chytáky v Taháku a půjdeš k přijímačkám s jistotou.";
+                else msg.textContent = "Nevadí, mrkni na Tahák a zkus poznávačku znovu. Bude to lepší!";
+            }
+        }
+
+        function resetPoznavacka() {
+            pozIndex = 0;
+            pozScore = 0;
+            document.getElementById('poz-game-area').classList.remove('hidden');
+            document.getElementById('poz-end').classList.add('hidden');
+            renderPoznavacka();
+        }
+
+        // ==========================================
+        // 3. DATA A LOGIKA PRO KVÍZ (10 OTÁZEK)
+        // ==========================================
+        const quizData = [
+            {
+                q: "Ve které větě je použita NEVLASTNÍ předložka?",
+                options: [
+                    "A) Položil sešit na lavici.",
+                    "B) Sešli jsme se u zastávky.",
+                    "C) Během prázdnin jsme hodně cestovali.",
+                    "D) Bez tvé pomoci bych to nestihl."
+                ],
+                correct: 2,
+                explanation: "Slovo „během“ vzniklo z podstatného jména (běh), proto je to nevlastní předložka. Předložky na, u, bez jsou vlastní."
+            },
+            {
+                q: "Které z následujících slov je spojovacím výrazem, ale NENÍ spojkou?",
+                options: [
+                    "A) protože",
+                    "B) který",
+                    "C) neboť",
+                    "D) aby"
+                ],
+                correct: 1,
+                explanation: "„který“ je vztažné zájmeno – je to spojovací výraz (spojuje věty v souvětí), ale nikoli spojka. Ostatní možnosti jsou spojky."
+            },
+            {
+                q: "Který tvar je 2. stupněm příslovce „dobře“?",
+                options: [
+                    "A) dobřejí",
+                    "B) lepší",
+                    "C) lépe",
+                    "D) nejlépe"
+                ],
+                correct: 2,
+                explanation: "Příslovce „dobře“ se stupňuje nepravidelně: dobře – lépe – nejlépe. („lepší“ je přídavné jméno.)"
+            },
+            {
+                q: "Určete druh podtrženého příslovce ve větě: ‚Byl <u class=\"decoration-indigo-500 decoration-2 underline-offset-4 font-extrabold text-indigo-800\">velmi</u> unavený.‘",
+                options: [
+                    "A) Příslovce způsobu",
+                    "B) Příslovce míry",
+                    "C) Příslovce času",
+                    "D) Příslovce příčiny"
+                ],
+                correct: 1,
+                explanation: "Ptáme se „jak moc? / do jaké míry?“ byl unavený. Slovo „velmi“ vyjadřuje míru vlastnosti (závisí na přídavném jménu unavený), proto jde o příslovce míry."
+            },
+            {
+                q: "Ve které větě je slovo „jistě“ ČÁSTICÍ (nikoli příslovcem)?",
+                options: [
+                    "A) Odpovídal na otázky velmi jistě.",
+                    "B) Kráčel jistě po úzké lávce.",
+                    "C) Jistě na to přišel sám.",
+                    "D) Zpívala tu píseň jistě a čistě."
+                ],
+                correct: 2,
+                explanation: "Ve větě C vyjadřuje „Jistě“ postoj mluvčího (přesvědčení, pravděpodobnost) – je to částice. V ostatních větách rozvíjí sloveso (jak?)."
+            },
+            {
+                q: "Ve které větě je slovo „mimo“ PŘÍSLOVCEM?",
+                options: [
+                    "A) Bydlí mimo centrum města.",
+                    "B) Střela proletěla těsně mimo.",
+                    "C) Mimo tebe tam nikdo nepřišel.",
+                    "D) Mimo jiné se mluvilo o výletu."
+                ],
+                correct: 1,
+                explanation: "Ve větě B za slovem „mimo“ nestojí podstatné jméno ani zájmeno – je to příslovce."
+            },
+            {
+                q: "Ve které větě plní citoslovce funkci PŘÍSUDKU?",
+                options: [
+                    "A) Au, to opravdu hodně bolelo!",
+                    "B) Hurá, zítra nejdeme do školy!",
+                    "C) Kočka hop ze zdi přímo do trávy.",
+                    "D) Fuj, tady je ale nepořádek!"
+                ],
+                correct: 2,
+                explanation: "Ve větě C zastupuje citoslovce „hop“ sloveso (skočila) a plní tak funkci přísudku."
+            },
+            {
+                q: "Která věta obsahuje PODŘADICÍ spojku?",
+                options: [
+                    "A) Půjdeme do kina, nebo zůstaneme doma.",
+                    "B) Chtěl přijít, ale zmeškal autobus.",
+                    "C) Přijdeme včas, protože jsme vyrazili brzy.",
+                    "D) Učil se celý týden, a proto test zvládl."
+                ],
+                correct: 2,
+                explanation: "Spojka „protože“ uvozuje vedlejší větu příčinnou – je to podřadicí spojka. Spojky nebo, ale, a proto jsou souřadicí."
+            },
+            {
+                q: "Na kterém slovním druhu může záviset příslovce ve větě?",
+                options: [
+                    "A) pouze na slovese",
+                    "B) pouze na podstatném jménu",
+                    "C) na slovese, přídavném jménu nebo jiném příslovci",
+                    "D) na předložce nebo spojce"
+                ],
+                correct: 2,
+                explanation: "Příslovce vyjadřují okolnosti dějů (sloveso: běžel rychle), vlastností (přídavné jméno: velmi hezký) i jiných příslovcí (moc často)."
+            },
+            {
+                q: "Ve které větě jsou slova „kolem“ i „uprostřed“ PŘEDLOŽKAMI?",
+                options: [
+                    "A) Prošel kolem a posadil se uprostřed.",
+                    "B) Stál uprostřed náměstí a díval se kolem.",
+                    "C) Běhal kolem stolu, který stál uprostřed pokoje.",
+                    "D) Uprostřed se udělala díra a všichni stáli kolem."
+                ],
+                correct: 2,
+                explanation: "Ve větě C stojí za oběma slovy podstatná jména v 2. pádě (kolem stolu, uprostřed pokoje), proto jsou obě nevlastními předložkami."
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuiz() {
+            const data = quizData[quizIndex];
+            document.getElementById('quiz-current').textContent = quizIndex + 1;
+            document.getElementById('quiz-progress').style.width = `${((quizIndex + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').innerHTML = data.q;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 font-medium text-slate-800 transition-all cursor-pointer text-base sm:text-lg";
+                btn.onclick = () => checkQuiz(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            quizAnswered = false;
+        }
+
+        function checkQuiz(selectedIdx, selectedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const data = quizData[quizIndex];
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+            const feedback = document.getElementById('quiz-feedback');
+            const fIcon = document.getElementById('quiz-feedback-icon');
+            const fTitle = document.getElementById('quiz-feedback-title');
+            const fText = document.getElementById('quiz-feedback-text');
+
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIdx === data.correct) {
+                quizScore++;
+                selectedBtn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-base sm:text-lg shadow-sm";
+                feedback.className = "mt-6 p-5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-base fade-in";
+                fIcon.textContent = "✅";
+                fTitle.textContent = "Správná odpověď!";
+                fText.textContent = data.explanation;
+            } else {
+                selectedBtn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-semibold text-base sm:text-lg";
+                buttons[data.correct].className = "w-full text-left px-5 py-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-base sm:text-lg ring-2 ring-emerald-200";
+                feedback.className = "mt-6 p-5 rounded-xl border bg-rose-50 border-rose-200 text-rose-900 text-base fade-in";
+                fIcon.textContent = "❌";
+                fTitle.textContent = "Špatná odpověď.";
+                fText.textContent = data.explanation;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = quizIndex === quizData.length - 1 ? "Zobrazit výsledek" : "Další otázka";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizData.length - 1) {
+                quizIndex++;
+                renderQuiz();
+            } else {
+                document.getElementById('quiz-area').classList.add('hidden');
+                document.getElementById('quiz-end').classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = quizScore;
+                const emoji = document.getElementById('quiz-end-emoji');
+                const msg = document.getElementById('quiz-final-msg');
+
+                if (quizScore >= 8) {
+                    emoji.textContent = "🏆";
+                    msg.textContent = "Parádní výsledek! Neohebné slovní druhy tě u přijímaček rozhodně nezaskočí.";
+                } else if (quizScore >= 6) {
+                    emoji.textContent = "👍";
+                    msg.textContent = "Dobrá práce! Základy umíš skvěle, zkus si jen ještě jednou projít rozdíly mezi částicí, příslovcem a spojkou.";
+                } else {
+                    emoji.textContent = "📚";
+                    msg.textContent = "Doporučujeme mrknout na záložku Tahák a chytáky a dát si kvíz ještě jednou. Určitě se zlepšíš!";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('quiz-end').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // Inicializace po načtení stránky
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPoznavacka();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
