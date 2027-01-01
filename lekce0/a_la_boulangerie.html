@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A la boulangerie &amp; En ville</title>
+    <style>
+        /* Barevná paleta: tmavě modrá #1e3a8a, vínově červená #be123c, světlé pozadí #f8fafc */
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-soft: #e0e7ff;
+            --accent: #be123c;
+            --accent-dark: #9f1239;
+            --accent-soft: #ffe4e6;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --success-soft: #dcfce7;
+            --error: #b91c1c;
+            --error-soft: #fee2e2;
+            --radius: 14px;
+            --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: all 0.16s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* Francouzská trikolóra nahoře */
+        .tricolor {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary) 33.33%, #ffffff 33.33%, #ffffff 66.66%, var(--accent) 66.66%, var(--accent) 100%);
+        }
+
+        /* Hlavička a navigace */
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 14px 20px 12px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background-color: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: clamp(1.2rem, 3vw, 1.65rem);
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .audio-badge {
+            font-size: 0.8rem;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        /* Navigační záložky */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary);
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--primary-soft);
+            border-color: var(--primary-soft);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Hlavní obsah */
+        main {
+            flex: 1;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 22px 20px 48px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        .card-box {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: clamp(18px, 3vw, 28px);
+            box-shadow: var(--shadow);
+        }
+
+        .panel-header {
+            margin-bottom: 18px;
+        }
+
+        .panel-header h2 {
+            font-size: 1.38rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .panel-header p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-top: 4px;
+        }
+
+        /* Obecná tlačítka */
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .btn-accent:hover { background-color: var(--accent-dark); }
+
+        .btn-secondary {
+            background-color: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .btn-secondary:hover { background-color: var(--border); }
+
+        /* Toast notifikace */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--text);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 200;
+            display: none;
+        }
+        .toast.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* =========================================
+           1. SLOVÍČKA & FRÁZE
+           ========================================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .filter-btn {
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .vocab-count {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 13px;
+        }
+
+        .vocab-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+        }
+
+        .vocab-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+            transform: translateY(-1px);
+        }
+
+        .vocab-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .vocab-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .tag-places { background: #e0f2fe; color: #075985; }
+        .tag-items { background: #fef3c7; color: #92400e; }
+        .tag-money { background: #dcfce7; color: #166534; }
+        .tag-phrases { background: #ede9fe; color: #5b21b6; }
+
+        .vocab-fr {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.25;
+        }
+
+        .vocab-cz {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .speak-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .speak-btn:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .vocab-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .place-pill {
+            color: var(--primary);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           2. PŘIŘAZOVÁNÍ
+           ========================================= */
+        .match-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .score-badge {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .match-grid { gap: 10px; }
+        }
+
+        .match-col-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .match-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-item {
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: clamp(0.86rem, 2vw, 0.98rem);
+            font-weight: 600;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .match-item.right { background-color: var(--surface); }
+        .match-item:hover:not(.matched) { border-color: var(--primary); }
+        .match-item.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+            color: var(--primary);
+        }
+        .match-item.matched {
+            border-color: var(--success);
+            background-color: var(--success-soft);
+            color: var(--success);
+            cursor: default;
+            opacity: 0.75;
+        }
+        .match-item.wrong {
+            border-color: var(--error);
+            background-color: var(--error-soft);
+            color: var(--error);
+        }
+
+        .status-msg {
+            margin-top: 16px;
+            font-weight: 700;
+            text-align: center;
+            min-height: 24px;
+            font-size: 0.98rem;
+        }
+        .text-success { color: var(--success); }
+        .text-error { color: var(--error); }
+
+        /* =========================================
+           3. DIALOG
+           ========================================= */
+        .dialogue-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .dialogue-block {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: clamp(16px, 3vw, 24px);
+        }
+
+        .dialogue-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dialogue-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .dialogue-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: clamp(0.96rem, 2vw, 1.08rem);
+        }
+
+        .dialogue-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.75;
+        }
+
+        .speaker-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 7px;
+            margin-right: 4px;
+        }
+
+        .speaker-customer {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .speaker-seller {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .blank-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 112px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 9px;
+            border: 2px dashed #94a3b8;
+            background-color: var(--surface);
+            color: var(--muted);
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+
+        .blank-slot.filled {
+            border-style: solid;
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .blank-slot.correct {
+            border-style: solid;
+            border-color: var(--success);
+            background-color: var(--success-soft);
+            color: var(--success);
+        }
+
+        .blank-slot.wrong {
+            border-style: solid;
+            border-color: var(--error);
+            background-color: var(--error-soft);
+            color: var(--error);
+        }
+
+        .bank-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin: 18px 0 8px;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .bank-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            background-color: var(--surface);
+            border: 1.5px solid #cbd5e1;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .bank-btn:hover:not(:disabled) {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .bank-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+            text-decoration: line-through;
+        }
+
+        .actions-bar {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* =========================================
+           4. KVÍZ
+           ========================================= */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .quiz-step {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 10%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question-box {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-question-text {
+            font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: var(--surface);
+        }
+
+        .opt-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background-color: var(--success-soft);
+            color: var(--success);
+        }
+        .quiz-option.correct .opt-badge {
+            background-color: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--error);
+            background-color: var(--error-soft);
+            color: var(--error);
+        }
+        .quiz-option.wrong .opt-badge {
+            background-color: var(--error);
+            color: #ffffff;
+            border-color: var(--error);
+        }
+
+        .quiz-summary {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .summary-emoji { font-size: 58px; margin-bottom: 10px; }
+        .summary-title { font-size: 1.85rem; color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+        .summary-text { font-size: 1.08rem; color: var(--muted); margin-bottom: 22px; }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tricolor"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="title-group">
+                    <div class="logo-badge">🥐</div>
+                    <div>
+                        <h1>A la boulangerie &amp; En ville</h1>
+                        <div class="subtitle">Obchody, místa, jídlo &amp; věci, peníze a fráze • Francouzština (7. třída ZŠ)</div>
+                    </div>
+                </div>
+                <div class="audio-badge">🔊 Klikni na reproduktor pro výslovnost (fr-FR)</div>
+            </div>
+
+            <nav class="tabs" role="tablist">
+                <button type="button" class="tab-btn active" id="tab-vocab" onclick="openTab('vocab')">📚 Slovíčka &amp; Fráze</button>
+                <button type="button" class="tab-btn" id="tab-match" onclick="openTab('match')">🧩 Přiřazování</button>
+                <button type="button" class="tab-btn" id="tab-dialogue" onclick="openTab('dialogue')">💬 Dialog</button>
+                <button type="button" class="tab-btn" id="tab-quiz" onclick="openTab('quiz')">🏆 Kvíz</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. SLOVÍČKA & FRÁZE -->
+        <section id="panel-vocab" class="tab-panel active">
+            <div class="panel-header">
+                <h2>Slovíčka &amp; Fráze</h2>
+                <p>Vyber kategorii a klikni na ikonu reproduktoru pro poslech správné francouzské výslovnosti.</p>
+            </div>
+
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" onclick="filterVocab('all', this)">Vše</button>
+                <button type="button" class="filter-btn" onclick="filterVocab('places', this)">Obchody a místa</button>
+                <button type="button" class="filter-btn" onclick="filterVocab('items', this)">Jídlo a věci</button>
+                <button type="button" class="filter-btn" onclick="filterVocab('money', this)">Peníze &amp; Ceny</button>
+                <button type="button" class="filter-btn" onclick="filterVocab('phrases', this)">Fráze</button>
+            </div>
+
+            <div class="vocab-count" id="vocab-count"></div>
+            <div class="vocab-grid" id="vocab-grid"></div>
+        </section>
+
+        <!-- 2. PŘIŘAZOVÁNÍ -->
+        <section id="panel-match" class="tab-panel">
+            <div class="card-box">
+                <div class="match-toolbar">
+                    <div>
+                        <h2 style="font-size: 1.38rem; color: var(--primary); font-weight: 800;">Přiřazování</h2>
+                        <p style="color: var(--muted); font-size: 0.92rem;">Klikni na francouzskou kartičku vlevo a pak na odpovídající český překlad vpravo.</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span class="score-badge" id="match-score">Správně: 0 / 8</span>
+                        <button type="button" class="btn-secondary" onclick="initMatchGame()">🔄 Další kolo</button>
+                    </div>
+                </div>
+
+                <div class="match-grid">
+                    <div>
+                        <div class="match-col-label">Francouzsky</div>
+                        <div class="match-list" id="match-left"></div>
+                    </div>
+                    <div>
+                        <div class="match-col-label">Česky</div>
+                        <div class="match-list" id="match-right"></div>
+                    </div>
+                </div>
+
+                <div class="status-msg" id="match-status"></div>
+            </div>
+        </section>
+
+        <!-- 3. DIALOG -->
+        <section id="panel-dialogue" class="tab-panel">
+            <div class="card-box">
+                <div class="panel-header">
+                    <h2>Dialog</h2>
+                    <p>Kliknutím na slovo v bance ho vložíš do první volné mezery. Kliknutím na vyplněné slovo ho vrátíš zpět.</p>
+                </div>
+
+                <div class="dialogue-stack">
+                    <!-- Dialog 1: A la pâtisserie -->
+                    <div class="dialogue-block">
+                        <div class="dialogue-title-row">
+                            <div class="dialogue-title">1. A la pâtisserie</div>
+                            <button type="button" class="btn-accent" style="padding: 7px 14px; font-size: 0.85rem;" onclick="speakDialogue('patisserie')">🔊 Přehrát dialog</button>
+                        </div>
+                        <div class="dialogue-lines" id="dlg-lines-patisserie"></div>
+                        <div class="bank-title">Banka slov:</div>
+                        <div class="word-bank" id="dlg-bank-patisserie"></div>
+                        <div class="actions-bar">
+                            <div class="btn-group">
+                                <button type="button" class="btn-primary" onclick="checkDialogue('patisserie')">✓ Zkontrolovat</button>
+                                <button type="button" class="btn-secondary" onclick="resetDialogue('patisserie')">↺ Resetovat</button>
+                            </div>
+                            <div class="status-msg" id="dlg-status-patisserie" style="margin-top: 0;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dialog 2: A la poissonnerie -->
+                    <div class="dialogue-block">
+                        <div class="dialogue-title-row">
+                            <div class="dialogue-title">2. A la poissonnerie</div>
+                            <button type="button" class="btn-accent" style="padding: 7px 14px; font-size: 0.85rem;" onclick="speakDialogue('poissonnerie')">🔊 Přehrát dialog</button>
+                        </div>
+                        <div class="dialogue-lines" id="dlg-lines-poissonnerie"></div>
+                        <div class="bank-title">Banka slov:</div>
+                        <div class="word-bank" id="dlg-bank-poissonnerie"></div>
+                        <div class="actions-bar">
+                            <div class="btn-group">
+                                <button type="button" class="btn-primary" onclick="checkDialogue('poissonnerie')">✓ Zkontrolovat</button>
+                                <button type="button" class="btn-secondary" onclick="resetDialogue('poissonnerie')">↺ Resetovat</button>
+                            </div>
+                            <div class="status-msg" id="dlg-status-poissonnerie" style="margin-top: 0;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KVÍZ -->
+        <section id="panel-quiz" class="tab-panel">
+            <div class="card-box quiz-container">
+                <div id="quiz-active">
+                    <div class="quiz-header-row">
+                        <span class="quiz-step" id="quiz-step">Otázka 1 / 10</span>
+                        <span class="score-badge" id="quiz-score">Skóre: 0</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress"></div>
+                    </div>
+
+                    <div class="quiz-question-box">
+                        <h3 class="quiz-question-text" id="quiz-question"></h3>
+                        <button type="button" class="btn-secondary" id="quiz-speak-btn" style="padding: 8px 12px; font-size: 0.85rem; flex-shrink: 0;">🔊 Poslechnout</button>
+                    </div>
+
+                    <div class="quiz-options" id="quiz-options"></div>
+                    <div class="status-msg" id="quiz-status"></div>
+                </div>
+
+                <div id="quiz-summary" class="quiz-summary" style="display: none;">
+                    <div class="summary-emoji" id="summary-emoji">🎉</div>
+                    <h2 class="summary-title" id="summary-title">Bravo !</h2>
+                    <p class="summary-text" id="summary-text"></p>
+                    <button type="button" class="btn-primary" onclick="initQuiz()">🔄 Zkusit znovu</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        A la boulangerie &amp; En ville • Interaktivní učební aplikace francouzštiny pro 7. třídu ZŠ
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        /* =========================================
+           DATA: SLOVÍČKA & FRÁZE
+           ========================================= */
+        const vocabData = [
+            // --- Obchody a místa ---
+            { cat: 'places', label: 'Obchody a místa', fr: 'la boulangerie', cz: 'pekařství' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la pâtisserie', cz: 'cukrárna' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la charcuterie', cz: 'lahůdkářství / řeznictví' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la poissonnerie', cz: 'rybárna' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la boucherie', cz: 'řeznictví' },
+            { cat: 'places', label: 'Obchody a místa', fr: "l'épicerie", cz: 'smíšené zboží' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le supermarché', cz: 'supermarket' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la crêperie', cz: 'palačinkárna' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le café', cz: 'kavárna' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le restaurant', cz: 'restaurace' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la pharmacie', cz: 'lékárna' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la librairie', cz: 'knihkupectví' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la papeterie', cz: 'papírnictví' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le fleuriste', cz: 'květinářství' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la poste', cz: 'pošta' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la gare', cz: 'nádraží' },
+            { cat: 'places', label: 'Obchody a místa', fr: "l'école", cz: 'škola' },
+            { cat: 'places', label: 'Obchody a místa', fr: "l'hôpital", cz: 'nemocnice' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le cinéma', cz: 'kino' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la banque', cz: 'banka' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le parc', cz: 'park' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'la place', cz: 'náměstí' },
+            { cat: 'places', label: 'Obchody a místa', fr: "l'hôtel", cz: 'hotel' },
+            { cat: 'places', label: 'Obchody a místa', fr: "l'aéroport", cz: 'letiště' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le stade', cz: 'stadion' },
+            { cat: 'places', label: 'Obchody a místa', fr: 'le parking', cz: 'parkoviště' },
+
+            // --- Jídlo a věci (pouze k obchodům a praktickým místům) ---
+            { cat: 'items', label: 'Jídlo a věci', fr: 'une baguette', cz: 'bageta', place: 'la boulangerie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un croissant', cz: 'croissant', place: 'la boulangerie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un macaron', cz: 'makronka', place: 'la pâtisserie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un gâteau', cz: 'dort / zákusek', place: 'la pâtisserie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'du jambon', cz: 'šunka', place: 'la charcuterie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'du saucisson', cz: 'salám', place: 'la charcuterie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'des crevettes', cz: 'krevety', place: 'la poissonnerie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'du poisson', cz: 'ryba', place: 'la poissonnerie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'du bœuf', cz: 'hovězí maso', place: 'la boucherie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'du poulet', cz: 'kuře', place: 'la boucherie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'des pâtes', cz: 'těstoviny', place: "l'épicerie" },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'du riz', cz: 'rýže', place: "l'épicerie" },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'une crêpe', cz: 'palačinka', place: 'la crêperie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un café', cz: 'káva', place: 'le café' },
+            { cat: 'items', label: 'Jídlo a věci', fr: "un jus d'orange", cz: 'pomerančový džus', place: 'le café' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un livre', cz: 'kniha', place: 'la librairie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un cahier', cz: 'sešit', place: 'la papeterie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un stylo', cz: 'propiska', place: 'la papeterie' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'un timbre', cz: 'poštovní známka', place: 'la poste' },
+            { cat: 'items', label: 'Jídlo a věci', fr: 'une lettre', cz: 'dopis', place: 'la poste' },
+
+            // --- Peníze & Ceny ---
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'un euro', cz: 'jedno euro (1 €)' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'trois euros vingt', cz: 'tři eura dvacet (3,20 €)' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'neuf euros dix', cz: 'devět eur deset (9,10 €)' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'cinq euros', cz: 'pět eur (5 €)' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'dix euros', cz: 'deset eur (10 €)' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: "C'est combien?", cz: 'Kolik to stojí?' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'Combien ça coûte ?', cz: 'Kolik to stojí?' },
+            { cat: 'money', label: 'Peníze & Ceny', fr: 'Ça fait combien ?', cz: 'Kolik to dělá?' },
+
+            // --- Fráze ---
+            { cat: 'phrases', label: 'Fráze', fr: 'Bonjour Madame / Monsieur!', cz: 'Dobrý den, paní / pane!' },
+            { cat: 'phrases', label: 'Fráze', fr: "Je voudrais..., s'il vous plaît.", cz: 'Chtěl/a bych..., prosím.' },
+            { cat: 'phrases', label: 'Fráze', fr: 'Voilà!', cz: 'Tady máte / Prosím!' },
+            { cat: 'phrases', label: 'Fráze', fr: "Désolé(e), je n'en ai plus.", cz: 'Promiňte, už to nemám.' },
+            { cat: 'phrases', label: 'Fráze', fr: 'Bien, à demain.', cz: 'Dobře, tak zítra.' },
+            { cat: 'phrases', label: 'Fráze', fr: 'Merci, au revoir!', cz: 'Děkuji, na shledanou!' },
+            { cat: 'phrases', label: 'Fráze', fr: 'Où est...?', cz: 'Kde je...?' },
+            { cat: 'phrases', label: 'Fráze', fr: 'Combien ça coûte ?', cz: 'Kolik to stojí?' },
+            { cat: 'phrases', label: 'Fráze', fr: 'Ça fait combien ?', cz: 'Kolik to dělá?' }
+        ];
+
+        /* =========================================
+           DATA: DIALOGY
+           ========================================= */
+        const dialoguesConfig = {
+            patisserie: {
+                lines: [
+                    { speaker: 'Zákazník', type: 'customer', parts: ['Bonjour Madame! Je ', { ans: 'voudrais' }, ' un ', { ans: 'macaron' }, ' et un ', { ans: 'gâteau' }, ", s'il vous plaît."] },
+                    { speaker: 'Prodavačka', type: 'seller', parts: [{ ans: 'Voilà!' }] },
+                    { speaker: 'Zákazník', type: 'customer', parts: [{ ans: "C'est combien?" }] },
+                    { speaker: 'Prodavačka', type: 'seller', parts: ['Neuf euros dix.'] },
+                    { speaker: 'Zákazník', type: 'customer', parts: [{ ans: 'Merci, au revoir!' }] }
+                ],
+                bank: ['voudrais', 'macaron', 'gâteau', 'Voilà!', "C'est combien?", 'Merci, au revoir!']
+            },
+            poissonnerie: {
+                lines: [
+                    { speaker: 'Zákazník', type: 'customer', parts: ['Bonjour Monsieur! Je voudrais des ', { ans: 'crevettes' }, ", s'il vous plaît."] },
+                    { speaker: 'Prodavač', type: 'seller', parts: [{ ans: 'Désolé' }, ", je n'en ai ", { ans: 'plus' }, '.'] },
+                    { speaker: 'Zákazník', type: 'customer', parts: ['Bien, ', { ans: 'à demain' }, '. Merci, au revoir!'] }
+                ],
+                bank: ['crevettes', 'Désolé', 'plus', 'à demain']
+            }
+        };
+
+        const dialogueState = {
+            patisserie: { blanks: [], bank: [] },
+            poissonnerie: { blanks: [], bank: [] }
+        };
+
+        /* =========================================
+           DATA: KVÍZ (10 otázek, 4 možnosti)
+           ========================================= */
+        const quizData = [
+            {
+                q: 'Kde si koupíš „un macaron“ a „un gâteau“?',
+                speak: 'un macaron et un gâteau',
+                options: ['la boulangerie', 'la pâtisserie', 'la boucherie', 'la charcuterie'],
+                answer: 1
+            },
+            {
+                q: 'Kolik je „trois euros vingt“?',
+                speak: 'trois euros vingt',
+                options: ['2,30 €', '3,02 €', '3,20 €', '3,12 €'],
+                answer: 2
+            },
+            {
+                q: 'Co znamená „un gâteau“?',
+                speak: 'un gâteau',
+                options: ['makronka', 'croissant', 'dort / zákusek', 'palačinka'],
+                answer: 2
+            },
+            {
+                q: 'Kde si koupíš „un macaron“ a „un éclair au chocolat“?',
+                speak: 'un macaron et un éclair au chocolat',
+                options: ['la boulangerie', 'la pâtisserie', 'la boucherie', 'la charcuterie'],
+                answer: 1
+            },
+            {
+                q: 'Kolik je „trois euros vingt“?',
+                speak: 'trois euros vingt',
+                options: ['2,30 €', '3,02 €', '3,20 €', '3,12 €'],
+                answer: 2
+            },
+            {
+                q: 'Co znamená „un éclair au chocolat“?',
+                speak: 'un éclair au chocolat',
+                options: ['makronka', 'croissant', 'čokoládový éclair / dortík', 'palačinka'],
+                answer: 2
+            },
+            {
+                q: 'Jaká je cena „neuf euros dix“?',
+                speak: 'neuf euros dix',
+                options: ['9,00 €', '9,10 €', '10,90 €', '9,20 €'],
+                answer: 1
+            },
+            {
+                q: 'Co si koupíš na „la poste“?',
+                speak: 'la poste',
+                options: ['un timbre / une lettre', 'des pâtes / du riz', 'un livre / un cahier', 'du jambon / du saucisson'],
+                answer: 0
+            },
+            {
+                q: 'Prodavač už nemá zboží. Co řekne?',
+                speak: "Désolé, je n'en ai plus.",
+                options: ['Voilà!', "C'est combien?", "Désolé(e), je n'en ai plus.", 'Bien, à demain.'],
+                answer: 2
+            },
+            {
+                q: 'Jak se zeptáš francouzsky „Kolik to stojí?“',
+                speak: "C'est combien?",
+                options: ['Où est...?', "Je voudrais..., s'il vous plaît.", "C'est combien?", 'Merci, au revoir!'],
+                answer: 2
+            },
+            {
+                q: 'Co znamená fráze „Bien, à demain.“?',
+                speak: 'Bien, à demain.',
+                options: ['Dobrý den, paní!', 'Dobře, tak zítra.', 'Tady máte!', 'Děkuji, na shledanou!'],
+                answer: 1
+            }
+        ];
+
+        /* =========================================
+           POMOCNÉ FUNKCE & WEB SPEECH API
+           ========================================= */
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        function speakFrench(text) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    showToast('Tvůj prohlížeč bohužel nepodporuje Web Speech API.');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const cleanText = text.replace(/\(.*?\)/g, '').trim();
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.85;
+                const voices = window.speechSynthesis.getVoices();
+                const frVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+                if (frVoice) utterance.voice = frVoice;
+                window.speechSynthesis.speak(utterance);
+            } catch (err) {
+                showToast('Výslovnost se nepodařilo přehrát.');
+            }
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        /* =========================================
+           PŘEPÍNÁNÍ ZÁLOŽEK
+           ========================================= */
+        function openTab(tabName) {
+            ['vocab', 'match', 'dialogue', 'quiz'].forEach(name => {
+                document.getElementById('tab-' + name).classList.toggle('active', name === tabName);
+                document.getElementById('panel-' + name).classList.toggle('active', name === tabName);
+            });
+        }
+
+        /* =========================================
+           1. SLOVÍČKA & FRÁZE
+           ========================================= */
+        function renderVocab(category) {
+            const grid = document.getElementById('vocab-grid');
+            grid.innerHTML = '';
+            const items = category === 'all' ? vocabData : vocabData.filter(v => v.cat === category);
+
+            document.getElementById('vocab-count').textContent = 'Zobrazeno položek: ' + items.length;
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+
+                const top = document.createElement('div');
+                top.className = 'vocab-top';
+
+                const info = document.createElement('div');
+                const tag = document.createElement('span');
+                tag.className = 'vocab-tag tag-' + item.cat;
+                tag.textContent = item.label;
+
+                const fr = document.createElement('div');
+                fr.className = 'vocab-fr';
+                fr.textContent = item.fr;
+
+                const cz = document.createElement('div');
+                cz.className = 'vocab-cz';
+                cz.textContent = item.cz;
+
+                info.appendChild(tag);
+                info.appendChild(fr);
+                info.appendChild(cz);
+
+                const speakBtn = document.createElement('button');
+                speakBtn.type = 'button';
+                speakBtn.className = 'speak-btn';
+                speakBtn.title = 'Přehrát francouzskou výslovnost';
+                speakBtn.setAttribute('aria-label', 'Přehrát výslovnost: ' + item.fr);
+                speakBtn.textContent = '🔊';
+                speakBtn.addEventListener('click', () => speakFrench(item.fr));
+
+                top.appendChild(info);
+                top.appendChild(speakBtn);
+
+                card.appendChild(top);
+
+                if (item.place) {
+                    const footer = document.createElement('div');
+                    footer.className = 'vocab-footer';
+                    const labelSpan = document.createElement('span');
+                    labelSpan.textContent = 'Patří do:';
+                    const placePill = document.createElement('span');
+                    placePill.className = 'place-pill';
+                    placePill.textContent = item.place;
+                    footer.appendChild(labelSpan);
+                    footer.appendChild(placePill);
+                    card.appendChild(footer);
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        function filterVocab(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderVocab(category);
+        }
+
+        /* =========================================
+           2. PŘIŘAZOVÁNÍ (8 náhodných dvojic)
+           ========================================= */
+        let matchPairs = [];
+        let selectedLeftId = null;
+        let matchedSet = new Set();
+
+        function initMatchGame() {
+            selectedLeftId = null;
+            matchedSet.clear();
+
+            matchPairs = shuffleArray(vocabData).slice(0, 8).map((item, idx) => ({
+                id: idx,
+                fr: item.fr,
+                cz: item.cz
+            }));
+
+            document.getElementById('match-score').textContent = 'Správně: 0 / 8';
+            document.getElementById('match-status').textContent = '';
+
+            const leftList = document.getElementById('match-left');
+            const rightList = document.getElementById('match-right');
+            leftList.innerHTML = '';
+            rightList.innerHTML = '';
+
+            shuffleArray(matchPairs).forEach(pair => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'match-item';
+                btn.id = 'match-left-' + pair.id;
+                btn.textContent = pair.fr;
+                btn.addEventListener('click', () => onMatchLeftClick(pair));
+                leftList.appendChild(btn);
+            });
+
+            shuffleArray(matchPairs).forEach(pair => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'match-item right';
+                btn.id = 'match-right-' + pair.id;
+                btn.textContent = pair.cz;
+                btn.addEventListener('click', () => onMatchRightClick(pair));
+                rightList.appendChild(btn);
+            });
+        }
+
+        function onMatchLeftClick(pair) {
+            if (matchedSet.has(pair.id)) return;
+            selectedLeftId = pair.id;
+            document.querySelectorAll('#match-left .match-item').forEach(el => el.classList.remove('selected'));
+            document.getElementById('match-left-' + pair.id).classList.add('selected');
+            document.getElementById('match-status').textContent = '';
+            speakFrench(pair.fr);
+        }
+
+        function onMatchRightClick(pair) {
+            if (matchedSet.has(pair.id)) return;
+            const status = document.getElementById('match-status');
+
+            if (selectedLeftId === null) {
+                status.innerHTML = '<span class="text-error">Nejdřív vyber francouzskou kartičku vlevo!</span>';
+                return;
+            }
+
+            if (selectedLeftId === pair.id) {
+                matchedSet.add(pair.id);
+                const leftEl = document.getElementById('match-left-' + pair.id);
+                const rightEl = document.getElementById('match-right-' + pair.id);
+                leftEl.classList.remove('selected');
+                leftEl.classList.add('matched');
+                rightEl.classList.add('matched');
+                selectedLeftId = null;
+
+                document.getElementById('match-score').textContent = 'Správně: ' + matchedSet.size + ' / 8';
+                if (matchedSet.size === 8) {
+                    status.innerHTML = '<span class="text-success">🎉 Bravo! Všech 8 dvojic je správně!</span>';
+                } else {
+                    status.innerHTML = '<span class="text-success">✓ Správný pár!</span>';
+                }
+            } else {
+                const rightEl = document.getElementById('match-right-' + pair.id);
+                rightEl.classList.add('wrong', 'shake');
+                status.innerHTML = '<span class="text-error">✗ Špatná dvojice, zkus to znovu!</span>';
+                setTimeout(() => rightEl.classList.remove('wrong', 'shake'), 450);
+            }
+        }
+
+        /* =========================================
+           3. DIALOGY
+           ========================================= */
+        function resetDialogue(id) {
+            const cfg = dialoguesConfig[id];
+            const state = dialogueState[id];
+            state.blanks = [];
+            cfg.lines.forEach(line => {
+                line.parts.forEach(part => {
+                    if (typeof part !== 'string') {
+                        state.blanks.push({ ans: part.ans, filled: null, status: '' });
+                    }
+                });
+            });
+            state.bank = shuffleArray(cfg.bank).map(word => ({ word: word, used: false }));
+            document.getElementById('dlg-status-' + id).textContent = '';
+            renderDialogue(id);
+        }
+
+        function renderDialogue(id) {
+            const cfg = dialoguesConfig[id];
+            const state = dialogueState[id];
+            const container = document.getElementById('dlg-lines-' + id);
+            container.innerHTML = '';
+            let blankIdx = 0;
+
+            cfg.lines.forEach(line => {
+                const row = document.createElement('div');
+                row.className = 'dialogue-line';
+
+                const badge = document.createElement('span');
+                badge.className = 'speaker-badge speaker-' + line.type;
+                badge.textContent = line.speaker + ':';
+                row.appendChild(badge);
+
+                line.parts.forEach(part => {
+                    if (typeof part === 'string') {
+                        const span = document.createElement('span');
+                        span.textContent = part;
+                        row.appendChild(span);
+                    } else {
+                        const idx = blankIdx++;
+                        const slot = state.blanks[idx];
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'blank-slot';
+                        if (slot.filled) btn.classList.add('filled');
+                        if (slot.status === 'correct') btn.classList.add('correct');
+                        if (slot.status === 'wrong') btn.classList.add('wrong', 'shake');
+                        btn.textContent = slot.filled ? slot.filled.word : '......';
+                        btn.addEventListener('click', () => removeBlankWord(id, idx));
+                        row.appendChild(btn);
+                    }
+                });
+
+                container.appendChild(row);
+            });
+
+            const bankEl = document.getElementById('dlg-bank-' + id);
+            bankEl.innerHTML = '';
+            state.bank.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'bank-btn';
+                btn.textContent = item.word;
+                btn.disabled = item.used;
+                btn.addEventListener('click', () => insertBankWord(id, idx));
+                bankEl.appendChild(btn);
+            });
+        }
+
+        function insertBankWord(id, bankIdx) {
+            const state = dialogueState[id];
+            const emptyIdx = state.blanks.findIndex(b => b.filled === null);
+            if (emptyIdx === -1) return;
+            state.bank[bankIdx].used = true;
+            state.blanks[emptyIdx].filled = { word: state.bank[bankIdx].word, bankIdx: bankIdx };
+            state.blanks[emptyIdx].status = '';
+            document.getElementById('dlg-status-' + id).textContent = '';
+            renderDialogue(id);
+        }
+
+        function removeBlankWord(id, blankIdx) {
+            const state = dialogueState[id];
+            const slot = state.blanks[blankIdx];
+            if (!slot.filled) return;
+            state.bank[slot.filled.bankIdx].used = false;
+            slot.filled = null;
+            slot.status = '';
+            document.getElementById('dlg-status-' + id).textContent = '';
+            renderDialogue(id);
+        }
+
+        function checkDialogue(id) {
+            const state = dialogueState[id];
+            let correctCount = 0;
+            state.blanks.forEach(slot => {
+                if (slot.filled && slot.filled.word === slot.ans) {
+                    slot.status = 'correct';
+                    correctCount++;
+                } else {
+                    slot.status = 'wrong';
+                }
+            });
+            renderDialogue(id);
+
+            const status = document.getElementById('dlg-status-' + id);
+            if (correctCount === state.blanks.length) {
+                status.innerHTML = '<span class="text-success">🎉 Très bien! Všechno správně (' + correctCount + '/' + state.blanks.length + ')!</span>';
+            } else {
+                status.innerHTML = '<span class="text-error">Správně: ' + correctCount + ' z ' + state.blanks.length + '.</span>';
+            }
+        }
+
+        function speakDialogue(id) {
+            const cfg = dialoguesConfig[id];
+            const text = cfg.lines.map(line =>
+                line.parts.map(p => (typeof p === 'string' ? p : p.ans)).join('')
+            ).join(' ');
+            speakFrench(text);
+        }
+
+        /* =========================================
+           4. KVÍZ (10 otázek)
+           ========================================= */
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizLocked = false;
+
+        function initQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            quizLocked = false;
+            document.getElementById('quiz-summary').style.display = 'none';
+            document.getElementById('quiz-active').style.display = 'block';
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizData[quizIndex];
+            quizLocked = false;
+
+            document.getElementById('quiz-step').textContent = 'Otázka ' + (quizIndex + 1) + ' / ' + quizData.length;
+            document.getElementById('quiz-score').textContent = 'Skóre: ' + quizScore;
+            document.getElementById('quiz-progress').style.width = ((quizIndex + 1) / quizData.length * 100) + '%';
+            document.getElementById('quiz-question').textContent = q.q;
+            document.getElementById('quiz-status').textContent = '';
+
+            document.getElementById('quiz-speak-btn').onclick = () => speakFrench(q.speak);
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+            const letters = ['a', 'b', 'c', 'd'];
+
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-option';
+                btn.id = 'quiz-opt-' + i;
+
+                const badge = document.createElement('span');
+                badge.className = 'opt-badge';
+                badge.textContent = letters[i];
+
+                const label = document.createElement('span');
+                label.textContent = optText;
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                btn.addEventListener('click', () => handleQuizAnswer(i));
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIndex) {
+            if (quizLocked) return;
+            quizLocked = true;
+            const q = quizData[quizIndex];
+            const status = document.getElementById('quiz-status');
+
+            document.querySelectorAll('.quiz-option').forEach(b => { b.disabled = true; });
+
+            if (selectedIndex === q.answer) {
+                quizScore++;
+                document.getElementById('quiz-opt-' + selectedIndex).classList.add('correct');
+                status.innerHTML = '<span class="text-success">✓ Bravo! Správná odpověď.</span>';
+            } else {
+                document.getElementById('quiz-opt-' + selectedIndex).classList.add('wrong', 'shake');
+                document.getElementById('quiz-opt-' + q.answer).classList.add('correct');
+                status.innerHTML = '<span class="text-error">✗ Správná odpověď je: ' + q.options[q.answer] + '</span>';
+            }
+
+            document.getElementById('quiz-score').textContent = 'Skóre: ' + quizScore;
+
+            setTimeout(() => {
+                quizIndex++;
+                if (quizIndex < quizData.length) {
+                    renderQuizQuestion();
+                } else {
+                    showQuizSummary();
+                }
+            }, 1300);
+        }
+
+        function showQuizSummary() {
+            document.getElementById('quiz-active').style.display = 'none';
+            document.getElementById('quiz-summary').style.display = 'block';
+
+            const percent = Math.round((quizScore / quizData.length) * 100);
+            document.getElementById('summary-text').textContent = 'Získal/a jsi ' + quizScore + ' z ' + quizData.length + ' bodů (' + percent + ' %).';
+
+            const emoji = document.getElementById('summary-emoji');
+            const title = document.getElementById('summary-title');
+
+            if (quizScore >= 9) {
+                emoji.textContent = '🥐🏆';
+                title.textContent = 'Bravo!';
+            } else if (quizScore >= 6) {
+                emoji.textContent = '👏';
+                title.textContent = 'Très bien!';
+            } else {
+                emoji.textContent = '💪';
+                title.textContent = 'Courage! Zkus to ještě jednou';
+            }
+        }
+
+        /* =========================================
+           INICIALIZACE
+           ========================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVocab('all');
+            initMatchGame();
+            resetDialogue('patisserie');
+            resetDialogue('poissonnerie');
+            initQuiz();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        });
+    </script>
+</body>
+</html>
